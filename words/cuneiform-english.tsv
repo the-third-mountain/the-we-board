@@ -1,0 +1,112 @@
+# Unicode sign(s), English search terms separated by |, and a short reading or sense note.
+# English aliases for forms in A Taste of Cun. See the three book JSON files
+# in alpha-omega/a-taste-of-cun/src for the vocabulary and source references.
+𒀭	heaven|deity|divinity	an (sky) · diŋir (deity)
+𒀯	constellation	mul (star or constellation)
+𒌓	day|daylight|white	ud (sun or day) · babbar (white)
+𒈪	nighttime|darkness	ŋi₆
+𒆠	land|ground|place	ki
+𒆳	foreign land|highlands|netherworld	kur
+𒆹	marshland|wetland	sug / ambar
+𒅎	air|clay	tumu (wind) · im (clay)
+𒀀𒇉	watercourse	id₂
+𒄑	wood|timber	ŋeš
+𒉺	bough	pa
+𒊺	grain|barley grain	še
+𒌑	herb|plant	u₂
+𒃷	farmland|crop field	gana₂
+𒊬	orchard|write|grow	kiri₆ (orchard) · sar (write) · mu₂ (grow)
+𒃥	warehouse	arah₃
+𒅗	speak|say	dug₄
+𒅴	language|speech|tongues	eme
+𒅆	face|eyes	igi
+𒆗	mighty	kalag
+𒇽	human|man	lu₂
+𒃲	large|great	gal
+𒈗	monarch|ruler	lugal
+𒇿	dead body|cadaver	adda
+𒉈	flame|blaze	izi
+𒈌	battle	du₁₄
+𒊩	female	munus
+𒌆	fabric|textile|garment	tug₂
+𒂼	mom|mama	ama
+𒃣	uterus	arhuš
+𒌉	offspring|son	dumu
+𒁮	husband|wife	dam
+𒄷	fowl	mušen
+𒇻	small livestock	udu
+𒄞	bull|cattle	gud
+𒀲	ass|equid	anše
+𒂁	earthenware pot	dug
+𒁉	ale	kaš
+𒋢	hide|leather	kuš
+𒂍	home|household|temple	e₂
+𒂡	feast|celebration	ezem
+𒁾	clay tablet	dub
+𒂗	master	en
+𒉆	destiny	nam
+𒂠	cord|tether	eš₂
+𒅲	spell	tu₆
+𒂟	army|troops of soldiers	erin₂
+𒆬	metal|pure metal	kug
+𒃞	crown	men
+𒃾	grapevine	ŋeštin
+𒋠	fleece	siki
+𒋆	spices|aromatic plants	šim
+𒌷	town	iri
+𒌺	council	unkin
+𒍎	dining table	banšur
+𒆜	road|path|way	kaskal
+𒂢	delight	asila₃
+𒁾𒊬	tablet writer|clerk	dub-sar
+𒂍𒃲	royal palace	e₂-gal
+𒀜	dad	ad
+𒀜𒄄𒄄	advisor|counselor	ad-gi₄-gi₄
+𒍼	ill|ailing	gig
+𒉀	potash	naŋa
+𒋗𒄀	senior|old person	šu-gi
+𒋗𒋾	accept	šu teŋ₄
+𒀀𒍪	physician	a-zu
+𒊊𒌉	panther	nemur₂ (leopard)
+𒈦	loan interest	maš
+𒈦𒈦	incantation priest	maš-maš
+𒈣	boat|vessel	ma₂
+𒉄	woodworker	nagar
+𒇒	asphalt	esir₂
+𒍩	emmer wheat	ziz₂
+𒀫	youngster|young animal	amar
+𒀬	offering|ritual offering	siškur
+𒅖	dirt|soil	sahar
+𒂍𒉣	sanctuary	agrun
+𒂍𒁾𒁀𒀀	tablet house	e₂-dub-ba-a (scribal school)
+𒆦	court yard	kisal
+𒁲	verdict|trial|legal case	di
+𒁲𒋻	magistrate	di-kud
+𒉣𒈨	wise person	abgal
+
+# Additional signs and sequences. Readings and senses are cross-checked against
+# ePSD2 and the Oracc Sign List. Sources for these additions are listed below.
+𒀩	statue|figurine|image	alan
+𒀴	slave|servant	arad
+𒁃	potter	bahar₂
+𒁄	spindle	balak
+𒁆	cultic harp|cultic instrument	balaŋ
+𒃢	lamb	sila₄
+𒄇	ghost|spirit of the dead	gidim
+𒍥	flour	zid₂
+𒎎	stone|stone weight	na₄
+𒁮𒃼	merchant|trader	dam-gar₃
+𒉺𒇽	shepherd	sipa
+
+# ePSD2 (Electronic Pennsylvania Sumerian Dictionary), Oracc Sign List, and DCCLT:
+# ALAN: https://build-oracc.museum.upenn.edu/osl/signlist/l0065/o0000095/
+# ARAD: https://oracc.museum.upenn.edu/epsd2/literary/cbd/sux/A.html
+# BAHAR₂: https://oracc.museum.upenn.edu/epsd2/cbd/sux/o0024835.html
+# BAL: https://oracc.museum.upenn.edu/osl/signlist/l0066/o0000118/index.html
+# BALAG: https://oracc.museum.upenn.edu/osl/signlist/l0066/o0000119/
+# SILA₄: https://oracc.museum.upenn.edu/epsd2/cbd/sux/o0037963.html
+# GIDIM: https://oracc.museum.upenn.edu/epsd2/o0028131
+# ZI₃: https://oracc.museum.upenn.edu/osl/signlist/l0090/o0000613/index.html
+# NA₄: https://oracc.museum.upenn.edu/osl/signlist/l0073/o0002079/index.html
+# DAM.GAR₃: https://oracc.museum.upenn.edu/epsd2/sux/o0025660
+# PA.LU₂: https://oracc.museum.upenn.edu/dcclt/signlists/Q000153.176

@@ -1,0 +1,5140 @@
+# Heisig character readings and encoded study components
+# Derived from Unicode Unihan 17.0.0. See THIRD_PARTY_NOTICES.md.
+# Glyph	Pinyin alternatives (tone numbers where specified)	Rōmaji alternatives
+一	yi1	ichi itsu hito hitotsu hitotabi hajime
+二	er4	ni ji futa futatsu futatabi
+三	san1	san shin mi mitsu mittsu mitabi
+四	si4	shi shitsu shichi yo yotsu yottsu yon yotabi
+五	wu3	go itsu itsutsu
+六	liu4	roku riku ryuu mu mutsu muttsu mui mutabi
+七	qi1	shichi shitsu nana nanatsu nano nanatabi
+八	ba1	hachi hatsu hai ha ya yatsu yattsu you yatabi
+九	jiu3	kyuu ku gu kokono kokonotsu
+十	shi2	juu shuu shin too to jitsu tou totabi
+口	kou3	kou ku kuchi
+日	ri4	nichi jitsu joku niki hi ka hibi
+月	yue4	getsu gatsu gachi tsuki
+田	tian2	den ten chin jin ta kari
+目	mu4	moku boku me ma sakan manako
+古	gu3	ko ku furui furusu inishie
+吾	wu2	go gyo ga ge ware
+冒	mao4	bou mou boku moku bai mai okasu oou
+朋	peng2	hou tomo
+明	ming2	mei myou min bei bou akari akarui akarumu akaramu akiraka akeru aku akuru akasu hikari
+唱	chang4	shou tonaeru utau uta
+晶	jing1	shou sei akiraka
+品	pin3	hin hon shina
+呂	lv3	ro ryo sebone
+昌	chang1	shou sakan
+早	zao3	sou sa hayai hayamaru hayameru tsutoni satsu haya
+旭	xu4	kyoku ken kou kan kyuu ku koku asahi
+世	shi4	sei se yo
+胃	wei4	i ibukuro inofu
+旦	dan4	tan ashita
+胆	dan3	tan dan tatsu tachi kimo
+亘		sen kan kou gan watari wataru motomeru
+凹	ao1	ou you kubomu hekomu boko kubomi
+凸	tu1	totsu tetsu deko deru
+旧	jiu4	kyuu gu furui moto
+自	zi4	ji shi mizukara onozukara yori
+白	bai2	haku byaku be ha hyaku shi ji shiro shira shiroi shirageru shiramu mousu
+百	bai3	hyaku haku baku myaku momo
+中	zhong1	chuu chu naka ataru ateru uchi
+千	qian1	sen chi
+舌	she2	zetsu setsu katsu gechi zechi shita
+升	sheng1	shou masu noboru
+昇	sheng1	shou noboru noboseru
+丸	wan2	gan kan maru marui marumeru tama maro
+寸	cun4	sun son ki toki hakaru
+専		sen tan dan moppara mopparanisuru
+博	bo2	haku baku hiroi hiromeru
+占	zhan4	sen shimeru uranau uranai
+上	shang4	jou shou ue uwa kami ageru agaru noboru noboseru nobosu tattobu tatematsuru hotori
+下	xia4	ka ge a shita shimo moto sageru sagaru kudaru kudasu kudasaru orosu oriru
+卓	zhuo2	taku sugureru takai
+朝	chao2	chou chu asa ashita atsumaru
+只	zhi3	shi shitsu shichi tada
+貝	bei4	bai hai kai
+貞	zhen1	tei chou jou tadashii
+員	yuan2	in en un kazu
+見	jian4	ken gen kan miru mieru miseru arawareru mamieru
+児		ji ni gei ko
+元	yuan2	gen gan moto hajime koube
+頁	ye4	ketsu gechi shu you kou peeji oogai kashira kechi
+頑	wan2	gan katakuna gen
+凡	fan2	bon han oyoso subete
+負	fu4	fu bu makeru makasu ou somuku tanomu make
+万	wan4 mo4	man ban boku moku yorozu
+句	ju4	ku kou gu kyuu
+肌	ji1	ki ke hada
+旬	xun2	jun shun kin amaneku
+勺	shao2	shaku
+的	de	teki chaku kyou gyou mato akiraka
+首	shou3	shu shuu kubi osa koube hajime hajimeru obito shirushi
+乙	yi3	otsu itsu kinoto oto
+乱	luan4	ran ron midareru midasu osameru
+直	zhi2	choku jiki chi ji tadachini naosu naoru atai ataru tada naoi hita
+具	ju4	gu ku sonaeru sonawaru tsubusani sonae
+真	zhen1	shin ma makoto makotoni
+工	gong1	kou ku takumi tsukasa waza
+左	zuo3	sa hidari tasukeru motoru
+右	you4	u yuu migi tasukeru
+有	you3	yuu u aru tamotsu mata motsu
+賄	hui4	wai kai makanau mainai mainau makanai
+貢	gong4	kou ku mitsugu mitsugi
+項	xiang4	kou gou unaji
+刀	dao1	tou chou katana
+刃	ren4	jin nin ha yaiba kiru
+切	qie4	setsu sai sechi sei kiru kireru kiri kire
+召	zhao4	shou jou chou mesu maneku
+昭	zhao1	shou akiraka
+則	ze2	soku sunawachi nottoru nori
+副	fu4	fuku hyoku sou soe suke
+別	bie2	betsu hetsu bechi wakareru wakachi wakare wakeru
+丁	ding1	chou tei tou ataru hinoto yoboro
+町		chou tei jou tou ten machi
+可	ke3	ka koku beshi yoi bakari
+頂	ding3	chou tei itadaku itadaki
+子	zi3	shi su ji ko ne mi otoko
+孔	kong3	kou ku ana hanahada
+了	le	ryou oeru owaru tsuini
+女	nv3	jo nyo nyou onna me musume nanji meawaseru
+好	hao3	kou konomu suku yoi yoshi
+如	ru2	jo nyo gotokusuru gotoshi shiku moshi yuku gotoku
+母	mu3	bo bou mo mu haha
+貫	guan4	kan wan tsuranuku hiku
+兄	xiong1	kei kyou ani e
+克	ke4	koku katsu yoku yokusuru yoi
+小	xiao3	shou chiisai ko o sukunai sa
+少	shao3	shou sukunai sukoshi kaku wakai shibaraku
+大	da4	dai tai ta da oo ookii ooini hanahada hajime
+多	duo1	ta ooi masani masaru
+夕	xi1	seki jaku yuu yuube
+汐		seki jaku shio ushio hikishio yuushio
+外	wai4	gai ge ui gatsu gachi soto hoka hazusu hazureru
+名	ming2	mei myou bei na nazukeru nanoru
+石	shi2	seki shaku koku jaku tan ishi
+肖	xiao4	shou katadoru niru ayakaru
+硝		shou
+砕		sai kudaku kudakeru
+砂	sha1	sa sha suna
+削	xue1	saku shaku shou sou kezuru
+光	guang1	kou hikaru hikari
+太	tai4	tai ta tatsu tachi futoi futoru hanahada hanahadashii
+器	qi4	ki utsuwa
+臭	chou4	shuu kyuu kusai nioi kagu
+妙	miao4	myou byou tae wakai
+省	sheng3	sei shou sen kaerimiru habuku miru
+厚	hou4	kou gu atsui
+奇	qi2	ki gi i ai ayashii kushi kusushi mezurashii
+川	chuan1	sen kawa
+州	zhou1	shuu su shima
+順	shun4	jun shun shitagau sunao
+水	shui3	sui mizu kawa
+氷		hyou gyou koori hi kooru
+永	yong3	ei you nagai tokoshieni
+泉	quan2	sen zen izumi zeni
+原	yuan2	gen gan hara tazuneru moto yurusu
+願	yuan4	gan gen negau negai
+泳	yong3	ei you oyogu
+沼	zhao3	shou numa
+沖	chong1	chuu ju zu tou oki waku
+江	jiang1	kou gou e umi
+汁	zhi1	juu gyou shuu kyou shiru
+潮	chao2	chou shio ushio
+源	yuan2	gen gan minamoto
+活	huo2	katsu gachi ikasu ikiru yomigaeru
+消	xiao1	shou kieru kesu
+況	kuang4	kyou kou iwanya omomuki
+河	he2	ka ga kawa
+泊	po1	haku baku hyaku tomaru tomeru tomari
+湖	hu2	ko go mizuumi
+測	ce4	soku shoku shiki hakaru
+土	tu3	do to ka ke tsu zu ta te tsuchi
+吐	tu3	to tsu haku
+圧		atsu ou jou en osaeru
+埼		ki gi ge saki sai
+垣		on kan gan en kaki
+圭	gui1	kei ke tama
+封	feng1	fuu hou fu hen pondo sakai tojiru
+涯	ya2	gai ge ga gi kishi hate
+寺	si4	ji shi tera
+時	shi2	ji shi toki kore tokini
+均	jun1	kin in un on en totonoeru hitoshii
+火	huo3	ka ko hi ho yaku
+炎	yan2	en tan dan on honoo moeru
+煩	fan2	han bon wazurau wazurawasu wazurawashii wazurawashi
+淡	dan4	tan dan en awai usui
+灯	deng1	tou tei chin chou hi tomoshibi
+畑		hata hatake
+災	zai1	sai wazawai
+灰	hui1	kai ke hai
+点	dian3	ten sen ta bochi
+照	zhao4	shou teru terasu tereru teri
+魚	yu2	gyo go uo sakana sunadoru
+漁	yu2	gyo ryou go asaru isaru sunadori sunadoru
+里	li3	ri sato
+黒		koku kuro kuroi
+墨	mo4	boku moku bai bi sumi
+鯉	li3	ri koi
+量	liang4	ryou hakaru kasa
+厘	li2	rin ten den ri mise
+埋	mai2	mai bai umeru umaru umoreru uzumaru uzumeru uzumoreru
+同	tong2	dou tou zu onaji tomoni tomonisuru
+洞	dong4	dou tou zu hora hogaraka fukai
+胴		dou tou zu
+向	xiang4	kou kyou shou muku mukeru mukau mukou sakini
+尚	shang4	shou kuwaeru koinegau takai tattobu nao negau hisashii
+字	zi4	ji shi aza azana yashinau umu masu
+守	shou3	shu su shuu mamoru mori mamori kami moru
+完	wan2	kan gan gotsu gochi mattai mattousuru
+宣	xuan1	sen ken notamau noberu noru
+宵	xiao1	shou yoi yoru
+安	an1	an yasui izukuni izukunika izukunzo yasunjiru izukunso
+宴	yan4	en utage tanoshimu
+寄	ji4	ki yoru yoseru yose
+富	fu4	fu fuu tomu tomi
+貯	zhu4	cho takuwaeru
+木	mu4	boku moku ki ko
+林	lin2	rin hayashi
+森	sen1	shin mori
+桂	gui4	kei ke katsura
+柏	bai3 bo2	haku hyaku kashiwa konotegashiwa
+枠		waku
+梢	shao1	shou sou kozue
+棚	peng2	hou tana
+杏	xing4	kyou an kou anzu
+桐	tong2	tou dou zu kiri
+植	zhi2	shoku ji jiki shi chi choku ueru uwaru tateru
+枯	ku1	ko ku go kareru karasu
+朴	pu3	boku hou hoku fu hyuu haku hoo
+村	cun1	son mura
+相	xiang1	sou shou jou ai tasukeru miru
+机	ji1	ki gai tsukue
+本	ben3	hon moto
+札		satsu sachi atsu achi shitsu shichi setsu sechi fuda wakajini
+暦		reki ryaku koyomi
+案	an4	an tsukue anzu kangaeru
+燥	zao4	sou kawaku hashagu
+未	wei4	mi bi imada hitsuji
+末	mo4	matsu batsu beki myaku machi sue nashi
+沫	mo4	matsu batsu machi awa tsubaki
+味	wei4	mi bi bai batsu machi aji ajiwau ajiwai
+妹	mei4	mai bai me imouto imo
+朱	zhu1	shu aka ake
+株	zhu1	chu shu kabu
+若	ruo4	jaku nyaku ja nya wakai moshikuha gotoshi konoshiku shitagau nanji moshi
+草	cao3	sou kusa
+苦	ku3	ku kurushii kurushimu kurushimeru nigai nigaru kurushimi hanahada
+寛		kan kutsurogu hiroi yuruyaka
+薄	bao2 bo2	haku heki ho usui usumeru usumaru usuragu usureru semaru susuki
+葉	ye4	you shou ha
+模	mo2	mo bo kata nottoru
+漠	mo4	baku maku myaku sunahara hiroi
+墓	mu4	bo haka
+暮	mu4	bo kureru kurasu kure
+膜	mo2	maku baku bo mo usukawa
+苗	miao2	byou myou nae nawa kari
+兆	zhao4	chou jou kizasu kizashi uranai uranau
+桃	tao2	tou chou sho jo jou momo
+眺		chou nagameru nagame
+犬	quan3	ken inu
+状	zhuang4	jou sou katachi
+黙		moku boku damaru modasu
+然	ran2	zen nen shika shikashite shikaraba shikari shikaruni shikaredomo moeru
+荻		teki jaku ogi
+狩		shu shuu karu kari
+猫	mao1	byou myou bou neko
+牛	niu2	gyuu go ushi
+特	te4	toku doku kotoni hitori oushi
+告	gao4	koku kou kiku tsugeru
+先	xian1	sen saki sakinzuru mazu sakinjiru
+洗	xi3	sen sei sai arau arai
+介	jie4	kai koura tasukeru yoroi suke
+界	jie4	kai sakai
+茶	cha2	cha sa ta
+合	he2	gou kou au awasu awaseru katsu gatsu
+塔	ta3	tou tera oka
+王	wang2	ou kimi
+玉	yu4	gyoku goku tama
+宝	bao3	hou takara
+珠	zhu1	shu ju tama
+現	xian4	gen ken arawareru arawasu utsutsu
+狂	kuang2	kyou kaku gou kuruu kuruoshii kichigai
+皇	huang2	kou ou sumera sumeragi kami kimi
+呈	cheng2	tei kyou kou shimesu
+全	quan2	zen mattaku mattai mattousuru sen
+栓	shuan1	sen san sennoki
+理	li3	ri osamaru osameru kotowari satoru suji
+主	zhu3	shu su nushi omo aruji omoni omona tsukasadoru
+注	zhu4	chuu chu shu sosogu tsugu
+柱	zhu4	chuu chu ju hashira kotoji sasaeru
+金	jin1	kin kon gon kane kana
+銑		sen zuku
+鉢		hachi hatsu
+銅	tong2	dou zu tou akagane
+釣	diao4	chou tsuru tsuri
+針	zhen1	shin hari
+銘	ming2	mei myou bei shirusu
+鎮	zhen4	chin ten shizumeru shizumaru osae
+道	dao4	dou tou michi iu michibiku
+導	dao3	dou tou michibiku michibiki
+辻		tsuji
+迅	xun4	jin shun shin hayai
+造	zao4	zou sou tsukuru itaru naru hajimeru miyatsuko
+迫	po4	haku hyaku semaru
+逃	tao2	tou chou nigeru nigasu nogasu nogareru
+辺		hen atari be hotori
+巡	xun2	jun shun en meguru
+車	che1	sha kyo ko kuruma
+連	lian2	ren ran tsuranaru tsuraneru tsureru shikirini muraji
+軌	gui3	ki wadachi michi
+輸	shu1	yu shu itasu okuru
+前	qian2	zen sen mae saki susumu
+各	ge4	kaku onoono
+格	ge2	kaku kou kyaku raku itaru tadasu
+略	lve4	ryaku osameru okasu hobo hakaru hakarigoto
+客	ke4	kyaku kaku ka ke maroudo
+額	e2	gaku gyaku hitai taka
+夏	xia4	ka ge natsu
+処		sho oru tokoro
+条	tiao2	jou chou teki eda suji
+落	luo4	raku ochiru otosu sato
+冗	rong3	jou muda
+軍	jun1	gun kun ikusa tsuwamono
+輝	hui1	ki kagayaku kagayaki teru kun
+運	yun4	un hakobu meguru megurasu
+冠	guan1	kan kanmuri kaburu
+夢	meng4	mu bou yume yumemiru kurai
+坑	keng1	kou kyou ana ananisuru
+高	gao1	kou takai taka takamaru takameru takasa
+享	xiang3	kyou kou ukeru susumeru
+塾		juku shuku monbeya manabiya
+熟	shu2	juku shuku ureru tsuratsura niru
+亭	ting2	tei chin chou azumaya
+京	jing1	kyou kei kin gen miyako
+涼	liang2	ryou suzushii suzumu usui makoto makotoni
+景	jing3	kei ei kyou you hikari kage keshiki
+鯨	jing1	gei kei gyou kyou gou kujira
+舎		sha seki shaku ie oku oru yadoru
+周	zhou1	shuu shu su mawari amaneshi megurasu meguru
+週	zhou1	shuu meguru
+士	shi4	shi ji samurai
+吉	ji2	kichi kitsu yoi
+壮	zhuang4	sou shou sakan
+荘		sou shou ogosoka
+売		bai mai ba uru ureru
+学	xue2	gaku kaku kou kyou manabu oshieru
+覚		kaku kou oboeru samasu sameru satori satoru
+栄		ei you sakaeru hae haeru sakae
+書	shu1	sho kaku fumi
+津	jin1	shin tsu
+牧	mu4	boku bou mo moku maki kau tsukasa yashinau
+攻	gong1	kou ku semeru osameru
+敗	bai4	hai be yabureru makeru yaburu bai
+枚	mei2	mai bai bira hira miki
+故	gu4	ko ku yue koto kotosarani furui moto motoyori yueni wazato
+敬	jing4	kei kyou uyamau tsutsushimu
+言	yan2	gen gon gin iu koto kokoni ware kotoba
+警	jing3	kei kyou imashime imashimeru
+計	ji4	kei kai ketsu kechi hakaru hakarau haka kazoeru hakarigoto
+獄	yu4	goku gyoku hitoya kyoku
+訂	ding4	tei jou chou tadasu hakaru
+討	tao3	tou utsu tazuneru
+訓	xun4	kun kin shun oshie oshieru yomi yomu
+詔		shou mikotonori tsugeru
+詰		kitsu kichi ketsu kechi tsumeru tsumaru tsumu najiru
+話	hua4	wa kai e ka ge hanasu hanashi
+詠	yong3	ei you e yomu utau nagamu nagame nagameru
+詩	shi1	shi uta karauta
+語	yu3	go gyo kataru katarau kotoba tsugeru
+読		doku toku tou yomu yomi
+調	diao4	chou chuu shiraberu totonou totonoeru mitsugi shirabe yawaragu
+談	tan2	dan tan kataru
+諾	nuo4	daku ubenau
+諭		yu tou satosu
+式	shi4	shiki shoku toku choku chiki shi nottoru nori
+試	shi4	shi shoku shiki kokoromiru tamesu kokoromi
+弐		ni ji futatsu suke
+域	yu4	iki yoku iku sakai
+賊	zei2	zoku soku sokonau
+栽	zai1	sai zai ueru
+載	zai4	sai zai tai noseru noru sunawachi toshi shirusu
+茂	mao4	mo bou shigeru
+成	cheng2	sei jou naru nasu tairageru
+城	cheng2	jou sei shiro kizuku ki
+誠	cheng2	sei jou makoto makotoni
+威	wei1	i odosu takeshi
+滅	mie4	metsu betsu mechi horobiru horobosu
+減	jian3	gen kan heru herasu
+桟		san sen shin kakehashi tana
+銭		sen zen zeni suki
+浅	qian3	sen san zan asai
+止	zhi3	shi tomaru tomeru ashi tada todomaru yamu yameru todomeru
+歩		ho bu fu aruku ayumu ayumi
+渉		shou jou chou kakawaru wataru
+頻	pin2	hin bin shikirini
+肯	ken3	kou kai aete ubenau gaenjiru gaenji
+企	qi3	ki kuwadateru kuwadate
+歴		reki ryaku heru
+武	wu3	bu mu takeshi
+賦	fu4	fu mitsugi
+正	zheng4	sei shou tadashii tadasu masa tada masani kami tatoi
+証		shou sei akashi
+政	zheng4	sei shou matsurigoto tadasu masani
+定	ding4	tei jou chou sadameru sadamaru sadaka sadame
+錠		jou tei ten chou den joumae
+走	zou3	sou shu hashiru omomuku
+超	chao1	chou koeru kosu
+赴	fu4	fu omomuku
+越	yue4	etsu ochi katsu gachi kosu koeru kokoni koshi
+是	shi4	ze ji dai tei shi koko kono kore tadashii
+題	ti2	dai tei hitai
+堤	di1 ti2	tei tai shi ji i tsutsumi
+建	jian4	ken kon tateru tatsu
+延	yan2	en nobiru noberu nobasu hiku nobe
+誕	dan4	tan itsuwaru
+礎	chu3	so sho ishizue
+婿	xu4	sei muko
+衣	yi1	i e koromo kinu kiru
+裁	cai2	sai zai tatsu sabaku
+装	zhuang1	sou shou yosoou yosooi
+裏		ri ura uchi
+壊		kai e ke kowasu kowareru yaburu
+哀	ai1	ai aware awaremu kanashii
+遠	yuan3	en on tooi toozakeru toozakaru ochi
+猿	yuan2	en on saru
+初	chu1	sho so hajime hajimete hatsu ui someru ubu
+布	bu4	fu ho nuno shiku
+帆	fan1 fan2	han bon ho
+幅	fu2	fuku hyoku hiki haba no
+帽	mao4	bou mou boushi
+幕	mu4	maku baku ban man oou
+幌		kou ou horo tobari
+錦	jin3	kin kon nishiki
+市	shi4	shi ji ichi
+姉		shi ane neesan
+肺	fei4	hai magokoro
+帯		tai obiru obi tarashi
+滞	zhi4	tai tei sei todokooru
+刺	ci4	shi seki sasu sasaru soshiru toge
+制	zhi4	sei osaeru
+製	zhi4	sei tatsu tsukuru
+転		ten korogaru korogeru korogasu korobu utata utsuru meguru
+芸		gei ueru nori waza un kon gon kusanokou kusagiru
+雨	yu3	u ame ama
+雲	yun2	un kumo
+曇		don tan kumoru kumori
+雷	lei2	rai rui re kaminari ikazuchi
+霜	shuang1	sou shou shimo
+冬	dong1	tou fuyu
+天	tian1	ten den ame ama sora
+橋	qiao2	kyou gyou kou hashi
+嬌	jiao1	kyou namamekashii
+立	li4	ritsu ryuu i rittoru tatsu tateru tachidokoro
+泣	qi4	kyuu kou ryuu shuu naku namida naki
+章	zhang1	shou akiraka aya shirushi fumi
+競	jing4	kyou kei gyou kisou seru arasou
+帝	di4	tei tai chi mikado
+童	tong2	dou tou shou zu shu warabe
+瞳		dou zu tou hitomi
+鐘	zhong1	shou shu kane
+商	shang1	shou akinau akindo hakaru
+嫡		chaku teki taku yotsugi
+適	shi4	teki seki chaku taku kanau tamatama masani yuku
+滴	di1	teki chaku shizuku shitataru shitatari
+敵	di2	teki jaku kataki ada
+匕	bi3	hi saji sajinohi
+北	bei3	hoku hai he kita nigeru
+背	bei4	hai he ne bai dai se sei somuku somukeru
+比	bi3	hi bi hitsu bichi kuraberu koro korooi taguu tagueru narabi narabu naraberu
+昆	kun1	kon gon ani nochi
+皆	jie1	kai ki mina
+混	hun4	kon gon majiru mazaru mazeru
+渇		katsu ketsu kawaku kareru kawaki
+謁		etsu tsugeru mamieru
+褐	he4	katsu kachi nunoko
+喝	he1	katsu ai shikaru
+旨	zhi3	shi mune umai
+脂	zhi1	shi abura yani beni
+壱		ichi itsu in hitotsu
+毎		mai bai goto gotoni tsune tsuneni
+敏	min3	bin bi satoi toshi min
+梅	mei2	bai me ume
+海	hai3	kai umi
+乞	qi3	kitsu kotsu ki kochi ke koi kou
+乾	qian2 gan1	kan ken gen kawaku kawakasu inui
+腹	fu4	fuku hara idaku
+複	fu4	fuku fuu kasaneru futatabi
+欠	qian4	ketsu ken ki kakeru kaku akubi kake
+吹	chui1	sui fuku
+炊	chui1	sui taku kashigu
+歌	ge1	ka uta utau
+軟	ruan3	nan zen yawaraka yawarakai nen
+次	ci4	ji shi tsugu tsugi tsuizu yadoru tomari yadori tsugini
+茨		shi ji ibara kusabuki kaya
+資	zi1	shi tasukeru toru moto
+姿	zi1	shi sugata
+諮	zi1	shi hakaru tou
+賠	pei2	bai hai tsugunau
+培	pei2	bai hai hou be bu hoku boku fuu tsuchikau noseru noru
+剖	pou1 po3	bou hou fu saku sakeru wakareru waru
+音	yin1	on in oto ne
+暗	an4	an on kurai yami
+韻	yun4	in un on hibiki
+識	shi2 shi4	shiki shi shoku shiru shirushi shirusu
+鏡	jing4	kyou kei kagami
+境	jing4	kyou kei sakai
+亡	wang2	bou mou bu mu nai ushinau nakunaru nigeru horobiru
+盲	mang2	mou bou kurai mekura
+妄	wang4	mou bou midari midarini
+荒	huang1	kou arai areru arasu susamu are
+望	wang4	bou mou nozomu nozomi mochi
+方	fang1	hou bou mou kata ataru kuraberu naraberu masani
+妨	fang2	bou hou samatageru
+坊	fang1	bou hou heya machi tera
+芳	fang1	hou kanbashii kaori
+肪		bou hou abura koeru
+訪	fang3	hou otozureru tazuneru tou
+放	fang4	hou bou hanasu hanatsu hanareru oku hoshiimama yurusu
+激	ji1	geki keki kyou kyaku hageshii hageshiku hagemasu
+脱	tuo1	datsu tatsu etsu tai nugu nugeru moshi nukeru
+説		setsu zei etsu tatsu sei toku yorokobu
+鋭		ei tai etsu surudoi hayai
+曽	ceng1	sou so katsute zo katte sunawachi
+増		zou sou masu fueru fuyasu
+贈	zeng4	zou sou okuru
+東	dong1	tou higashi azuma
+棟	dong4	tou tsu mune muna
+凍	dong4	tou tsu kooru kogoeru
+妊		nin jin haramu
+廷	ting2	tei niwa
+染	ran3	sen nen zen someru somaru shimiru shimi
+燃	ran2	nen zen moeru moyasu mosu
+賓	bin1	hin maroudo michibiku shitagau
+歳		sai sei setsu sa toshi yowai
+県		ken kakeru agata kyou kakaru
+栃		tochi
+地	de di4	chi ji tsuchi
+池	chi2	chi ta da tetsu dechi ike
+虫	chong2	chuu ju ki mushi
+蛍		kei hotaru ei gyou
+蛇	she2	ja da ta sha chi i ya ji hebi
+虹	hong2	kou gou gu niji
+蝶	die2	chou jou shou chouchou
+独	du2	doku toku hitori
+蚕	can2	san ten zon kaiko mimizu
+風	feng1	fuu fu han hon kaze kaza
+己	ji3	ko ki i onore tsuchinoto sudeni yamu nomi
+起	qi3	ki okiru okoru okosu tatsu
+妃		hi hai i he kisaki
+改	gai3	kai ki aratameru aratamaru aratame
+記	ji4	ki shirusu shirushi
+包	bao1	hou hyou tsutsumu tsutsumi
+胞	bao1	hou fuu ena
+砲	pao4	hou hoku haku hyou baku oozutsu tsutsu
+泡	pao4	hou awa
+亀		ki kin kyuu kame
+電	dian4	den ten inazuma
+竜		ryuu rou bou ryou tatsu
+滝		sou rou ryou taki
+豚		ton don buta
+逐	zhu2	chiku jiku teki ton chuu ou
+遂	sui4	sui zui togeru tsuini
+家	jia1	ka ke ko ie ya iesuru uchi
+嫁	jia4	ka ke yome totsugu
+豪	hao2	gou kou yamaarashi
+腸	chang2	chou harawata
+場	chang3	jou chou shou ba
+湯	tang1	tou shou you yu
+羊	yang2	you hitsuji
+美	mei3	bi mi utsukushii homeru yoi
+洋	yang2	you shou jou nada
+詳	xiang2	shou zou you kuwashii itsuwaru tsumabiraka
+鮮	xian1	sen azayaka sukunai
+達	da2	tatsu dachi tachi tooru todoku
+羨	xian4	sen en i zen amari urayamu
+差	cha4 cha1	sa sai shi se ta sha sasu takau tsukawasu yaya tagau tagai
+着	zhe	chaku jaku kiru kiseru tsuku tsukeru
+唯	wei2	yui i sui kore tada
+焦	jiao1	shou shuu shu kogeru kogasu kogareru aseru
+礁	jiao1	shou kakureiwa
+集	ji2	shuu juu atsumaru atsumeru tsudou
+准	zhun3	jun shun ju nazoraeru
+進	jin4	shin jin susumu susumeru jou
+雑		zatsu zou sou majieru majiru
+雌	ci2	shi sei sai me mesu
+準	zhun3	jun sechi shun setsu sui kata nazoraeru narau nori hitoshii mizumori
+奮	fen4	fun furuu
+奪	duo2	datsu dachi de ubau
+確	que4	kaku tashika tashikameru katai
+午	wu3	go uma
+許	xu3	kyo ko ku yurusu bakari moto yurushi
+歓		kan yorokobi yorokobu
+権		ken gon ikioi omori kari hakari hakaru
+観		kan ken miru shimesu
+羽	yu3	u ko ha hane wa
+習	xi2	shuu juu narau narai
+翌		yoku iku tobu akuruhi
+曜		you kagayaku hikari
+濯		taku tou arau
+曰	yue1	etsu ochi iwaku kokoni notamawaku hirabi iu ihaku notamau
+困	kun4	kon komaru kurushimu
+固	gu4	ko ku katameru katamaru katai motoyori katame
+国	guo2	koku kuni
+団		dan ton tan sen don marui katamari
+因	yin1	in yoru chinami chinamu yotte
+姻	yin1	in totsugu
+園	yuan2	en on sono
+回	hui2	kai e ui mawaru mawasu kaeru tagau
+壇	tan2	dan tan sen zen ba tokoro taira
+店	dian4	ten mise tana
+庫	ku4	ko ku sha kura
+庭	ting2	tei niwa
+庁		chou tei yakusho
+床	chuang2	shou sou toko yuka yukashii
+麻	ma2	ma ba asa
+磨	mo2	ma ba migaku
+心	xin1	shin kokoro
+忘	wang4	bou mou wasureru
+忍	ren3	nin jin shinobu shinobaseru shinobi
+認	ren4	nin jin jou mitomeru shitatameru mitome
+忌	ji4	ki gi imu imawashii imi
+志	zhi4	shi kokorozasu kokorozashi shirushi sakan shirusu
+誌	zhi4	shi shirusu
+忠	zhong1	chuu chu magokoro jou
+串	chuan4	kan sen gan kushi tsuranuku
+患	huan4	kan gen wazurau urei ureeru wazurai
+思	si1	shi sai omou omoi
+恩	en1	on itsukushimu megumu
+応		ou you kotaeru ataru
+意	yi4	i yoku yoi utagau omoi omou kokoro
+想	xiang3	sou so shou omoi omou
+息	xi1	soku shoku iki ikou yasumu yamu yameru
+憩		kei ketsu kechi ikoi ikou
+恵		kei e megumu megumi
+恐	kong3	kyou osoreru osoroshii osorakuha osore
+惑	huo4	waku koku madou madoi
+感	gan3	kan kon gon kanjiru
+憂	you1	yuu ou ureeru urei ui
+寡	gua3	ka sukunai yamome
+忙	mang2	bou isogashii mou
+悦	yue4	etsu yorokobu
+恒	heng2	kou gou tsune tsuneni
+悼	dao4	tou dou itamu
+悟	wu4	go satoru satori
+怖	bu4	fu ho kowai osoreru ojiru
+慌	huang1	kou awateru awatadashii awatadashi kurai
+悔	hui3	kai kuiru kuyamu kuyashii kuyami
+憎	zeng1	zou sou nikumu nikui nikurashii nikushimi
+慣	guan4	kan nareru narasu narawashi
+愉	yu2	yu tou tanoshii tanoshimu
+惰	duo4	da ta okotaru
+慎	shen4	shin tsutsushimu tsutsushimi
+憾	han4	kan gon tan don urami uramu
+憶	yi4	oku yoku oki oboeru omou
+慕	mu4	bo shitau
+添	tian1	ten soeru sou soe
+必	bi4	hitsu hetsu hechi hichi kanarazu
+泌	mi4	hitsu hi bichi nagareru nijimu
+手	shou3	shu shuu te ta tezukara
+看	kan4	kan miru
+摩	mo2	ma bi ba mi suru
+我	wo3	ga ware wa waga
+義	yi4	gi ki yoi yoshitosuru yoku
+議	yi4	gi hakaru
+犠		gi ki sa ikenie
+抹	mo3	matsu batsu machi nasuru suru
+抱	bao4	hou daku idaku kakaeru
+搭	da1	tou utsu noseru noru
+抄	chao1	shou sou sa kasumetoru kasumeru suku toru utsusu
+抗	kang4	kou ageru ataru fusegu
+批	pi1	hi hei hetsu bechi bi utsu
+招	zhao1	shou kyou jou gyou maneku maneki
+拓	ta4	taku shaku daku seki hiraku hirou
+拍	pai1	haku hyou hou hyaku utsu
+打	da3	da ta tei chou utsu dausu uchi
+拘	ju1	kou ku kyo go kyoku koku kakawaru todomeru toraeru torawareru
+捨	she3	sha suteru
+拐	guai3	kai ge kataru
+摘	zhai1	teki chaku taku tsumu hirou abaku
+挑	tiao1	chou jou tou idomu kakageru
+指	zhi3	shi yubi sasu yubisasu
+持	chi2	ji chi motsu mochi
+括	kuo4	katsu kachi kukuru kukuri
+揮	hui1	ki kun kon gon furuu
+推	tui1	sui tai te zui tsui osu oshite
+揚	yang2	you ageru agaru age
+提	ti2	tei dai chou shi ji tai sageru hissageru
+損	sun3	son sokonau sokoneru heru
+拾	shi2	shuu juu shou kyou hirou too
+担	dan1	tan kechi sen en ketsu katsugu ninau
+拠		kyo ko yondokoro yoru
+描	miao2	byou bou myou egaku
+操	cao1	sou misao ayatsuru toru
+接	jie1	setsu shou kyou sou tsugu majiwaru
+掲		kei ketsu getsu tei katsu kechi kakageru
+掛	gua4	kai ke ka kakeru kakaru kakari kake
+研	yan2	ken gen togu migaku
+戒	jie4	kai imashimeru imashime
+械	xie4	kai gai kase
+鼻	bi2	bi hi hana
+刑	xing2	kei gyou shioki nori
+型	xing2	kei gyou kata
+才	cai2	sai zai wazukani zae
+財	cai2	zai sai takara wazuka
+材	cai2	zai sai maruta
+存	cun2	son zon sen aru tamotsu nagaraeru zonjiru tou
+在	zai4	zai ze sai aru imasu
+乃	nai3	no dai nai ai sunawachi nanji
+携	xie2	kei tazusaeru tazusawaru
+及	ji2	kyuu oyobu oyobi oyobosu
+吸	xi1	kyuu suu
+扱		sou shuu shou kyuu kou gyuu gou atsukau atsukai osameru koku shigoku
+丈	zhang4	jou chou take dake
+史	shi3	shi fubito fumi sakan
+吏		ri tsukasa
+更	geng4	kou kyou sara fukeru fukasu aratameru kaeru kawaru komogomo sarani
+硬	ying4	kou gou gyou kyou katai
+又	you4	yuu u mata
+双	shuang1	sou futa tagui tsugai narabu futatsu
+桑	sang1	sou kuwa
+隻	zhi1	seki shaku hitotsu
+護	hu4	go mamoru ko
+獲	huo4	kaku waku ko ka ge go eru
+奴	nu2	do nu yatsu me yakko
+怒	nu4	do nu ikaru okoru ikari
+友	you3	yuu u tomo
+抜		batsu hai hatsu nuku nukeru nukasu nukaru
+投	tou2	tou zu nageru
+没	mei2	botsu motsu bai mai ba ma tsukiru shinu oboreru shizumu bossuru
+設	she4	setsu sechi moukeru shitsuraeru mouke moshi
+撃		geki keki utsu
+殻		kaku koku kara
+支	zhi1	shi ki gi chou jou sasaeru eda wakareru tsukaeru
+技	ji4	gi ki waza
+枝	zhi1	shi ki gi eda
+肢	zhi1	shi teashi
+茎	jing1	kei kou you kuki
+怪	guai4	kai ke ayashii ayashimu
+軽		kei kyou kin karui karoyaka karugarushii karonjiru
+叔	shu1	shuku oji
+督	du1	toku unagasu hikiiru miru kami
+寂	ji4	jaku seki sabi sabishii sabireru shizuka
+淑	shu1	shuku yoi
+反	fan3	han hon tan hen ben soru sorasu kaesu kaette kaeru somuku
+坂		han hen hon ben saka
+板	ban3	han ban ben ita
+返	fan3	hen han hon kaesu kaeru
+販	fan4	han hon akinau hisagu
+爪	zhao3	sou shou tsume
+妥	tuo3	da ta yasui odayaka
+乳	ru3	nyuu ju nyu chichi chi
+浮	fu2	fu fuu hou uku ukareru ukabu ukaberu uki
+将	jiang1	shou sou ukeru okonau hata hikiiru masani motte
+奨		shou sou susumerususumu susumeru
+採	cai3	sai toru
+菜	cai4	sai na
+受	shou4	ju shuu tou ukeru ukaru uke
+授	shou4	ju shuu sazukeru sazukaru
+愛	ai4	ai e oshimu mederu itoshii kanashii
+払		futsu hitsu hotsu hi han hon harau sakarau harai
+広		kou hiroi hiromaru hiromeru hirogaru hirogeru
+拡		kaku hirogaru hirogeru hiromeru
+鉱		kou aragane
+弁		ben han ban hen wakimaeru wakeru kanmuri
+雄	xiong2	yuu kyuu gu yu o osu
+台	tai2	dai tai i shi ji utena yorokobu
+怠	dai4	tai dai i okotaru namakeru okotari
+治	zhi4	ji chi i tai osameru osamaru naoru naosu
+始	shi3	shi hajimeru hajimaru hajime hajimete
+胎	tai1	tai haramu
+窓		sou mado
+去	qu4	kyo ko ku saru
+法	fa3	hou furan nottoru nori hatsu hotsu okite
+会	hui4	kai e katsu au atsumaru
+至	zhi4	shi tetsu dechi itaru itari
+室	shi4	shitsu shichi shi muro heya
+到	dao4	tou itaru
+致	zhi4	chi itasu
+互	hu4	go ko tagai tagaini
+棄	qi4	ki suteru
+育	yu4	iku chuu ju sodatsu sodateru hagukumu
+撤	che4	tetsu dechi techi suteru hiraku
+充	chong1	juu shuu ateru mitasu michiru
+銃		juu shuu shu shuku tsutsu
+硫	liu2	ryuu sho so ri iou
+流	liu2	ryuu ru nagareru nagasu nagare
+允	yun3	in en jou makoto makotoni yurusu
+唆		sa sosonokasu
+出	chu1	shutsu sui shuchi deru dasu
+山	shan1	san sen yama
+拙		setsu sechi tsutanai
+岩	yan2	gan iwa
+炭	tan4	tan sumi
+岐		ki gi shi edamichi
+峠		touge
+崩	beng1	hou kuzureru kuzusu
+密	mi4	mitsu bitsu michi shigeshi hisoka hisokani
+蜜	mi4	mitsu michi bitsu hachimitsu
+嵐		ran arashi
+崎	qi2	i ki ge saki misaki kewashii
+入	ru4	nyuu juu ju iru ireru hairu shio
+込		komu komeru komi
+分	fen1	bun fun bu wakeru wakareru wakaru wakatsu
+貧	pin2	hin bin mazushii
+頒	ban1	han fun hen bun shiku wakeru
+公	gong1	kou ku shou shu ooyake kimi
+松	song1	shou ju matsu
+翁	weng1	ou okina
+訟	song4	shou ju you yu uttaeru uttae arasou
+谷	gu3	koku yoku roku tani kiwakiru kiwamaru
+浴	yu4	yoku abiru abiseru yuami
+容	rong2	you yu ireru katachi nanzo yurusu
+溶	rong2	you yu tokeru tokasu toku
+欲	yu4	yoku yu hossuru hoshii
+裕	yu4	yuu yu yutaka
+鉛	qian1	en namari
+沿	yan2	en sou
+賞	shang3	shou homeru
+党	dang3	tou shou nakama mura
+堂	tang2	dou tou takadono sumai
+常	chang2	jou shou tsune toko tsuneni tokoshie toki
+裳	shang	shou jou mo mosuso
+掌	zhang3	shou tanagokoro tsukasadoru
+皮	pi2	hi bi kawa
+波	bo1	ha hi nami
+婆	po2	ba ha baba
+披	pi1	hi ha he hiraku
+破	po4	ha hi yaburu yabureru
+被	bei4	hi bi koumuru oou kiru kabuseru ru raru
+残	can2	zan san nokoru nokosu sokonau
+殉		jun shun en shitagau
+殊	shu1	shu ju koto korosu tatsu kotoni
+殖	zhi2	shoku jiki shi ji fueru fuyasu ueru
+列	lie4	retsu rei tsuraneru
+裂	lie4	retsu rechi rei saku sakeru
+烈	lie4	retsu rechi hageshii
+死	si3	shi shinu
+葬	zang4	sou houmuru
+瞬	shun4	shun matataku matataki
+耳	er3	ji ni jou nyou mimi nomi
+取	qu3	shu sou shuu toru
+趣	qu4	shu shuu sou shoku soku omomuki unagasu omomuku
+最	zui4	sai satsu mottomo mo
+撮		satsu sachi sai se san setsu sechi toru tsumamu tsumami
+恥	chi3	chi hajiru haji hajirau hazukashii
+職	zhi2	shoku shiki toku doku yoki yoku shi tsukasa tsukasadoru tsutome
+聖	sheng4	sei shou sento hijiri
+敢	gan3	kan aete aetesuru
+聴		chou tei kiku yurusu
+懐		kai e futokoro natsukashii natsukashimu natsuku natsukeru idaku omoi kokoro omou futokoronisuru
+慢	man4	man ban ben men anadoru okotaru ogoru
+漫	man4	man ban sozoroni midari midarini
+買	mai3	bai mai kau
+置	zhi4	chi oku
+罰	fa2	batsu bachi hatsu bochi tsumi togame shioki
+寧	ning2	nei nyou izukunzo nanzo mushiro yasui yasuraka yasunjiru
+濁	zhuo2	daku taku joku nigoru nigosu nigori
+環	huan2	kan gen tamaki meguru wa
+還	hai2	kan sen gen kaesu kaeru mata meguru
+夫	fu1	fu fuu bu otto otoko kana kare sore
+扶	fu2	fu ho bu tasukeru
+渓		kei tani
+規	gui1	ki kei e keki kyaku tadasu nori bunmawashi
+替	ti4	tai tei tetsu techi kaeru kawaru sutareru
+賛		san tasukeru tataeru
+潜	qian2	sen hisomu moguru kakureru kuguru hisomeru
+失	shi1	shitsu itsu shichi ichi ushinau
+鉄		tetsu chitsu techi kurogane
+迭		tetsu tei itsu tagaini kawaru katamini
+臣	chen2	shin jin omi kerai
+姫		shin ki i hime
+蔵		zou sou kura osameru kakureru
+臓		zou sou harawata
+賢	xian2	ken kashikoi masaru
+堅	jian1	ken katai kataku
+臨	lin2	rin nozomu
+覧		ran miru
+巨	ju4	kyo go ko ookii
+拒	ju4	kyo go ku kobamu fusegu
+力	li4	ryoku riki chikara tsutomeru rikimu
+男	nan2	dan nan otoko
+労		rou ryou itawaru tsukareru negirau
+募	mu4	bo bu tsunoru mo
+劣	lie4	retsu rechi otoru
+功	gong1	kou ku isao
+勧		kan ken susumeru
+努	nu3	do nu tsutomeru yume
+励	li4	rei hagemu hagemasu
+加	jia1	ka ke kuwaeru kuwawaru kuwaete
+賀	he4	ga iwau ka yorokobu
+架	jia4	ka ke kakeru kakaru tana
+脇		kyou waki
+脅	xie2	kyou ken kyuu kou obiyakasu odosu odokasu waki obyakasu
+協	xie2	kyou kanau
+行	xing2	kou gyou an gou kan gan iku yuku okonau masani michi meguru yaru yukuyuku
+律	lv4	ritsu richi nori
+復	fu4	fuku fuu kaesu kaeru mata
+得	de2	toku eru uru
+従		juu shou ju sou shitagau shitagaeru shitagatte yori
+徒	tu2	to zu itazura kachi tada tomogara ada itazurani
+待	dai4	tai dai matsu
+往	wang3	ou iku yuku inasu inishie
+征	zheng1	sei shou utsu tairageru yuku toru
+径	jing4	kei komichi tadachini michi sashiwatashi
+彼	bi3	hi kare kano ka
+役	yi4	yaku eki tsutome edachi
+徳		toku oshie
+徹	che4	tetsu dechi toosu tooru
+徴		chou chi shirushi mesu
+懲	cheng2	chou koriru korasu korashimeru
+微	wei1	bi kasuka hisokani nai
+街	jie1	gai kai ki machi
+衡	heng2	kou gyou ou hakari hakaru
+稿	gao3	kou wara
+稼	jia4	ka ke kasegu minori ueru
+程	cheng2	tei hodo nori hakaru
+税	shui4	zei tai tan datsu tatsu etsu kei setsu mitsugi
+稚	zhi4	chi ji itokenai osanai
+和	he2	wa o ka yawaragu yawarageru nagomu nagoyaka aeru
+移	yi2	i shi utsuru utsusu
+秒	miao3	byou myou nogi
+秋	qiu1	shuu shu aki toki
+愁	chou2	shuu sou zou shu ju ureeru urei
+私	si1	shi watakushi hisokani watashi hisoka
+秩	zhi4	chitsu techi itsu tetsu jichi ichi tsuide fuchi
+秘	mi4	hi bechi betsu himeru kakusu hisoka
+称	cheng1	shou ageru kanau tataeru tonaeru hakari hakaru
+利	li4	ri kiku surudoi toshi yoi
+梨	li2	ri rei rai nashi
+穫	huo4	kaku waku ko go karu toriireru
+穂		sui ho
+稲		tou dou ine ina
+香	xiang1	kou kyou ka kaori kaoru koubashii
+季	ji4	ki sue toki
+委	wei3	i kuwashii sue suteru yudaneru
+秀	xiu4	shuu shu hiideru
+透	tou4	tou shuku suku sukasu sukeru toosu tooru
+誘	you4	yuu yu sasou izanau obiku
+穀	gu3	koku kou dou nu tanatsumono tanatsumotsu
+菌	jun1	kin ken kinoko
+米	mi3	bei mai me meetoru kome yone
+粉	fen3	fun ko kona deshimeetoru
+粘	zhan1	nen den nebaru
+粒	li4	ryuu tsubu
+粧		shou sou yosooi yosoou
+迷	mi2	mei bei bi mayou madou mayoi
+粋		sui sai iki
+糧	liang2	ryou rou kate
+菊	ju2	kiku kikunohana
+奥	ao4	ou iku yuu san oku kuma
+数	shu4	suu su sho saku soku shoku shuku kazu kazoeru shibashiba semeru shu
+楼	lou2	rou takadono
+類	lei4	rui rai ritsu tagui
+漆	qi1	shitsu shichi setsu sechi shi urushi
+様		you shou zou sama zama
+求	qiu2	kyuu gu ku motomeru motome
+球	qiu2	kyuu gu tama
+救	jiu4	kyuu ku sukuu sukui gu
+竹	zhu2	chiku take
+笑	xiao4	shou warau emu warai
+笠		ryuu kasa
+笹		sasa
+筋	jin1	kin ken gen kon gon suji
+箱	xiang1	shou sou hako
+筆	bi3	hitsu hichi hetsu hechi jou nyou fude
+筒	tong3	tou zu tsutsu
+等	deng3	tou tai hitoshii nado ra
+算	suan4	san sen kazu kazoeru
+答	da2	tou kotaeru kotae
+策	ce4	saku shaku kazutori tsue hakarigoto fuda muchi muchiutsu
+簿	bu4	bo ho haku choumen shaku
+築	zhu2	chiku kizuku tsuku
+人	ren2	jin nin hito
+佐	zuo3	sa tasukeru suke tasuke
+但	dan4	tan tadashi tada dan
+住	zhu4	juu chu ju sumu sumau todomaru yamu
+位	wei4	i kurai kuraisuru
+仲	zhong4	chuu naka
+体	ti3	tai tei hon bon karada
+悠	you1	yuu tooi haruka
+件	jian4	ken kudari kudan
+仕		shi ji tsukaeru tsukamatsuru
+他	ta1	ta hoka
+伏	fu2	fuku buku hoku fuu fuseru fusu shitagau
+伝		den ten tsutawaru tsutaeru tsutau tsute tsutae
+仏		butsu futsu hotsu hitsu botsu hotoke
+休	xiu1	kyuu ku yasumu yasumaru yasumeru ikou yameru
+仮		ka ke kaku han kari karini kariru
+伯	bo2	haku baku ha osa kami hatagashira
+俗	su2	zoku shoku narawashi
+信	xin4	shin tayori makaseru makoto
+佳	jia1	ka kai kei yoi
+依	yi1	i e yoru
+例	li4	rei retsu tatoeru tagui tameshi
+個	ge4	ko ka
+健	jian4	ken gen gon sukoyaka takeshi shitataka
+側	ce4	soku shoku shiki kawa katawara soba sobadateru sobameru
+侍	shi4	ji shi samurai saburau haberu
+停	ting2	tei chou todomaru todomeru jou
+値		chi choku jiki ne atai au
+倣		hou bou narau
+倒	dao4	tou taoreru taosu sakasama
+偵	zhen1	tei tou chou ukagau
+僧	seng1	sou shou bouzu
+億	yi4	oku yoku aa oshihakaru hakaru
+儀	yi2	gi nori yoi
+償	chang2	shou jou tsugunau tsugunai
+仙	xian1	sen sento sennin
+催	cui1	sai sui moyoosu unagasu moyooshi
+仁	ren2	jin ni nin hito itsukushimu
+侮	wu3	bu anadoru anadori
+使	shi3	shi tsukau shimu tsukai
+便	bian4	ben bin hen tayori sunawachi
+倍	bei4	bai hai somuku soranjiru masu
+優	you1	yuu u ou yasashii sugureru masaru yutaka wazaogi
+伐	fa2	batsu hatsu utsu kiru hokoru
+宿	su4	shuku shuu yado yadoru yadosu yadori
+傷	shang1	shou kizu itamu itameru sokonau yabureru kizutsukeru
+保	bao3	ho hou tamotsu yasunjiru
+褒		hou bu homeru
+傑	jie2	ketsu sugureru
+付	fu4	fu tsukeru tsuku ataeru
+符	fu2	fu bu warifu
+府	fu3	fu yakusho miyako
+任	ren4	nin jin makaseru makasu taeru ninau
+賃		chin jin nin yatou
+代	dai4	dai tai kawaru kaeru yo shiro
+袋	dai4	tai dai fukuro
+貸	dai4	tai toku kasu kariru
+化	hua4	ka ke ga bakeru bakasu kaeru kawaru
+花	hua1	ka hana
+貨	huo4	ka takara
+傾	qing1	kei kyou katamuku katamukeru kutsugaesu
+何	he2	ka nani nan ikubaku izure nanzo ga izuku
+荷	he2	ka ni ninau hasu
+俊	jun4	shun sugureru
+傍	bang4	bou hou byou katawara sou
+久	jiu3	kyuu ku hisashii
+畝	mu3	bou ho mo se une
+囚	qiu2	shuu ju toraeru
+内	nei4	nai dai dou nou zei uchi iru ireru
+丙	bing3	hei hyou hinoe
+柄	bing3	hei hyou gara e tsuka
+肉	rou4	niku jiku juu ju nyu shishi
+腐	fu3	fu kusaru kusareru kusarasu kutasu
+座	zuo4	za sa suwaru imasu kura
+卒		sotsu sai oeru owaru tsuini niwaka
+傘	san3	san kasa
+匁		monme
+以	yi3	i shi ji omou sudeni hanahada hikiiru mochiiru motte yueni
+似	si4	ji shi niru
+併	bing4	hei awaseru narabu shikashi
+瓦	wa3	ga gi ge guramu kawara
+瓶	ping2	bin hei byou kame
+宮	gong1	kyuu guu ku miya ie
+営		ei itonamu itonami
+善	shan4	zen sen yoi yokusuru yoshitosuru
+年	nian2	nen den dei nyou toshi minori yowai minoru
+夜	ye4	ya eki yaku yo yoru
+液	ye4	eki shaku yaku seki shiru
+塚		chou tsuka
+幣	bi4	hei zeni takara nusa
+弊	bi4	hei hai hetsu yabureru taoreru tsukareru kurushimu
+喚	huan4	kan yobu wameku
+換	huan4	kan gan kaeru kawaru
+融	rong2	yuu yu tooru tokeru
+施	shi1	shi se i hodokosu shiku
+旋	xuan2	sen zen meguru yubari
+遊	you2	yuu yu asobu asobi asobasu susabi
+旅	lv3	ryo tabi
+勿	wu4	mochi butsu botsu nakare nashi
+物	wu4	butsu motsu mochi mono
+易	yi4	eki i shi ji yaku yasashii anadoru osameru kaeru kawaru yasui
+賜	ci4	shi tamawaru tamau tamamono
+尿	niao4	nyou jou yubari ibari
+尼	ni2	ni ji jitsu dei nichi nai i ama
+泥	ni2	dei nai nyou detsu nechi doro hiji nazumu
+塀		hei kaki
+履	lv3	ri haku kutsu fumu
+屋	wu1	oku ya yane
+握	wo4	aku oku ou o nigiru nigiri
+屈	qu1	kutsu ketsu kagamu kagameru
+掘	jue2	kutsu guchi ketsu gachi kotsu gochi setsu horu
+堀		kutsu kotsu kuchi hori ana horu
+居	ju1	kyo ki ko iru inagara oku oru
+据	ju4	kyo ko sueru suwaru sue yoru
+層	ceng2	sou kasanaru kasa
+局	ju2	kyoku tsubone shikiru
+遅		chi okureru okurasu osoi matsu
+漏	lou4	rou ru ro moru moreru morasu
+刷	shua1	satsu setsu sechi suru haku hake
+尺	chi3	shaku seki monosashi
+尽	jin3	jin tsukusu tsukiru tsukasu kotogotoku
+沢		taku seki shaku eki sawa uruoi tsuya uruou uruosu
+訳		yaku wake toku eki
+択		taku jaku erabu
+昼	zhou4	chuu hiru
+戸		ko to he
+肩	jian1	ken kan kon kata
+房	fang2	bou hou fusa heya
+扇	shan4	sen ougi aogu
+炉	lu2	ro irori
+戻		rei rai ri retsu modosu modoru modori itaru motoru
+涙		rui ritsu rei rai retsu namida
+雇	gu4	ko go yatou yatoi
+顧	gu4	ko kaerimiru
+啓	qi3	kei hiraku mousu
+示	shi4	ji shi ki gi shimesu shimeshi
+礼	li3	rei rai ri iya uya
+祥	xiang2	shou saiwai
+祝	zhu4	shuku shuu shu cho iwau iwai hafuri norito
+福	fu2	fuku fuu saiwai himorogi
+祉		shi chi saiwai
+社	she4	sha ja yashiro koso kumiai
+視	shi4	shi ji miru
+奈	nai4	na dai nai da ikan karanashi
+尉		i utsu uchi yasunjiru jou osaeru
+慰	wei4	i nagusameru nagusamu nagusami
+款	kuan3	kan makoto yorokobu shirusu
+禁	jin4	kin kon gon todomeru taeru
+襟	jin1	kin kon eri
+宗	zong1	shuu sou mune tattobu
+崇	chong2	suu shuu sou zu shu agameru takai tattoi tattobu
+祭	ji4	sai sei matsuru matsuri
+察	cha2	satsu sechi akiraka sassuru shiru miru
+擦	ca1	satsu sechi suru sureru sasuru
+由	you2	yu yuu yui you yoshi yori yoru
+抽	chou1	chuu chu ju nuku hiku
+油	you2	yu yuu abura
+袖	xiu4	shuu ju sode
+宙	zhou4	chuu ju sora
+届	jie4	kai todokeru todoku todoke
+笛	di2	teki jaku fue
+軸	zhou2	jiku chiku yokogami shingi makimono
+甲	jia3	kou kan kinoe yoroi kabuto tsume
+押	ya1	ou kou osu osaeru oshi
+岬		kou misaki
+挿		sou shou sasu sashihasamu
+申	shen1	shin mousu kasaneru saru nobiru noberu
+伸	shen1	shin chin nobiru nobasu
+神	shen2	shin jin kami kan kou tamashii
+捜		sou shuu shou sagasu
+果	guo3	ka wa ra kan hatasu hateru hate hatashite kudamono
+菓		ka kudamono kashi
+課	ke4	ka kokoromiru
+裸	luo3	ra hadaka
+斤	jin1	kin kon ono
+析	xi1	seki shaku shi saku
+所	suo3	sho tokoro gari so
+祈	qi2	ki inoru inori
+近	jin4	kin gon kon chikai chikazuku
+折	zhe2	setsu shaku zetsu tei sei dai sechi oru ori oreru kujiku
+哲	zhe2	tetsu techi akiraka satoi
+逝	shi4	sei yuku setsu
+誓	shi4	sei zei ei setsu zechi chikau chikai
+暫	zan4	zan san shibaraku
+漸	jian4	zen sen san zan setsu sechi susumu youyaku
+断	duan4	dan tan tatsu kotowaru sadameru
+質	zhi4	shitsu shichi chi tadasu tachi moto tasukeru toru
+斥	chi4	seki shaku taku chaku sha sasu shirizokeru shirizoku
+訴	su4	so seki shaku uttaeru uttae
+昨	zuo2	saku zaku kinou
+詐	zha4	sa sha saku zaku itsuwaru
+作	zuo4	saku sa sho so tsukuru nasu tsukuri
+雪	xue3	setsu yuki susugu
+録		roku ryoku ryo shirusu sakan
+尋	xun2	jin shin tazuneru atatameru tsuide hiro tsune
+急	ji2	kyuu kou isogu kibishii
+穏		on odayaka
+侵	qin1	shin okasu
+浸	jin4	shin hitasu hitaru yaya
+寝	qin3	shin neru nekasu yameru mitamaya
+婦	fu4	fu onna tsuma yome
+掃	sao3	sou haku harau
+当	dang1	tou ataru ateru ate
+争	zheng1	sou arasou arasoi ikadeka
+浄		jou sei sou shin kiyoi kiyomeru kyoi toro
+事	shi4	ji zu shi koto tsukau tsukaeru kototosuru
+唐	tang2	tou kara morokoshi
+糖	tang2	tou ame satou
+康	kang1	kou yasui
+逮	dai3	tai tei oyobu
+伊	yi1	i kare kore tada
+君	jun1	kun kimi
+群	qun2	gun kun mureru mure mura muragaru
+耐	nai4	tai dai nai dou nou ji ni taeru
+需	xu1	ju shu zen nen dan nan nyu matsu motomeru nureru
+儒	ru2	ju nyu yawaraka uruosu shitagau
+端	duan1	tan sen ben men hashi ha hata tadashii hajime masani
+両		ryou futatsu
+満		man bon mon michiru mitasu mitsu ban
+画	hua4	ga kaku kai e egaku hakaru kagiru hakarigoto
+歯		shi shou ha yowai yowaisuru
+曲	qu1	kyoku koku ku magaru mageru kuma tsubusani kuse
+曹	cao2	sou zou tomogara tsukasa heya
+遭	zao1	sou au
+漕		sou zou shu kogu hakobu
+槽	cao2	sou zou oke kaioke fune kaibaoke
+斗	dou4 dou3	to shu tsu tou tomasu masu hishaku
+料	liao4	ryou hakaru
+科	ke1	ka shina toga
+図		zu to hakaru e
+用	yong4	you yu mochiiru motte hataraki
+庸	yong1	you yu tsune nanzo mochiiru ani
+備	bei4	bi hi sonaeru sonawaru tsubusani sonae
+昔	xi1	seki shaku saku mukashi
+錯	cuo4	saku shaku so seki tagau majiru majiwaru oku
+借	jie4	shaku sha seki kariru tatoi kari
+惜	xi1	seki oshii oshimu oshimurakuha shaku
+措	cuo4	so saku shaku seki oku
+散	san4	san chiru chirasu chirakasu chirakaru
+廿	nian4	juu niyuu den nijuu nyuu
+庶		sho koinegau chikai moromoro
+遮	zhe1	sha saegiru
+席	xi2	seki shaku mushiro
+度	du4	do to taku zu daku tabi nori hakaru wataru tashi memori
+渡	du4	to zu wataru watasu watashi
+奔	ben1	hon hashiru
+噴	pen1	fun hon fuku haku
+墳	fen2	fun bu hon bon haka
+憤	fen4	fun ikidooru ikidoori
+焼		shou yaku yakeru yaki
+暁		gyou kyou akatsuki satoru
+半	ban4	han nakaba nakabasuru
+伴	ban4	han ban tomonau tomo
+畔	pan4	han ban aze kuro somuku hotori
+判	pan4	han ban wakatsu wakareru wakeru wakaru
+券	quan4	ken tegata warifu
+巻		kan ken maku maki
+圏		ken kakoi
+勝	sheng4	shou katsu masaru sugureru taeru
+藤	teng2	tou dou fuji
+謄		tou utsusu
+片	pian4	hen han kata kire hira bira pensu
+版	ban3	han hen ban ita fuda
+之	zhi1	shi no kore yuku oite kono
+乏	fa2	bou hou toboshii
+芝	zhi1	shi shiba
+不	bu4	fu bu futsu fuu hi hotsu hochi buchi inaya sezu niarazu
+否	fou3	hi fu bi fuu ina arazu inaya shikarazu inamu
+杯	bei1	hai he sakazuki
+矢	shi3	shi ya chikau tsuraneru
+矯	jiao3	kyou tameru itsuwaru
+族	zu2	zoku soku sou su atsumaru yakara
+知	zhi1	chi shiru shiraseru
+智	zhi4	chi chie
+矛	mao2	mu bou hoko
+柔	rou2	juu nyuu sho nyu yawaraka yawarakai yawara yawarageru
+務	wu4	mu bu bou mou mo tsutomeru tsutome
+霧	wu4	mu bu bou mo kiri
+班	ban1	han wakeru
+帰		ki kaeru kaesu okuru totsugu
+弓	gong1	kyuu ku yumi
+引	yin3	in hiku hikeru
+弔		chou teki chaku tomurau tsuru
+弘	hong2	kou gu hiromu hiroi hiromeru
+強	qiang2	kyou gou kou tsuyoi tsuyomaru tsuyomeru shiiru kowai anagachi
+弱	ruo4	jaku nyaku yowai yowaru yowamaru yowameru
+沸	fei4	futsu hi fuchi hai he waku wakasu
+費	fei4	hi fuchi futsu tsuiyasu tsuieru tsuie
+第	di4	dai tei tada tsuide yashiki
+弟	di4	tei dai de teki jaku tai te otouto
+巧	qiao3	kou kyou takumi satoi
+号	hao4	gou kou kyou sakebu yobu yobina
+朽	xiu3	kyuu ku kuchiru
+誇	kua1	ko ka ke ku hokoru hokori
+汚		o u wa kegasu kegareru kegarawashii yogosu yogoreru kitanai kegare
+与	yu3	yo ataeru azukaru ka kumi kumisuru tameni to tomoni yori
+写	xie3	sha so utsusu utsuru utsushi
+身	shen1	shin ken kan gen mi mizukara
+射	she4	sha ja jaku seki eki yaku ya iru ateru sasu itou
+謝	xie4	sha ja ayamaru kotowaru wabi
+老	lao3	rou oiru fukeru oi
+考	kao3	kou kangaeru kangae
+孝	xiao4	kou kyou
+教	jiao4	kyou kou oshieru osowaru oshie shimu
+拷	kao3	gou kou utsu
+者	zhe3	sha mono
+煮	zhu3	sha sho niru nieru niyasu
+著	zhu4 zhe	cho chaku jaku arawasu ichijirushii arawareru kiru tsuku ichijirushi
+署	shu3	sho jo shirusu yakuwari
+暑	shu3	sho atsui atsusa
+諸	zhu1	sho sha jo kore moromoro moro
+猪	zhu1	cho i inoshishi
+渚		sho nagisa
+賭	du3	to tsu kake kakeru
+峡	xia2	kyou kou kai hazama
+狭	xia2	kyou kou semai sebameru sebamaru sa
+挟	xie2	kyou kou shou sou hasamu hasamaru sashihasamu
+追	zhui1	tsui tai ou
+師	shi1	shi osa miyako ikusa
+帥	shuai4	sui sotsu shutsu shuchi sei kashira hikiiru sochi
+官	guan1	kan tsukasa ooyake
+棺	guan1	kan hitsugi
+管	guan3	kan kuda fue
+父	fu4	fu bu ho chichi
+交	jiao1	kou kyou majiwaru majieru majiru mazaru mazeru kau kawasu komogomo
+効		kou kyou kiku itasu kikime narau
+較	jiao4	kaku kou kuraberu
+校	xiao4	kou kyou gyou kuraberu kase kangaeru
+足	zu2	soku shoku shu suu ashi tariru taru tasu
+促	cu4	soku shoku saku unagasu semaru
+距	ju4	kyo kezume tagau hedateru
+路	lu4	ro raku ji michi
+露	lu4	ro rou tsuyu arawareru arawa
+跳	tiao4	chou jou dou tou haneru tobu odoru
+躍	yue4	yaku teki odoru
+践	jian4	sen fumu
+踏	ta4	tou fumu fumaeru
+骨	gu3	kotsu kuchi hone
+滑	hua2	katsu kotsu gechi kochi suberu nameraka midasu
+髄		zui sui
+禍	huo4	ka wazawai
+渦	wo1	ka ke wa uzu
+過	guo4	ka sugiru sugosu ayamatsu ayamachi toga yogiru
+阪		han hon ban saka
+阿	a1	a aku achi oku omoneru kuma o
+際	ji4	sai sei kiwa majiwaru ai
+障	zhang4	shou sawaru fusegi fusegu hedate sawari
+随	sui2	zui sui shitagau
+陪	pei2	bai hai be shitagau
+陽	yang2	you chou jou itsuwaru kita hi minami
+陳	chen2	chin jin tsuraneru noberu furui
+防	fang2	bou hou fusegu tsutsumi
+附	fu4	fu bu hou tsuku
+院	yuan4	in en kan gan on
+陣	zhen4	jin chin jindate ikusa
+隊	dui4	tai tsui sui kumi
+墜	zhui4	tsui ochiru
+降	jiang4	kou oriru orosu furu kudasu kudaru taguru
+階	jie1	kai kizahashi shina hashigo
+陛		hei bei hi bi kizahashi
+隣		rin tonaru tonari
+隔	ge2	kaku keki kyaku hedateru hedataru hedatari
+隠		in on kakusu kakureru yoru
+堕		da ta ki okotaru ochiru kuzusu kuzureru
+陥		kan ochiiru otoshiireru toosu ken
+穴	xue2	ketsu gechi kitsu gichi ana
+空	kong1	kuu kou ku sora aku akeru kara munashii suku
+控	kong4	kou ku hikaeru hiku hikae
+突	tu1	totsu tatsu tsuku
+究	jiu1	kyuu ku kiwameru kiwamaru
+窒		chitsu detsu nechi tetsu techi fusagaru fusagu
+窃	qie4	setsu nusumu hisokani
+窪		wa a ei ai you kubo kubomu
+搾		saku sa shiboru
+窯	yao2	you kyou kou kama
+窮	qiong2	kyuu gu kiwameru kiwamaru
+探	tan4	tan ton sen zen saguru sagasu
+深	shen1	shin jin fukai fukamaru fukameru fukaku fukasa
+丘	qiu1	kyuu ku oka
+岳	yue4	gaku take
+兵	bing1	hei hyou ikusa tsuwamono
+浜		hin hou hyou hama
+糸	mi4	shi beki myaku ito
+織	zhi1	shoku shiki shi oru
+繕		zen sen tsukurou
+縮	suo1	shuku chijimu chijimaru chijimeru chijireru chijirasu naoi chijimi
+繁	fan2	han ha shigeshi shigeru
+縦		juu shou sou tate tatoi tatoe hanatsu hoshiimama yurusu
+線	xian4	sen suji
+締	di4	tei chi dai ji shimaru shimeru musubu
+維	wei2	i yui you yu kore tsuna tsunagu
+羅	luo2	ra ri ami usuginu tsuraneru usumono
+練	lian4	ren neru neriginu
+緒	xu4	sho cho sha o itoguchi
+続		zoku shoku tsuzuku tsuzukeru tsugu
+絵		kai e
+統	tong3	tou tsu suberu osameru suji
+絞	jiao3	kou kyou gyou shiboru shimeru shimaru kubiru
+給	gei3	kyuu kyou gou you kou gyou tamau
+絡	luo4	raku kaku karamu karamaru matou tsunagaru
+結	jie2	ketsu kechi kei gei musubu yuu yuwaeru musubi
+終	zhong1	shuu owaru oeru tsuini shu
+級	ji2	kyuu shina
+紀	ji4	ki osameru shirusu nori
+紅	hong2	kou ku gu beni kurenai aka akai momi
+納	na4	nou na nan tou dou osameru osamaru ireru
+紡	fang3	bou hou tsumugu
+紛	fen1	fun magireru magirasu magirawasu magirawashii midareru magau magai
+紹	shao4	shou jou tsugu
+経		kei kyou kin heru tatsu tateito tsune nori hakaru
+紳	shen1	shin ooobi
+約	yue1	yaku you ou aku keki tsuzumayaka tsuzumaru tsuzumeru
+細	xi4	sai sei hosoi hosoru komaka komakai hosomeru kuwashii
+累	lei4	rui ra ryou rai ru kasaneru shikirini shibaru wazurawase
+索	suo3	saku shaku so nawa motomeru
+総		sou su subete suberu fusa
+綿	mian2	men ben betsu wata tsuranaru
+絹		ken kinu
+繰		sou shou kuru kuri
+継		kei ki tsugu tsugi mama
+緑		ryoku roku riku midori
+縁		en tan fuchi enishi heri yukari yoru
+網	wang3	mou bou ami
+緊	jin3	kin kibishii chijimu
+紫	zi3	shi murasaki
+縛	fu4	baku haku ha shibaru
+縄		jou shou you bin min nawa tadasu
+幼	you4	you ou iku yuu osanai
+後	hou4	go kou nochi ushiro ato okureru shiri
+幽	you1	yuu yu kasuka kurai
+幾	ji3	ki ke ge iku chikai hotondo kizashi
+機	ji1	ki ke hata ori karakuri kizashi hazumi
+玄	xuan2	gen ken kuro
+畜	chu4	chiku kiku kyuu ku chuu chu takuwaeru yashinau kau
+蓄	xu4	chiku kiku takuwaeru takuwae
+弦	xian2	gen ken tsuru
+擁	yong1	you yu idaku
+滋	zi1	ji shi shigeru masu masumasu
+慈	ci2	ji itsukushimu itsukushimi
+磁	ci2	ji shi jishaku yakimono
+系	xi4	kei gei kakeru suji tsunagu
+係	xi4	kei ki kakaru kakari kakawaru tsunagu tsunagari
+孫	sun1	son mago
+懸	xuan2	ken ke gen kakeru kakaru
+却	que4	kyaku kaette shirizoku shirizokeru
+脚	jiao3	kyaku kya kaku ashi
+卸	xie4	sha orosu oroshi
+御	yu4	gyo go ga ge on osameru fusegu o oon mi
+服	fu2	fuku buku hyoku fuu fu shitagau kiru kimono
+命	ming4	mei myou bei man inochi oose mikoto
+令	ling4	rei osa shimu ryou iitsuke
+零	ling2	rei ren ryou amari ochiru furu kobosu koboreru
+齢		rei yowai
+冷	leng3	rei ryou tsumetai hieru hiya hiyasu hiyakasu sameru samasu hie suzushii
+領	ling3	ryou rei unaji eri osameru
+鈴	ling2	rei rin ryou suzu
+勇	yong3	yuu you yu isamu isamashii
+通	tong1	tsuu tsu tou tooru toosu kayou tsuuji toori
+踊		you yu odoru odori
+疑	yi2	gi ki gochi goki gyou gitsu gyoku utagau utagai utagaurakuha utagawashii kyou utagawashi
+擬	ni3	gi nazoraeru hakaru magai modoki
+凝	ning2	gyou gou koru korasu kogoru shikoru
+範	fan4	han ban nori
+犯	fan4	han bon okasu
+厄		yaku ga aku kurushimu wazawai
+危	wei1	ki gi abunai ayaui ayabumu
+宛	wan3	en utsu on uchi ate atakamo ateru zutsu sanagara
+腕	wan4	wan ude kaina
+苑		en on utsu un sono
+怨	yuan4	en on un uramu urami
+柳	liu3	ryuu ru yanagi
+卵	luan3	ran kon ra tamago
+留	liu2	ryuu ru tomeru tomaru todomaru todomeru
+貿	mao4	bou mo mu akinau kaeru
+印	yin4	in shirushi
+興	xing4	kou kyou kin okoru okosu okiru
+酉	you3	yuu yu tori minoru
+酒	jiu3	shu shuu sake saka
+酌	zhuo2	shaku kumu
+酵		kou kyou moto
+酷	ku4	koku kaku kibishii hanahada mugoi hanahadashii hanahadashi
+酬	chou2	shuu ju chuu mukui mukuiru
+酪		raku ro chichizake
+酢		saku zaku so su
+酔		sui you yoi
+配	pei4	hai be kubaru tsureai narabu naraberu
+酸	suan1	san sui su tsurai
+猶	you2	yuu kyuu you nao
+尊	zun1	son tattoi toutoi tattobu toutobu mikoto
+豆	dou4	tou zu shuu shu mame takatsuki
+頭	tou2	tou zu to chuu atama kashira koube kami
+短	duan3	tan mijikai
+豊		hou fuu bu rei rai fu yutaka toyo
+鼓	gu3	ko ku tsuzumi utsu tsuzumiutsu
+喜	xi3	ki shi yorokobu yorokobi
+樹	shu4	ju shu ueru ki tateru
+皿	min3	bei bou myou sara bai
+血	xue4	ketsu kechi chi
+盆	pen2	bon hon hachi
+盟	meng2	mei bei mou bou myou chikai chikau
+盗	dao4	tou nusumu nusumi
+温	wen1	on un atataka atatakai atatamaru atatameru
+監	jian1	kan miru
+濫	lan4	ran tan dan kan gan midarini midareru
+鑑	jian4	kan ken gan kagami kangamiru
+猛	meng3	mou myou bou takeshi
+盛	sheng4	sei jou moru sakaru sakan sakari
+塩		en shio
+銀	yin2	gin gon shirogane
+恨	hen4	kon gon uramu urameshii urami uramurakuha
+根	gen1	kon ne nezasu
+即	ji2	soku shoku sunawachi tsuku moshi
+爵	jue2	shaku sakazuki
+節	jie2	setsu sechi fushi misao notto
+退	tui4	tai ton shirizoku shirizokeru
+限	xian4	gen gon kan kagiru kagiri
+眼	yan3	gan gen gon manako me
+良	liang2	ryou rou yoi makotoni yaya
+朗	lang3	rou hogaraka akiraka
+浪	lang4	rou ran nami
+娘	niang2	jou nyou musume
+食	shi2	shoku jiki shi ji i kuu kurau taberu meshi
+飯	fan4	han meshi bon
+飲	yin3	in on nomu
+飢	ji1	ki ueru
+餓	e4	ga ueru
+飾	shi4	shoku kazaru kazari
+館	guan3	kan tachi tate yakata
+養	yang3	you yashinau yashinai
+飽	bao3	hou akiru akasu
+既	ji4	ki sudeni tsukiru
+概	gai4	gai kai ki kotsu oomune omomuki tokaki
+慨	kai3	gai kai nageku
+平	ping2	hei byou hen ben hyou taira hira tairaka tairagu tairageru hiratai
+呼	hu1	ko ka ku kou kyou yobu
+坪	ping2	hei tsubo hyou
+評	ping2	hyou hei hakaru agetsurau
+刈		kai gai ge karu kari
+希	xi1	ki ke koinegau nozomu mare
+凶	xiong1	kyou ku warui
+胸	xiong1	kyou ku mune muna
+離	li2	ri rei rai chi hanareru hanasu kakaru tsuku
+殺	sha1	satsu sai setsu sei shi korosu kezuru sogu herasu
+純	chun2	jun shun kin ton don sen zen shi kiito moppara
+鈍		don ton nibui niburu
+辛	xin1	shin karai kanoto tsurai
+辞	ci2	ji shi yameru kotoba kotowaru
+梓		shi azusa
+宰	zai3	sai tsukasa tsukasadoru
+壁	bi4	heki hyaku kabe
+避	bi4	hi bi sakeru
+新	xin1	shin atarashii arata nii ara sara
+薪	xin1	shin takigi
+親	qin1	shin oya shitashii shitashimu mizukara
+幸	xing4	kou gyou jou nyou saiwai sachi shiawase negau
+執	zhi2	shitsu shuu shu toru toraeru torawareru
+報	bao4	hou fu mukuiru mukui shiraseru
+叫	jiao4	kyou sakebu yobu
+糾	jiu1	kyuu kyou azanau tadasu
+収		shuu osameru osamaru
+卑	bei1	hi hitsu han iyashii iyashimu iyashimeru hikui
+碑	bei1	hi ha ishibumi tateishi
+陸	lu4	riku roku oka kuga
+睦		boku moku mutsubu mutsumajii
+勢	shi4	sei ikioi se
+熱	re4	netsu nechi zetsu atsui
+菱	ling2	ryou hishi
+陵	ling2	ryou misasagi oka shinogu
+亥	hai4	gai kai i
+核	he2	kaku kai kotsu gyaku goku gochi sane
+刻	ke4	koku kizamu toki kizami
+該	gai1	gai kai kaneru sono
+劾		gai kai koku goku sabaku shirabega tsutomeru
+述	shu4	jutsu shutsu noberu
+術	shu4	jutsu sui shutsu sube michi waza
+寒	han2	kan samui samusa
+醸		jou kamosu
+譲		jou yuzuru semeru
+壌		jou tsuchi
+嬢		jou dou musume
+毒	du2	doku dai toku tai sokonau dokusuru warui
+素	su4	so su shiroginu moto motoyori kiji
+麦	mai4	baku mugi
+青	qing1	sei shou chin ao aoi
+精	jing1	sei shou kuwashii shirageyone kokoro
+請	qing3	sei shin shou jou kou ukeru koi
+情	qing2	jou sei nasake kokoro makoto omomuki
+晴	qing2	sei hareru harasu hare
+清	qing1	sei shou jou shin kiyoi kiyomaru kiyomeru sumu
+静	jing4	sei jou shizu shizuka shizumaru shizumeru
+責	ze2	seki saku shaku sai shin semeru seme
+績	ji1	seki shaku umu tsumugu isao
+積	ji1	seki shaku shi tsumu tsumoru
+債	zhai4	sai saku sha shaku kari
+漬		shi ji tsukeru tsukaru tsuke hitasu hitaru
+表	biao3	hyou omote arawasu arawareru shirushi uwagi
+俵		hyou tawara
+潔	jie2	ketsu kechi isagiyoi isagyoi
+契	qi4	kei ketsu setsu kitsu chigiru kizamu warifu
+喫		kitsu keki kai kuu nomu
+害	hai4	gai kai katsu sokonau nanzo wazawai
+轄	xia2	katsu kai kusabi
+割	ge1	katsu waru wari wareru saku
+憲	xian4	ken nottoru nori
+生	sheng1	sei shou sou ikiru ikasu ikeru umareru umu ou haeru hayasu ki nama ubu
+星	xing1	sei shou hoshi
+姓	xing4	sei shou sou kabane
+性	xing4	sei shou saga tachi
+牲	sheng1	sei shou sou ikenie
+産		san umu umareru ubu
+隆	long2	ryuu takai nakadaka
+峰	feng1	hou fu mine
+縫	feng4	hou fuu nuu nuime
+拝		hai ogamu
+寿	shou4	ju shuu su kotobuki inochinagai kotohogi hisashii kotobuku kotohogu juu
+鋳		chuu shu iru
+籍	ji2	seki jaku sha fumi shaku
+春	chun1	shun haru
+椿		chin chun tsubaki
+泰	tai4	tai ookii hanahada yasui ogoru
+奏	zou4	sou shu kanaderu mousu susumeru
+実		jitsu mi minoru makoto makotoni mitasu michiru minori shitsu
+奉	feng4	hou bu fu tatematsuru
+俸		hou fu bu fuchi
+棒	bang4	bou hou tsue
+謹	jin3	kin kon gon tsutsushimu
+勤	qin2	kin gon ki tsutomeru tsutomaru tsutome
+漢	han4	kan tan kara
+嘆	tan4	tan nageku nagekawashii nageki
+難	nan2	nan dan da na katai muzukashii
+華	hua2	ka ke kai ge hana hanayaka
+垂	chui2	sui zui tsui tareru tarasu nannantosuru nannantosu
+睡	shui4	sui zui nemuri nemuru
+錘	chui2	sui tsui zui tsumu omori
+乗		jou shou noru noseru
+剰		jou amatsusae amari amaru
+今	jin1	kon kin ima
+含	han2	gan kan gon fukumu fukumeru
+吟	yin2	gin kin gon kon utau naku
+念	nian4	nen den omou yomu nenjiru
+琴	qin2	kin gon koto
+陰	yin1	in an on kage kageru oou kita kurai hisoka minami
+予	yu3	yo cho jo sha sho azukaru ataeru arakajime kanete tanoshimu ware
+序	xu4	jo sho tsuizu tsuide noberu
+預	yu4	yo azukeru azukaru arakajime
+野	ye3	ya yo sho jo no
+兼	jian1	ken kaneru kanete
+嫌	xian2	ken gen kirau iya utagau
+鎌		ren kama
+謙	qian1	ken herikudaru
+廉	lian2	ren kado yasui
+西	xi1	sei sai shi sen aku yaku nishi
+価		ka atai
+要	yao4	you iru kaname koshi mukaeru motomeru
+腰	yao1	you koshi
+票	piao4	hyou fuda
+漂	piao4	hyou tadayou
+標	biao1	hyou kozue shirushi shirusu sue tateru shime
+栗	li4	ritsu richi retsu rechi kuri ononoku
+遷	qian1	sen utsuru utsusu
+覆	fu4	fuku oou kutsugaesu kutsugaeru ooi fuu
+煙	yan1	en in kemuru kemuri kemui kemutai
+南	nan2	nan na minami dan
+楠		nan dan kusunoki kusu
+献	xian4	ken kon gi sa tatematsuru
+門	men2	mon bon kado
+問	wen4	mon bun tou toi ton
+閲		etsu kemisuru heru
+閥	fa2	batsu hatsu bochi iegara isao
+間	jian1	kan ken katsu getsu aida ma shizuka hisokani hedateru
+簡	jian3	kan ken erabu fuda
+開	kai1	kai ken hiraku hirakeru aku akeru
+閉	bi4	hei hetsu hechi tojiru tozasu shimeru shimaru
+閣	ge2	kaku takadono tana kannuki
+閑		kan gen shikiri shizuka narau ken
+聞	wen2	bun mon kiku kikoeru kikoe
+潤	run4	jun nin uruou uruosu urumu uruoi megumi
+欄	lan2	ran ren obashima tesuri
+闘		tou tatakau tatakai
+倉	cang1	sou shou kura
+創	chuang4	sou shou kizu hajime hajimeru
+非	fei1	hi arazu soshiru soreru
+俳		hai wazaogi
+排	pai2	hai bai be oshihiraku osu tsuraneru
+悲	bei1	hi kanashii kanashimu kanashimi
+罪	zui4	zai sai se tsumi tsumisuru
+輩	bei4	hai he tomogara yakara
+扉		hi tobira
+侯	hou2	kou go mato kimi
+候	hou4	kou go sourou ukagau matsu saburau
+決	jue2	ketsu etsu kei echi kechi kimeru kimaru kimari kime kesshite saku
+快	kuai4	kai ke kokoroyoi
+偉	wei3	i erai
+違	wei2	i chigau chigaeru saru tagau yokoshima
+緯	wei3	i yokoito
+衛	wei4	ei e etsu mamori mamoru
+韓	han2	kan gan igeta kara
+干	gan4	kan gan hosu hiru okasu tate motomeru
+肝	gan1	kan kimo
+刊	kan1	kan kizamu kezuru
+汗	han4	kan gan ase asesuru
+軒	xuan1	ken kon kan noki
+岸	an4	gan kishi
+幹	gan4	kan miki waza
+芋		u ku ko imo
+宇	yu3	u ie noki
+余	yu2	yo ya amaru amasu amari ware
+除	chu2	jo ji cho yo sho nozoku harau
+徐	xu2	jo sho omomuro
+叙	xu4	jo sho tsuizu tsuide noberu tsuideru
+途	tu2	to zu michi
+斜	xie2	sha ya ta naname
+塗	tu2	to ta zu nuru doro michi mamireru
+束	shu4	soku shoku shu taba tsuka tabaneru tsukaneru
+頼		rai tanomu tanomoshii tayoru tayori
+瀬		rai se
+勅		choku chiki imashimeru mikotonori
+疎		so sho utoi utomu arai mabara utonjiru
+速	su4	soku hayai hayameru sumiyaka
+整	zheng3	sei shou totonoeru totonou
+剣		ken tsurugi
+険		ken kan gan kewashii
+検		ken shiraberu
+倹		ken tsuzumayaka tsumashii
+重	zhong4	juu chou ju zu tou shuu shu e omoi kasaneru kasanaru omonjiru habakaru
+動	dong4	dou tou zu ugoku ugokasu yayamosureba ugoki
+勲		kun isao
+働		dou hataraku hataraki
+種	zhong3	shu chou shou ju tane ueru
+衝	chong1	shou shu tsuku
+薫		kun kaoru kaori kaorigusa
+病	bing4	byou hei yamu yamai urei uree
+痴	chi1	chi oroka shireru
+痘		tou zu mogasa
+症	zheng4	shou sei shirushi
+疾	ji2	shitsu jichi nikumu hayai yamai yamu
+痢		ri harakudari
+疲	pi2	hi bi shi tsukareru tsukarasu tsukare
+疫	yi4	eki yaku i yui eyami
+痛	tong4	tsuu tou tsu itai itamu itameru itaku itami
+癖		heki hyaku kuse
+匿	ni4	toku joku ji kakusu kakureru
+匠	jiang4	shou zou takumi
+医	yi1	i ei iyasu kusushi
+匹	pi3	hitsu hiki boku tagui taguu
+区	qu1	ku ou kou kyuu
+枢	shu1	suu ou shu kaname kururu toboso karakuri
+殴	ou1	ou ku kou o naguru tataku utsu
+欧	ou1	ou utau utsu haku
+抑	yi4	yoku yoki osaeru somosomo
+仰	yang3	gyou kou gou aogu oose aoru
+迎	ying2	gei gyou mukaeru
+登	deng1	tou to choku chiki noboru
+澄	cheng2	chou jou dou tou sumu sumasu sumi
+発		hatsu hotsu hai abaku okoru hanatsu tsukawasu hochi
+廃		hai sutareru sutaru
+僚	liao2	ryou tomo tsukasa
+寮		ryou tsukasa
+療	liao2	ryou shaku iyasu
+彫		chou horu
+形	xing2	kei gyou kata katachi arawareru
+影	ying3	ei you kage
+杉	shan1	san sen sugi
+彩	cai3	sai irodoru aya irodori tsuya
+彰	zhang1	shou akiraka arawasu arawareru sou aya
+彦	yan4	gen hiko
+顔		gan kao gen
+須	xu1	su shu han hen hige matsu mochiiru motomeru
+膨	peng2	bou byou hou fukuramu fukureru
+参	can1	san shin mairu azukaru majieru majiwaru mitsu
+惨	can3	san zan shin mijime itamu mugoi
+修	xiu1	shuu shu osameru osamaru
+珍	zhen1	chin mezurashii
+診	zhen3	shin chin miru
+文	wen2	bun mon bin min fumi aya kazaru
+対		tai tsui kotaeru soroi mukau narabu aite
+紋	wen2	mon bun aya moyou
+蚊	wen2	mon bun ka
+斉		sei sorou totonoeru hitoshii sai zai hitoshiku
+剤		zai sei sui mazeru soroeru
+済		sai sei zai sumu sumasu sukuu nasu watashi wataru
+斎		sai shi toki itsuki itsuku iwai iwau monoimi tsutsushimu
+粛		shuku tsutsushimu
+塁		rui rai ritsu toride
+楽		gaku raku gou gyou tanoshii tanoshimu konomu
+薬		yaku shaku ryaku kusuri
+率	lv4	sotsu ritsu sui rui setsu shutsu hikiiru shitagau oomune wariai
+渋		juu shuu shibu shibui shiburu
+摂		setsu jou shou kyou sou osameru kaneru kawaru toru
+央	yang1	ou ei you tsukiru nakaba
+英	ying1	ei ou you hana hanabusa hiideru
+映	ying4	ei you ou utsuru utsusu haeru
+赤	chi4	seki shaku aka akai akaramu akarameru
+赦		sha saku shaku yurusu
+変		hen kawaru kaeru
+跡	ji1	seki shaku ato
+蛮	man2	ban ebisu
+恋	lian4	ren kou koi koishii
+湾	wan1	wan irie
+黄	huang2	kou ou ki ko
+横	heng2	ou kou yoko yokogiru yokotaeru yokotawaru
+把	ba3	ha he be taba tsuka toru wa
+色	se4	shoku shiki iro
+絶		zetsu setsu taeru tayasu tatsu hanahada wataru
+艶		en tsuya namamekashii
+肥	fei2	hi bi koeru koe koyasu koyashi
+甘	gan1	kan kon amai amaeru amayakasu amanjiru umai
+紺		kon kan
+某	mou3	bou bai mo me soregashi
+謀	mou2	bou mu hakaru hakarigoto
+媒	mei2	bai me mou bou nakadachi nakoudo mai
+欺	qi1	gi ki azamuku
+棋	qi2	ki gi go
+旗	qi2	ki gi hata
+期	qi1	ki go gi chigiru
+碁		go ki gi
+基	ji1	ki moto motoi motozuku
+甚	shen4	jin shin so hanahada hanahadashii nani
+勘	kan1	kan kon kangaeru
+堪	kan1	kan kon shin tan taeru
+貴	gui4	ki tattoi toutoi tattobu toutobu takai
+遺	yi2	i yui sui zui okuru suteru nokosu nokoru wasureru
+遣	qian3	ken tsukau tsukawasu yaru shimu
+舞	wu3	bu mu mau mai
+無	wu2	mu bu nai nakare
+組	zu3	so sho kumu kumi kumihimo
+粗	cu1	so zo arai hobo
+租	zu1	so sho sou shu mitsugi
+祖	zu3	so sha sho hajime jiji
+阻	zu3	so sho habamu kewashii hedateru
+査		sa sha ze sai shiraberu
+助	zhu4	jo sho zo tasukeru tasukaru suke
+宜	yi2	gi mube yoi yoroshii
+畳		jou chou tatamu tatami kasanaru kasaneru
+並	bing4	hei byou hou bou nami naraberu narabu narabini
+普	pu3	fu ho amaneshi
+譜	pu3	fu ho shirusu
+湿	shi1	shitsu shuu tou gou shimeru shimesu uruou uruosu
+顕		ken gen akiraka arawasu arawareru
+繊		sen hosoi chiisai shinayaka
+霊		rei ryou tama
+業	ye4	gyou gou gyuu waza sudeni
+撲	pu1	boku hoku haku utsu
+僕	pu2	boku hoku shimobe yatsugare
+共	gong4	kyou kou ku gu tomo tomoni tomonisuru domo
+供	gong1	kyou ku gu sonaeru tomo domo sonae
+異	yi4	i koto ayashii kotonaru kotonisuru
+翼	yi4	yoku tsubasa tasukeru
+洪	hong2	kou gu oumizu
+港	gang3	kou minato
+暴	bao4	bou baku hyoku haku abaku abareru niwaka
+爆	bao4	baku hou hyou haku hoku boku hazeru sakeru yaku
+恭	gong1	kyou ku uyauyashii
+選	xuan3	sen san setsu satsu erabu
+殿	dian4	den ten tono dono shingari
+井	jing3	sei shou i ido
+囲		i tou kakomu kakou kakoi kakomi muchi
+耕	geng1	kou tagayasu
+亜		a aku tsugu atsu ou
+悪		aku o ko warui aa ashi izukuni izukunikaizukunzo nikumu izukunso
+円		en marui maru madoka
+角	jiao3	kaku roku koku kado tsuno kisou kuraberu sumi
+触	chu4	shoku kou gu soku shu fureru sawaru fure
+解	jie3	kai ge toku tokasu tokeru satoru
+再	zai4	sai sa futatabi
+講	jiang3	kou hakaru hanashiau
+購	gou4	kou aganau
+構	gou4	kou kamaeru kamau kamae
+溝	gou1	kou mizo
+論	lun4	ron rin agetsurau sadameru toku
+倫	lun2	rin tagui michi tsuide
+輪	lun2	rin wa
+偏	pian1	hen katayoru hitoeni
+遍	bian4	hen amaneshi
+編	bian1	hen ben amu tojiito fumi
+冊	ce4	satsu saku san sou shaku fumi
+典	dian3	ten tsukasadoru nori fumi sakan
+氏	shi4	shi ji sei shou uji
+紙	zhi3	shi kami
+婚	hun1	kon engumi
+低	di1	tei hikui hikumeru hikumaru
+抵	di3	tei tai da shi ataru ateru
+底	di3	tei tai soko nanzo
+民	min2	min bin tami
+眠	mian2	min ben men bin nemuru nemui nemuri
+捕	bu3	ho fu bu toraeru torawareru toru tsukamaeru tsukamaru
+浦	pu3	ho fu ura
+蒲	pu2	bu ho fu haku baku kama gama
+舗		ho shiku mise
+補	bu3	ho fu oginau
+邸		tei tai chi ji yashiki
+郭	guo1	kaku kuruwa
+郡		gun kun koori
+郊	jiao1	kou matsuru inaka
+部	bu4	bu ho hou suberu wakeru be tsukasa
+都	dou1 du1	to tsu cho miyako subete
+郵	you2	yuu yu zui sui shukuba
+邦	bang1	hou kuni
+郷		kyou gou kou sakini sato mukau furusato
+響	xiang3	kyou hibiku hibiki
+郎	lang2	rou otoko
+廊	lang2	rou watadono
+盾	dun4	jun shun in ton don tate
+循	xun2	jun shun shitagau meguru
+派	pai4	ha hai baku wakare wakareru
+脈	mai4	myaku baku suji
+衆		shuu shu ooi
+逓		tei tagaini kawaru
+段	duan4	dan tan kitaeru wakachi
+鍛	duan4	tan kitaeru
+后	hou4	kou go ato kisaki nochi kimi
+幻	huan4	gen kan kyou maboroshi
+司	si1	shi tsukasa tsukasadoru
+伺	ci4	shi ukagau ukagai
+詞	ci2	shi ji kotoba
+飼	si4	shi kau yashinau ji
+嗣		shi ji tsugu
+舟	zhou1	shuu shu fune funa
+舶	bo2	haku byaku oobune oubune
+航	hang2	kou gou wataru
+般	ban1	han ban hatsu meguru
+盤	pan2	ban han tarai oozara
+搬	ban1	han soku utsusu hakobu
+船	chuan2	sen en zen fune funa
+艦	jian4	kan gan ikusabune
+艇	ting3	tei jou fune
+瓜	gua1	ka uri
+弧		ko ku o u kyumi
+孤	gu1	ko hitori minashigo
+繭	jian3	ken mayu
+益	yi4	eki yaku masu masumasu
+暇	xia2	ka ge hima itoma
+敷	fu1	fu shiku shiki
+来	lai2	rai kuru kitaru kitasu
+気		ki ke iki
+汽	qi4	ki kai itsu ke kitsu kochi ochi yuge mizuke
+飛	fei1	hi tobu tobasu
+沈	shen3 chen2	chin shin jin tan don shizumu shizumeru
+妻	qi1	sai sei shi tsuma meawaseru
+衰	shuai1	sui sa se shi sai otoroeru
+衷	zhong1	chuu chu uchi magokoro
+面	mian4	men ben omo omote tsura
+革	ge2	kaku kyoku kawa aratamaru aratameru
+靴	xue1	ka kutsu
+覇		ha haku hatagashira
+声	sheng1	sei shou kei koe kowa
+呉		go kure kureru
+娯		go gu tanoshimu ku
+誤	wu4	go ayamaru ayamari
+蒸	zheng1	jou shou musu mureru murasu moromoro ogara
+承	cheng2	shou jou sou sei chou zou uketamawaru ukeru
+函	han2	kan gon gen hako ireru
+極	ji2	kyoku goku keki kyaku kiwameru kiwamaru kiwami kiwamete kimaru kimeru goki mune
+牙	ya2	ga ge kiba kibahen ha
+芽	ya2	ga ge me megumu
+邪	xie2	ja ya sha yo ka naname yokoshima
+雅	ya3	ga a tsune miyabiyaka
+釈		shaku seki eki yaku suteru toku tokeru yurusu
+番	fan1	ban han hon bon ha ba hi bi tsugai tsugau tsugaeru
+審	shen3	shin han tsumabiraka
+翻	fan1	hon han hen hirugaeru hirugaesu tobu toru
+藩		han magaki
+毛	mao2	mou bu bou ke
+耗	hao4	mou kou bou heru
+尾	wei3	bi mi o
+宅	zhai2	taku chaku jaku tsu ta to ie oru yaka yake sumau
+託	tuo1	taku ta kakotsukeru yoru kakotsu
+為	wei4	i osameru tame tari tsukuru nasu nari
+偽	wei3	gi i ka ga itsuwaru nise itsuwari
+長	zhang3	chou jou nagai osa take takeru nagaku
+張	zhang1	chou haru hari
+帳	zhang4	chou tobari hari
+脹	zhang4	chou fukureru
+髪		hatsu hai kami
+展	zhan3	ten nobasu nobiru noberu tsuraneru
+喪	sang4	sou mo ushinau horobiru
+巣		sou su sukuu
+単		tan hitoe hitotsu
+戦		sen ikusa tatakau ononoku soyogu
+禅	chan2	zen sen yuzuru shizuka
+弾		dan tan hiku hazumu tama tadasu hajiku
+桜		ou you sakura
+獣		juu shuu shu kemono kedamono
+脳		nou dou noumiso
+悩		nou dou nayamu nayamasu nayami nayamaseru
+厳		gen gon gan ogosoka kibishii ikameshii imashimeru itsukushi
+鎖	suo3	sa kusari tozasu
+挙		kyo ko ageru agaru kozotte kozoru
+誉	yu4	yo homare homeru
+猟		ryou karu kari
+鳥	niao3	chou shaku saku tou tori
+鳴	ming2	mei bei myou naku naru narasu
+鶴	he4	kaku tsuru
+烏	wu1	u o a an en karasu izukunzo izukunso
+蔦		chou tsuta
+鳩		kyuu ku chi ji gu hato atsumeru
+鶏		kei niwatori tori
+島	dao3	tou shima
+暖	nuan3	dan nan kan no non nou ken atataka atatakai atatamaru atatameru
+媛		en on hime
+援	yuan2	en on kan gan tasuke tasukeru hiku
+緩	huan3	kan ken yurui yuruyaka yurumu yurumeru
+属	shu3	zoku shoku shu tsuku yakara sakan
+嘱	zhu3	shoku soku tanomu
+偶	ou3	guu gou gu tagui tamatama
+遇	yu4	guu gu gyou au ku motenasu tamatama
+愚	yu2	gu oroka
+隅		guu gu sumi
+逆	ni4	gyaku geki saka sakarau arakajime mukaeru
+塑	su4	so su deku
+岡	gang1	kou oka
+鋼	gang1	kou hagane
+綱	gang1	kou tsuna
+剛	gang1	gou kowai tsuyoi
+缶	fou3	kan fuu fu hotogi kama
+陶	tao2	tou dou you sue tanoshimu
+揺		you yureru yuru yuragu yurugu yusuru yusaburu yusuburu ugoku
+謡		you utai utau
+就	jiu4	shuu ju tsuku tsukeru nasu naru tsuite tsuiteha
+懇	ken3	kon nengoro
+墾	ken3	kon gon hiraku
+免	mian3	men fu ben ban man bun mon manukareru yurusu
+逸	yi4	itsu ichi ushinau soreru hashiru hayaru
+晩		ban okureru osoi kure kureru
+勉	mian3	ben men tsutomeru hagemasu
+象	xiang4	shou zou kata katadoru nori
+像	xiang4	zou shou you katachi katadoru
+馬	ma3	ba me bo mo uma ma
+駒		ku koma
+験		ken gen akashi shirushi tameshi tamesu
+騎	qi2	ki gi noru
+駐	zhu4	chuu chu todomaru todomeru
+駆		ku kyuu kakeru karu
+駅		eki yaku umaya
+騒		sou shou sawagu urei sawagashii
+駄		da ta tai dai noseru
+驚	jing1	kyou kei odoroku odorokasu
+篤		toku atsui
+騰	teng2	tou agaru noboru
+虎	hu3	ko ku tora
+虜	lu3	ryo toriko
+膚	fu1	fu ryo ro hada
+虚	xu1	kyo ko munashii
+戯		gi ki ge ko tawamureru zareru tawamure
+虞		gu osore ureeru hakaru omonpaka
+慮	lv4	ryo ro roku ru omonpakaru omonpaka
+劇	ju4	geki keki hageshii gyaku
+虐	nve4	gyaku shiitageru sokonau
+鹿	lu4	roku shika ka shishi
+薦	jian4	sen shin susumeru komo shikirini kusayomogi
+慶	qing4	kei kyou yorokobu yoi
+麗	li4	rei rai shi ri reki ryaku uruwashii tsuku tsuranaru narabu uraraka
+熊	xiong2	yuu kyuu gu yu dai nai kuma
+能	neng2	nou dou dai nai tai kyuu gu atau taeru hataraki yokusuru
+態	tai4	tai sama sugata wazato
+寅	yin2	in i tora
+演	yan3	en in noberu
+辰	chen2	shin jin tatsu toki
+辱	ru3	joku niku hazukashimeru katajikenai hazukashime katajikena
+震	zhen4	shin furuu furueru
+振	zhen4	shin furu furuu furi
+娠		shin haramu
+唇	chun2	shin shun kuchibiru
+農	nong2	nou dou nu kusagiru tagayasu
+濃	nong2	nou nyu nu jou dou koi komayaka
+送	song4	sou okuru okuri
+関		kan wan seki kakawaru kannuki ken
+咲		shou saku saki warau
+鬼	gui3	ki oni
+醜	chou3	shuu shu minikui tagui shiko nikumu
+魂	hun2	kon gon tamashii
+魔	mo2	ma ba mamono
+魅	mei4	mi bi mononoke bakemono sudama
+塊	kuai4	kai ke katamari tsuchikure
+襲	xi2	shuu juu osou kasane kasaneru tsugu
+嚇	xia4	kaku ke ka kyaku odosu
+朕		chin jin ware kizashi
+雰		fun bun kiri
+箇		ka ko
+錬		ren tou tsu kan neru
+遵	zun1	jun shun shitagau
+罷	ba4	hi be bi hiki hai ha hyoku tsukareru yameru makaru
+屯	tun2	ton chun tamuro tamurosuru
+且	qie3	sha sho so zo katsu shibaraku
+藻	zao3	sou mo
+隷		rei rai ri retsu shitagau shimobe
+癒	yu4	yu ieru iyasu
+丹	dan1	tan aka ni
+潟		saku jaku seki teki shaku kata
+丑	chou3	chuu chu ushi
+卯		bou myou u
+巳		shi ji mi
+此	ci3	shi kore koko kaku kokoni kono
+柴	chai2	sai ze ja sa shi shiba
+砦		sai ze toride
+些	xie1	sa sha sei sai isasaka
+髭		shi hige
+璃	li2	ri
+禽	qin2	kin gon tori toriko
+檎		go kin gon
+憐	lian2	ren rin awaremi awaremu
+燐		rin onibi
+麟	lin2	rin
+鱗		rin uroko
+奄	yan3	en oou tachimachi
+庵		an ou iori
+掩	yan3	en an on you oou
+俺	an3	en you an ore
+悛		shun sen aratameru
+駿		shun sugureru ookii nagai
+峻	jun4	shun kewashii takai kibishii
+竣		shun sen owaru
+臼	jiu4	kyuu gu hou bu usu
+舅	jiu4	kyuu gu shuuto
+鼠	shu3	so sho nezumi
+鑿	zao2	saku sou soku zou zaku zoku ugatsu nomi
+毀	hui3	ki kobotsu soshiru yaburu yaseru
+艘	sou1	sou shou shuu shu fune
+犀	xi1	sai sei shi katai surudoi
+皐		kou satsuki sawa sakai
+脊	ji3	seki shaku se sei
+畷		tetsu techi tei te sei se nawate
+綴	zhui4	tei tetsu setsu sechi sui techi te tsuzuri tsuzuru tojiru
+爾	er3	ji ni dei nai shikari nanji nomi sono
+璽		ji shi shirushi
+鎧		gai kai yoroi
+凱	kai3	gai kai kachidoki yawaragu
+妖	yao1	you kou kyou ayashii namameku
+沃	wo4	yoku oku ou waku sosogu koeru
+呑		don ten ton nomu
+韮		kyuu nira kyou ku
+籤	qian1	sen kuji kazutori
+懺		san zan sen kuiru
+芻	chu2	su suu shu shuu magusa
+雛	chu2	suu shu su ju hina
+趨	qu1	suu shu shoku soku omomuku hashiru
+尤	you2	yuu u mottomo toga togame togameru
+稽		kei kangaeru todomeru
+厖		bou mou ookii
+采	cai3	sai sou su toru aya une koto
+或	huo4	waku koku yoku iki aru aruiha
+斬	zhan3	zan san kiru
+兎		to usagi u
+也	ye3	ya e i nari ka mata
+尭	yao2	gyou takai
+巴	ba1	ha he tomoe
+甫	fu3	ho fu suke hajime
+疋	pi3	sho so ga hitsu hiki ashi
+菫		kin sumire
+曼	man4	man ban nagai hiku hiroi
+巾	jin1	kin kon haba ooi kire chikiri fukin
+云	yun2	un iu kokoni
+卜	bo bu3	boku hoku uranai uranau bokunoto
+喬	qiao2	kyou gyou takai
+莫	mo4	baku bo maku mo myaku beki kure nakare nai
+倭		wa i yamato shitagau
+侠	xia2	kyou kyan otokodate
+倦	juan4	ken gen umu tsukareru
+佼		kou kyou utsukushii
+俄	e2	ga niwaka
+佃		den ten tsukuda
+伶	ling2	rei ryou wazaogi
+仔	zi3	shi sai ko taeru
+仇	chou2	kyuu ku ada kataki adasuru gu
+伽		ka ga kya togi
+僅	jin3	kin gin wazuka wazukani
+僻	pi4	heki hei hyaku byaku bai hi higamu sakeru
+儲	chu3	cho jo takuwae moukeru soe takuwaeru
+倖		kou gyou saiwai
+僑	qiao2	kyou gyou takai
+侶	lv3	ryo ro tomo
+伎		ki gi shi waza
+侃		kan tsuyoi
+倶		ku gu tomoni
+侭		jin shin mama kotogotoku
+佑	you4	yuu u tasukeru jou
+俣		mata
+傭	yong1	you chou yu yatou yatoi atai hitoshii
+偲		shi sai shinobi shinobu
+脩		shuu yuu chou shou shu u osameru nagai hojishi
+倅		sotsu sai se sochi segare
+做	zuo4	sa nasu saku tsukuru
+凄	qi1	sei sai sugoi susamajii samui
+冴		ko go sae saeru kooru hieru
+凋		chou shibomu ochibureru
+凌	ling2	ryou shinogu
+冶	ye3	ya iru
+凛	lin3	rin samui susamajii osoreru
+凧		tako
+凪		nagi nagu
+夙		shuku tsutoni hayai
+鳳	feng4	hou fuu bu ootori
+劉	liu2	ryuu ru korosu
+刹	sha1	setsu satsu sechi hatabashira tera kuni
+剥	bo1	haku hagareru hagu hageru muku saku
+剃	ti4	tei tai soru
+匂		nioi niou
+勾	gou1	kou ku magaru nozoku kagi
+厭	yan4	en on you ou yuu an akiru itou
+雁	yan4	gan gen kari
+贋		gan kan nise
+厨	chu2	zu chuu chu kuriya
+仄		soku shoku shiki katamuku honoka
+哨	shao4	shou sou chou mihari
+嘲	chao2	chou tou azakeru
+咎		kyuu kou ku toga togameru
+囁		shou nyou jou setsu sasayaku
+喋		chou tou kyou jou dou shaberu tsuibamu
+咽	yan4	in etsu en echi on nodo nomu musebu
+嘩	hua1	ka kamabisushii ke kamabisushi yakamashii
+噂		son uwasa
+咳	hai1	gai kai ai seki shiwabuki
+喧	xuan1	ken kan kamabisushii kamabisushi
+喉	hou2	kou go nodo
+唾	tuo4	da ta tsuba
+叩		kou ku tataki tataku hikaeru
+嘘		kyo ko uso fuku
+啄	zhuo2	taku toku kuchibashi tsuibamu
+呪		ju shu zu shuu noroi norou majinai
+吠		hai bai bei hoe hoeru
+吊	diao4	chou tsuri tsuru tsurusu tomurau
+噛		gou gyou kami kajiru kamu
+叶	ye4	kyou kanai kanau
+吻	wen3	fun bun mon kuchisaki kuchibiru
+吃	chi1	kitsu ketsu kochi domoru
+噺		hanashi
+噌		so sou shou jou kamabisushi
+唄		bai be hai uta
+叱		ka ke shichi shitsu shikaru
+邑	yi4	yuu ou mura oozato ureeru kuni miyako
+呆	dai1	hou bou ho tai gai dai akireru oroka
+喰		san son kui kuu kurau
+埴		shoku shi jiki hani
+坤	kun1	kon hitsujisaru tsuchi
+堆	dui1	tai tsui te uzutakai
+壕		gou kou hori
+垢		kou ku kiku koku aka haji
+坦	tan3	tan taira
+埠		fu ho hatoba tsuka
+填	tian2	ten chin den jin shi hameru uzumeru fusagu
+堰		en on seki seku
+堵	du3	to tsu ja sha kaki
+嬰	ying1	ei you midorigo fureru
+姦	jian1	kan ken kashimashii midara
+妬		to tsu seki shaku netamu
+婢		hi bi hashitame
+婉	wan3	en wan on utsukushii shitagau
+娼		shou asobime
+妓	ji4	gi ki wazaogi
+娃	wa2	a ai e wa utsukushii
+姪		tetsu chitsu dechi jichi mei oi
+嫉		shitsu jichi ji shi nikumu netamu
+嬬		ju dou nu nyu shu tsuma yowai sobame
+姥	lao3	bo mo uba baba
+姑	gu1	ko ku shibaraku shuutome oba
+姐	jie3	so sha shi sho se ane anego
+嬉		ki ureshii tanoshimu
+孕	yun4	you haramu
+孜		shi tsutomeru
+宥		yuu u nadameru yurusu
+寓	yu4	guu gu gyo go yoru yoseru kakotsukeru
+宏	hong2	kou gou hiroi hiro
+牢	lao2	rou ru ryuu katai hitoya
+塞	sai1	sai soku fusagu michiru toride
+宋	song4	sou su sumai oru
+宍		niku shishi
+屠	tu2	to cho zu jo hofuru
+屁	pi4	hi he
+屑	xie4	setsu sotsu sechi sochi kuzu isagiyoi isagyoi
+尻		kou shiri
+屡	lv3	ru shibashiba
+屍	shi1	shi shikabane kabane
+屏	ping2	byou hei shirizoku shirizokeru oou
+嵩		suu shu shuu kasamu takai kasa
+崚		ryou
+峨		ga takane ikameshii
+崖	ya2	gai ge gi gake
+嶺	ling3	rei ryou mine
+嵌	qian4	kan gan san zan ana hameru
+嵯		sa shi kewashii takai
+帖	tie1	chou jou kakimono
+幡		han ban hon man hata
+幟	zhi4	shi nobori
+庖		hou byou kuriya
+廓	kuo4	kaku kuruwa toride
+庇		hi kabau hisashi oou
+鷹	ying1	ou you taka
+庄	zhuang1	shou sou hou byou inaka murazato
+廟	miao4	byou myou tamaya mitamaya yashiro
+彊		kyou gou shiiru tsuyoi
+弥	mi2	bi mi gei ya iya iyoiyo amaneshi wataru hisashii tooi
+弛		chi shi i yurumu
+粥	zhou1	iku shuku bi mi kayu hisagu
+挽	wan3	ban man ben men hiku
+撞	zhuang4	dou shu tou jou tsuku
+扮	ban4	fun ke bun kai han hen yosoou
+掠	lve4	ryaku ryou kasumeru kasuru kasureru
+挨	ai1	ai hiraku
+掴		kaku tsukami tsukamu
+捺		natsu datsu nachi osu
+捻		nen jou nyou detsu nechi den hineru tsumamu yoru
+掻		sou shou kaku
+撰	zhuan4	sen san zan erabu
+拭	shi4	shoku shiki nuguu fuku nugui
+揃		sen soroi sorou soroeru kiru
+捌		hachi hatsu hetsu sabaki sabaku sabakeru betsu
+撹		kaku kou midasu
+摺		shou rou suri suru hida
+按	an4	an atsu achi osaeru shiraberu
+捉	zhuo1	soku saku toraeru
+拶		satsu sachi semaru
+播	bo1	ha han ban maku
+揖		yuu shuu juu i eshaku yuzuru osu
+托	tuo1	taku tanomu
+捧	peng3	hou fu bu sasageru
+撚		nen den en hineru yoru yori
+挺	ting3	tei chou nuku
+擾	rao3	jou nyou dou nou midasu midareru wazurawashi
+捗		choku ho bu chiki hakadoru
+撫	fu3	bu fu bo mo naderu
+撒	sa1	san satsu maku
+擢		teki taku joku nukinderu ageru nuku
+捷	jie2	shou sou hayai katsu
+抉		ketsu etsu echi kechi eguru
+怯		kyou kou obieru ojiru
+惟	wei2	i yui bi mi omou omouni kore tada
+惚		kotsu kochi horeru houkeru bokeru
+怜	lian2	rei ren ryou awaremu satoi
+惇		ton jun shun atsui makoto
+憧		dou shou shu tou zuu zu jou akogareru
+恰	qia4	katsu kou atakamo
+恢	hui1	kai ki ke hiroi
+悌		tei dai tai teki jaku sunao yasuraka hiraku
+湧	yong3	yuu you waku
+澪		rei ryou mio
+洸		kou ou honoka
+滉		kou ou hiroi
+漱		shuu shu sou ugai susugu
+洲	zhou1	shuu su shima
+洵		jun shun ken makotoni makoto
+滲	shen4	shin rin shimiru nijimu
+洒	sa3	sai sha sei shi sen son se sa arau
+沐		boku moku arau
+泪	lei4	rui namida rei
+渾	hun2	kon gon subete nigoru
+沙	sha1	sa sha shi suna yonageru
+涜		toku kegasu mizo tou kegare
+淫	yin2	in en you midara hitasu hoshiimama
+梁	liang2	ryou rou utsubari hashi hari yana
+澱		den ten ori yodo yodomu doro
+氾		han hon bon hirogaru
+洛	luo4	raku matou tsuranaru
+汝		jo nyo nanji
+漉		roku koshi kosu suku
+瀕		hin hotori
+濠		gou kou hori
+溌		hatsu moru tobichiru sosogu
+溺		deki nyou jaku jou daku nyoku nyaku oboreru ibari
+湊	cou4	sou shu minato atsumaru
+淋	lin2	rin sabishii
+浩	hao4	kou hiroi ookii
+汀		tei chou jou nagisa migiwa
+鴻	hong2	kou gu ootori hishikui
+潅		kan sosogu
+溢	yi4	itsu shitsu ichi shichi jichi shi ji afureru michiru
+汰	tai4	ta tai tei ei tatsu tachi ogoru sugiru yonageru nigoru
+湛		tan chin dan jin sen ten shin in shizumu tataeru
+淳	chun2	jun shun atsui sunao
+潰	kui4	kai e gochi kotsu tsubure tsuieru tsubusu tsubureru
+渥		aku o oku ou atsui uruou
+灘	tan1	dan tan kan nan ton nada se
+汲		kyuu kumu kumi
+瀞		sei jou toro kyoi
+溜	liu1	ryuu ru tamari tame shitataru tamaru tameru
+渕		en fuchi
+沌		ton don shun jun ten den fusagaru kurai oroka
+汎		han hon fuu bu hou bou amaneshi ukabu hiroi tadayou
+濾	lv4	ro ryo kosu
+濡		ju ni nyo nan juu zen nen da na nure uruoi uruou uruosu nureru nyu
+淀		ten den yodo yodomu
+涅		netsu ne detsu nechi ken gen someru
+釜		fu kama
+斧	fu3	fu ono
+爺	ye2	ya jiji chichi oyaji
+猾	hua2	katsu gechi warugashikoi warugashiko
+猥		wai e midarini midari
+狡	jiao3	kou kyou zurui warugashikoi warugashiko
+狸	li2	ri tanuki
+狼	lang2	rou ookami
+狽		bai hai
+狗	gou3	ku kou inu
+狐	hu2	ko go kitsune
+狛		ha haku heki byaku hyaku be koma
+狙		so sho nerau
+獅	shi1	shi shishi
+狒		hi bi hihi
+莨		rou ryou tabako
+茉		matsu batsu ma
+莉	li4	ri rei chi
+苺		bai mai me bou mou mo ichigo
+萩		shou shuu shu hagi
+藝	yi4	gei waza ueru nori
+薙		tei shi tai ji chi nagi nagu karu
+蓑		sa sai se mino
+萎	wei3 wei1	i wai e zui ni naeru shibomu
+苔		tai dai koke
+蕩	dang4	tou dou ugoku
+蔽	bi4	hei ooi oou
+蔓	man4	man ban tsuru
+蓮	lian2	ren hasu hachisu
+芙	fu2	fu hasu
+蓉	rong2	you yu ou
+蘭	lan2	ran araragi fujibaka
+芦	lu2	ro ashi
+薯	shu3	sho jo imo
+菖		shou shoubu
+蕉	jiao1	shou kiasa kogeru
+芯		shin hosoi toushingu
+蕎		kyou gyou
+蕗		ro fuki
+藍	lan2	ran ai
+茄	jia1	ka nasu
+苛	ke1	ka ga ke iradatsu karai komakai ijimeru
+蔭	yin1	in on kage
+蓬	peng2	hou yomogi
+芥		kai ke katsu kechi akuta karashi
+萌	meng2	hou bou bei kizasu mebae moeru
+葡	pu2	bu ho hi bi
+萄	tao2	dou tou budou
+蘇	su1	so su sho yomigaeru
+蕃		ban han hi bi bon shigeru fueru
+苓		rei ryou ren rin miminagusa
+菰		ko ku komo makomo
+蒙	meng2	mou bou mo mu oou kurai koumuru
+茅	mao2	bou byou bai kaya chi chigaya myou
+芭		ba ha he hana
+苅		kai gai karu kari
+蓋	gai4	gai kai kou katsu gou kachi oou kasa kedashi futa
+葱	cong1	sou negi
+蔑	mie4	betsu mechi bei mei sagesumu naigashiro nai
+葵	kui2	ki gi aoi
+葺		shuu fuki fuku
+蕊		zui sen setsu ni sechi shibe
+茸		jou juu nyu take kinoko shigeru
+蒔		ji shi ueru maku maki
+芹	qin2	kin ki seri
+苫		sen ten toma
+葛	ge2	katsu kuzu tsuzura kazura kachi
+蒼	cang1	sou ao aoi
+藁		kou wara
+蕪		bu mu kabura kabu areru
+藷		sho jo cho imo
+薮		sou yabu su
+蒜	suan4	san hiru nobiru
+蕨		ketsu kachi warabi
+蔚	wei4	utsu uchi i otokoyomogi otokoyomoki
+茜		sen akane
+莞		kan i mushiro warau
+蒐	sou1	shuu shu kai e akane atsumeru kari
+菅		kan ken suge kaya
+葦		i ashi
+迪		teki toku michi
+辿		ten tadori tadoru
+這	zhe4	sha gen gon hai hau mukaeru
+迂		u sakeru tooi toomichi
+遁		ton don shun nogareru
+逢	feng2	hou bu ai au mukaeru mukau
+遥	yao2	you haruka
+遼	liao2	ryou haruka
+逼	bi1	hitsu hyoku hiki semaru
+迄	qi4	kitsu kochi made itaru oyobu
+遜	xun4	son herikudaru yuzuru shitagau
+逗	dou4	zu tou chu ki ju todomaru
+郁	yu4	iku akiraka kaguwashii sakan
+鄭	zheng4	tei jou kasaneru
+隙	xi4	geki keki kyaku ko ku suki hima
+隈		wai e kuma
+憑	ping2	hyou byou bou tanomu tsuku yoru
+惹	re3	jaku ja nya nyaku hiku
+悉	xi1	shitsu shichi kotogotoku tsukusu
+忽	hu1	kotsu kochi tachimachi yurugasenisuru yurugasenisu yurugaseni
+惣		sou isogashii soujite
+愈	yu4	yu gyo go iyoiyo masaru
+恕	shu4	jo sho yurusu
+昴		bou myou ru ryuu subaru
+晋	jin4	shin susumu
+曖		ai kurai
+晟		sei jou akiraka sakan meshibitsu
+暈	yun1	un kasa bokashi bokasu memai kuma
+暉		ki kagayaku hikari
+旱	han4	kan hideri
+晏		an en osoi yasuraka
+晨	chen2	shin jin ashita toki
+晒	shai4	sai sarashi sarasu shi
+昧	mei4	mai me bai bun mon kurai
+晃	huang3	kou ou akiraka
+曝		baku hoku hou bou boku sarasu
+曙		sho akebono
+昂	ang2	kou gou gyou agaru takai
+旺	wang4	ou sakan
+昏	hun1	kon kurai kure
+晦		kai ke kurai misoka
+腎	shen4	jin shin kaname
+股	gu3	ko ku mata momo
+膿		nou nu dou umi umu
+腑		fu bu harawata
+胱		kou
+胚		hai fu he harami haramu
+肛		kou gu hareru
+臆		oku yoku oki i mune okusuru
+膝	xi1	shitsu shichi hiza
+脆	cui4	zei sei se setsu sotsu sechi sochi moroi yowai
+肋		roku kin kon abara
+肘	zhou3	chuu chu hiji
+腔	qiang1	kou ku utsuro karada
+腺	xian4	sen
+腫	zhong3	shu shou haremono hareru
+膳		zen sen susumeru sonaeru
+肱		kou hiji
+胡	hu2	ko u go ebisu nanzo
+楓	feng1	fuu fu hen han hon kaede
+枕	zhen3	chin shin jin makura
+楊	yang2	you yanagi
+椋		ryou muku kura
+榛		shin sen hashibami hari han
+櫛		shitsu shichi kushi kushikezuru
+槌		tsui zui te tai tsuchi
+樵		shou jou kikori kikoru koru takigi
+梯	ti1	tei tai dai hashigo
+椅	yi3	i isu
+柿	shi4	shi kaki
+柑		kan gen ken mikan
+桁		kou gyou gou keta
+杭		kou gou kui wataru
+柊		shuu shu hiiragi
+柚		yuu yu chiku jiku yuzu
+椀		wan hachi
+栂		tsuga toga
+柾		kyuu masa
+榊		sakaki
+樫		kashi
+槙		shin ten maki kozue
+楢		yuu shu yu shuu shou nara
+橘	ju2	kitsu kichi tachibana
+桧		kai hinoki hi
+棲	qi1	sei sai sumu
+栖	qi1	sei sai sumu
+梗	geng3	kou kyou yamanire
+桔		kitsu ketsu kechi gechi hanetsurube
+杜	du4	to zu do mori fusagu yamanashi
+杷		ha wa be hai tsuka e sarai
+梶		bi mi kaji kozue
+杵		sho kine tsuchi
+杖	zhang4	jou tsue
+椎		tsui zui sui shii tsuchi utsu
+樽		son taru
+柵	shan1	saku shaku san sen seki shigarami toride yarai
+櫓		ro ru yagura oodate
+橿		kyou kashi e
+杓		shaku hyou teki chou hishaku
+李	li3	ri sumomo
+棉	mian2	men ben wata
+楯		jun tate
+榎		ka enoki
+樺		ka kaba
+槍	qiang1	sou shou yari
+柘		sha tsuge yamaguwa
+梱		kon gon kori shikimi kouri
+枇		bi hi hei saji kushi naraberu
+樋		tou tsu hi toi
+橇		kyou sei se zei setsu sechi sori kanjiki
+槃		han ban tarai
+栞		kan ken shiori
+椰		ya yashi
+檀		dan tan sen zen mayumi
+樗		cho to tsu ouchi
+槻		ki tsuki
+椙		sugi
+彬	bin1	hin han akiraka
+桶	tong3	tou tsu tsuu you yu oke
+楕		da ta nuku
+樒		mitsu michi bitsu shikimi jinkou
+毬		kyuu gu iga mari
+燿		you yaku shaku sou shou kagayaku
+燎		ryou kagaribi
+炬		kyo ko go taimatsu tomoshibi yaku
+焚	fen2	fun bun taku yaku
+灸		kyuu yaito
+燭	zhu2	shoku soku shu tomoshibi
+煽		sen aori aoru odateru okoru
+煤	mei2	bai me susu susukeru mai
+煉	lian4	ren ran neru
+燦	can4	san akiraka
+灼	zhuo2	shaku yaku
+烙		raku yaku kaku
+焔		en sen zen honoo
+熔	rong2	you tokeru igata
+煎	jian1	sen iru niru
+烹		hou hyou niru
+牽	qian1	ken hiku
+牝		hin bin hi bi hen ben mesu
+牡	mu3	bo bou mo osu
+瑶		you tama
+琳	lin2	rin
+瑠		ru ryuu
+斑	ban1	han madara
+琉	liu2	ryuu ru
+弄	nong4	rou ru moteasobu tawamureru
+瑳		sa migaku
+琢	zuo2	taku migaku
+珊	shan1	san satsu sachi sanchi
+瑚		go ko
+瑞	rui4	sui zui shirushi mizu medetai
+珪		kei ke ki tama
+玖		ku kyuu
+瑛		ei you
+玩	wan2	gan moteasobu
+玲	ling2	rei ryou rou
+畏	wei4	i wai e osoreru kashiko kashikoshi kashikomaru osore
+畢	bi4	hitsu hichi owaru kotogotoku ami
+畦		kei e i sui une aze
+痒	yang3	you shou zou kayui kasa
+痰	tan2	tan dan
+疹		shin detsu nechi kin chin hashika
+痔		ji chi shimogasa
+癌	ai2	gan
+痩		sou shuu shu yaseru
+痕	hen2	kon gin gon ato
+痺		hi shibireru
+眸		bou mu hitomi
+眩		ken gen kan kuramu madou memai kurumeku mabayui
+瞭	liao4 liao3	ryou akiraka
+眉	mei2	bi mi mayu
+雉		chi i kai shi ji kiji
+矩	ju3	ku kanezashi nori kane sashigane
+磐		ban han iwa
+碇		tei chou ikari
+碧	bi4	heki hyaku ao midori
+硯		ken gen suzuri
+砥		shi tei tai to toishi
+碗	wan3	wan kobachi
+碍	ai4	gai ge gi samatageru
+碩	shuo4	seki jaku ookii
+磯		ki ge kai ke iso
+砺		rei to arato migaku toishi
+碓		tai tsui te usu
+禦	yu4	gyo go fusegu
+祷	dao3	tou inoru inori matsuru
+祐		yuu tasuke tasukeru jou
+祇		gi ki shi ji kunitsukami tada masani
+祢		dei nai sen ne katashiro
+禄		roku ryoku saiwai fuchi
+禎		tei saiwai tadashii
+秤	cheng4	shou bin tei chou hakari
+黍	shu3	sho kibi
+禿	tu1	toku kamuro hage hageru
+稔		jin nen nin minori toshi minoru
+稗		hai hi be hie
+穣		jou zei yutaka wara
+稜		ryou rou itsu kado
+稀	xi1	ki ke mare mabara
+穆	mu4	boku moku yawaragu
+窺	kui1	ki ukagai ukagau
+窄	zhai3	saku shaku semai
+窟	ku1	kutsu kotsu kuchi iwaya
+穿	chuan1	sen en on ugatsu
+竃		sou kama kamado
+竪		ju tate tatsu kodomo
+颯		satsu sou rou ran soku ryuu hishigu hayate midareru
+站	zhan4	tan tatsu tatazumu umatsugi
+靖	jing4	sei jou yasu yasui yasunjiru
+妾		shou mekake warawa
+衿		kin kon gon gen ken eri
+裾		kyo ko go suso
+袷		kou kyou awase
+袴		ko hakama
+襖		ou ao fusuma
+笙		shou sou sei shin fue
+筏		batsu bochi hatsu hachi ikada
+簾	lian2	ren su sudare
+箪		tan hako
+竿	gan1	kan sao
+箆		hei hera no
+箔		haku baku sudare
+笥		su shi hako
+箭	jian4	sen ya
+筑	zhu4	chiku hirou
+篭		rou kago komoru
+篠		shou shino
+箸		cho chaku to hashi
+纂		san atsumeru
+竺		jiku toku chiku take atsui
+箕		ki mi
+笈		kyuu gou gyuu kyou sou oi
+篇	pian1	hen ben maki
+筈		kachi katsu hazu yahazu
+簸		ha hi hiru
+粕		haku hyaku kasu
+糟	zao1	sou kasu
+糊	hu2	ko go kotsu kochi nori
+籾		momi
+糠	kang1	kou nuka
+糞	fen4	fun kuso
+粟		zoku shoku soku awa momi
+繋		kei kakeru tsunagu
+綸		rin ron kan ito
+絨	rong2	juu nyu neriito keori
+絆		ban han kizuna tsunagu hodashi hodasu
+緋		hi aka
+綜	zong1	sou su suberu he osa
+紐	niu3	chuu juu nyu himo
+紘		kou gyou oozuna himo
+纏	chan2	ten den matoi matou matsuwaru
+絢		ken shun jun aya
+繍		shuu shou shu nuitori
+紬		chuu ju shuu tsumugi tsumugu
+綺		ki aya irou
+綾		ryou aya
+絃		gen ken ito tsuru
+綻		tan ten hokorobiru den
+縞		kou shima shiroginu
+綬		ju shuu himo
+紗	sha1	sha sa byou myou usuginu
+舵	duo4	ta da kaji
+舷		gen ken funabata
+聯	lian2	ren tsuranaru tsuraneru
+聡		sou satoi
+聘	pin4	hei hyou tou mesu
+耽	dan1	tan ton fukeru
+耶	ye2	ya sha ja ka
+蚤		sou shou nomi hayai
+蟹	xie4	kai ge kani
+蛋	dan4	tan dan tamago
+蟄		chitsu chuu shuu juu kakureru
+蝿		you hae
+蟻	yi3	gi ga ari
+蜂	feng1	hou fu bu hachi
+蝋		rou mitsurou rousoku
+蝦	xia1	ka ga ge ke ebi
+蛸		shou sou tako
+螺	luo2	ra nishi nina
+蝉	chan2	sen zen tei dai semi
+蛙	wa1	a wai kai ka ke e wa kaeru
+蛾	e2	ga gi chi ge
+蛤		kou gou hamaguri
+蛭		shitsu shichi tetsu dechi chitsu tei tai hiru
+蛎		rei kaki
+罫		kei e ke kai
+罵	ma4	ba me nonoshiru
+袈		ke ka
+裟		sa sha
+戴	dai4	tai te sai se itadaku
+截	jie2	setsu zechi kiru tatsu
+哉		sai kana ya
+詢	xun2	jun shun hakaru tou makoto
+諄		jun shun nengoro kudoi kudokudo
+讐		shuu ada mukuiru
+諌		kan ken tou tsu isame isameru
+謎	mi2	mei bei mai nazo
+諒	liang4	ryou makoto makotoni akirakanisu
+讃		san homeru
+誰	shui2 shei2	sui zui dare tare
+訊	xun4	jin shin shun tou tazuneru
+訣		ketsu kechi ke kei wakare wakareru
+詣		kei gei mouderu itaru
+諦		tei tai dai akirameru tsumabiraka makoto
+詮		sen nori
+詑		ta da i ki azamuku unuboreru asahaka
+誼	yi4	gi yoi yoshimi
+謬	miu4	byuu myu ayamaru byou myuu
+詫		ta ka ke to tsu wabi wabiru kakotsu
+諏		su shu bu sou fuu hakaru
+諺		gen gan kotowaza
+誹		hi soshiru soshiri
+謂	wei4	i ii iu omou ieraku omoeraku
+諜	die2	chou shou ukagau shimesu
+註	zhu4	chuu chu toku tokiakashi shirusu
+譬	pi4	hi tatoe tatoeru
+轟	hong1	gou kou todoroku todoroki
+輔	fu3	ho fu bu suke tasuke tasukeru
+輻	fu2	fuku fu fuu ya
+輯	ji2	shuu juu sho shou atsumeru yawaragu
+貌	mao4	bou baku myou maku katachi kao katadoru
+豹	bao4	hyou hou
+賎		sen iyashii zen iyashi
+貼	tie1	ten chou haru hari tsuku
+貰		sei sha morai morau oginoru
+賂		ro ru mainai mainau
+賑		shin chin nigiwai nigiyaka nigiwasu sukuu nigiwau nigyaka
+躓		chi shitsu shichi tsumazuku
+蹄	ti2	tei dai hizume
+蹴		shuu shuku keru
+蹟	ji1	seki shaku ato
+跨	kua4	ko ke ku ka kai matagaru matagu
+跪	gui4	ki gi hizamazuku hizamazu
+醤		shou hishio
+醍		dai tei tai
+酎		chuu ju kamosu
+醐		go ko
+醒	xing3	sei shou samasu sameru
+醇	chun2	jun shun moppara
+麺		men ben mugiko
+麹		kiku koku kouji
+釦		kou ku botan
+銚		chou jou shou you nabe suki hoko
+鋤	chu2	jo zo sho suki suku so kuwa
+鍋	guo1	ka nabe
+鏑		teki chaku kabura yajiri kaburaya
+鋸	ju4	kyo ko nokogiri
+錐		sui kiri
+鍵	jian4	ken kon gen gon kagi
+鍬	qiao1	shuu shou kuwa suki
+鋲		byou
+錫	xi1	shaku seki dai chaku teki tei shi suzu
+錨		byou myou ikari
+釘	ding1	tei chou rei ryou kugi
+鑓		yari
+鋒	feng1	hou fu hoko hokosaki
+鎚		tsui zui tai te tsuchi
+鉦		shou sei kane dora
+錆		sei shou sou sabi kuwashii
+鍾	zhong1	shou shu atsumeru sakazuki
+鋏		kyou hasami tsurugi tsuka
+閃	shan3	sen hirameku
+悶	men4	mon bon modae modaeru
+閤		kou kugurido
+闇		an on in kurai yami tojiru
+雫		da shizuku dan
+霞	xia2	ka ge kasumi kasumu
+翰	han4	kan gan hane fude yamadori
+斡		atsu watsu kan meguru
+鞍		an kura
+鞭	bian1	ben muchi muchiutsu hen
+鞘		shou sou saya
+鞄		haku hou hoku boku byou hyou kaban
+靭		jin shinayaka utsubo yugi
+鞠	ju1	kiku koku kyuu ku mari kyou
+頓	dun4	ton totsu don tochi tomini tsumazuku nukazuku
+顛	dian1	ten itadaki taoreru
+穎	ying3	ei you hosaki
+頃	qing3	kei kyou ki koro konogoro shibaraku
+頬		kyou hoo
+頗	po1 po3	ha hi bi sukoburu katayoru
+頌	song4	shou you ju yu katachi tataeru homeru
+顎		gaku ago
+頚		kei kubi
+餌		ji e esa mochi
+餐	can1	san son tabemono kuu
+饗		kyou ae ukeru motenasu
+蝕	shi2	shoku jiki ryoku riki rou ru mushibamu
+飴		i shi ji ame
+餅	bing3	hei mochi hyou
+駕	jia4	ga ka ke shinogu noru
+騨		da tan ta dan tai tei ten madarauma
+馳	chi2	chi ji ta da haseru
+騙	pian4	hen kataru
+馴	xun2	jun shun in kun nare narasu nareru shitagau
+駁	bo2	baku haku majiru madara
+駈		ku kakeru karu
+驢	lv2	ro ryo usagiuma
+鰻		ban man unagi
+鯛		chou tai
+鰯		iwashi
+鱒		son zon sen zen ten den masu
+鮭		kai kei ge wai e ka sake fugu sakana
+鮪		i yuu u maguro shibi
+鮎		den nen ayu namazu
+鯵		sou aji
+鱈		setsu tara
+鯖		sei shou ei you saba
+鮫		kou kyou same mizuchi
+鰹		ken katsuo
+鰍		shuu kajika dojou inada
+鰐		gaku wani
+鮒		fu bu ho funa
+鮨		shi ji ki gi gei sushi kei
+鰭		ki gi hire
+鴎		ou o ku iu u kamome
+鵬	peng2	hou ootori
+鸚		ou you
+鵡		mu bu
+鵜		tei dai u
+鷺		ro ryo sagi
+鷲		ju shuu washi
+鴨	ya1	ou kamo
+鳶		en tobi tonbi
+梟		kyou fukurou
+塵	chen2	jin chin ten den chiri
+麓		roku fumoto
+麒		ki gi
+冥		mei myou beki ben men kurai
+瞑		mei men min ben bei myou bou kurai
+暝		mei myou bei kurai
+坐	zuo4	za sa suwaru sozoroni imasu owasu mashimasu masu
+挫	cuo4	za sa sha kujiku kujikeru
+朔		saku soku tsuitachi
+遡		so sakanoboru
+曳		ei hiku hiki
+洩	xie4	ei setsu sechi moreru nobiru
+彗		sui sei ei ze se i kei zui houki e
+慧	hui4	kei e satoi
+嘉	jia1	ka ke ge yoi yomisuru
+兇	xiong1	kyou ku osoreru
+兜	dou1	tou to tsu kabuto
+爽	shuang3	sou shou sawayaka tagau akiraka
+欝		utsu shigeru musuboreru
+劫	jie2	gou kyou kou obiyakasu
+勃	bo2	botsu hotsu bochi niwakani okoru
+歎		tan nageku nageki
+輿	yu2	yo koshi
+巽		son tatsumi
+歪	wai1	wai e hizumu yugamu hizumi
+翠	cui4	sui kawasemi midori
+黛		tai mayuzumi
+鼎	ding3	tei chou kanae masani
+鹵	lu3	ro shio shiochi tate
+鹸		ken kan gen sen aku
+虔		ken gen tsutsushimu
+燕	yan4	en tsubame
+嘗	chang2	shou jou katsute nameru kokoromiru katte
+殆		tai dai hotondo ayaui chikai
+孟	meng4	mou man bou shou ban myou hajime kashira
+牌	pai2	hai bai fuda
+骸		gai kai mukuro
+覗		shi nozoki ukagau nozoku
+彪		hyou hyuu hyu aya
+秦	qin2	shin jin hata
+雀	que4	jaku shaku saku suzume
+隼		jun shun hayabusa
+耀	yao4	you kagayaku
+夷	yi2	i ebisu emishi tairageru korosu
+戚	qi1	seki shoku shuku soku itamu ureeru miuchi
+嚢		nou dou fukuro
+丼		sei tan ton shou donburi don
+暢	chang4	chou nobiru nobu noberu
+廻		kai e mawaru meguri meguru
+畿		ki ge miyako
+欣	xin1	kin gon kon yorokobu
+毅	yi4	ki gi ge takeshi tsuyoi
+斯	si1	shi so kaku kono kore kokoni
+匙	shi	shi hi ji saji
+匡		kyou kou ou sukuu tadasu
+肇		chou tou hajime hajimeru
+麿		maro ro
+叢	cong2	sou zu kusamura muragaru
+肴		kou gyou sakana
+斐		hi aya
+卿	qing1	kyou kei kimi kami
+翫		gan moteasobu
+於	yu2	o u yo oite okeru aa ni yori au
+套	tao4	tou kasaneru ooi
+叛	pan4	han hon ban somuku
+尖	jian1	sen saki togaru surudoi
+壷		ko tsubo
+叡		ei satoi akiraka
+酋	qiu2	shuu ju osa jukusuru fuzakeru
+鴬		ou you uguisu
+赫	he4	kaku kyaku shaku ke ka seki keki kagayaku akai odosu
+臥	wo4	ga fusu
+甥		sei shou oi muko
+瓢		hyou byou hisago fukube
+琵		bi hi
+琶		ha wa be
+叉	cha1	sa sha mata sai
+舜		shun hirugao mukuge satoi
+畠		hatake hata
+拳	quan2	ken gen kan kobushi
+圃		ho fu hatake
+丞		jou shou sukuu tasukeru
+亮	liang4	ryou akiraka makoto suke
+胤		in shin tane tsugu yotsugi
+疏	shu1	so sho arai utoi utomu utonjiru tooru mabara sakan
+膏	gao1	kou abura koeru
+魁	kui2	kai kashira sakigake
+馨	xin1	kei kyou kaori kaoru
+牒		chou jou fuda
+瞥		betsu hetsu hai hei hechi he
+阜	fu4	fu fuu bu oka kozato gifunofu
+睾		kou gou sawa kintama
+巫	wu1	fu bu kannagi miko
+敦	dun1	ton dan dou ju shun tai chou tou atsui
+奎		kei ke ki mata
+翔	xiang2	shou kakeru tobu
+皓		kou gou kai ke shiroi hikaru
+黎	li2	rei ri rai kuroi
+赳		kyuu hataraki
+已	yi3	i shi ko ki sudeni nomi hanahada yamu yameru mi onore
+棘	ji2	kyoku koki ki ibara toge
+聚	ju4	shu ju shuu atsumaru atsumeru
+甦		so yomigaeru
+剪	jian3	sen kiru tatsu
+躾		shitsuke shitsukeru
+夥	huo3	ka wa kai ge obitadashii obitada
+鼾		kan gan ibiki
+祟	sui4	sui shutsu shuchi tatari tataru
+粁		kiromeetoru
+糎		senchi senchimeetoru senchimeeto
+粍		miri mirimeetoru
+噸	dun1	ton
+哩	li1	boku moku ri mairu wai
+浬		notto ri kairi
+吋	cun4	tou zu sun inchi
+呎		seki fiito
+梵		bon fuu bu han
+陀		da chi ji ta kewashii
+薩	sa4	satsu sachi sukuu
+菩	pu2	bo hai bai hoku boku fuu bu hou ho hotokegusa
+唖		a aku oshi
+迦		ka ke kai kya ge kuraberu deau
+那	na4	na da ikanzo izure nanzo nani
+牟		mu bou mo musaboru
+珈		ka ke
+琲		hai be tsuranuku
+檜		kai katsu ke kachi ibuki hi hinoki
+鑾		ran suzu
+淵	yuan1	en in fuchi
+伍	wu3	go kumi itsutsu
+什	shen2	juu shuu kumi tou majiru
+萬	wan4	ban man yorozu ookii
+邁	mai4	mai bai yuku sugiru tsutomeru
+逞	cheng3	tei takumashii tooru hayai
+燈	deng1	tou akari tomosu hi tomoshibi
+裡	li3	ri ura uchi
+薗		en on sono
+鋪	pu4	ho fu shiku mise
+嶋		tou shima
+峯		hou fu mine
+巌		gan gen iwao kewashii iwa kewashi
+埜		ya no sho
+舘		kan yakata
+龍	long2	ryuu ryou rou bou mou ryu tatsu
+寵	chong3	chou chu rou ru megumi megumu
+聾	long2	rou ru tsunbo
+慾	yu4	yoku yu konomi musaboru
+亙		kou watari wataru
+躯	qu1	ku karada mukuro
+嶽		gaku take
+國	guo2	koku kuni
+脛		kei gyou kou kyou sune hagi
+勁	jin4	kei kyou tsuyoi
+箋		sen fuda
+祀		shi ji matsuri matsuru toshi
+祓		futsu hai fuchi he bai harai harau
+躇		chaku cho jo tamerau
+壽	shou4	shuu ju kotobuki su juu hisashii kotoogu
+躊		chuu ju tamerau
+彙	hui4	i harinezumi atsumaru tagui
+饅	man2	man ban
+嘔	ou3	ou ku o u shu utau haku
+鼈		betsu hetsu hechi suppon
+亨	heng1	kyou kou hou hyou tooru tatematsuru
+侑		yuu susumeru tasukeru u
+梧		go gyo aogiri
+欽	qin1	kin kon gin gon tsutsushimu
+煕		ki i tanoshimu hikaru hiroi yorokobu hikari
+而	er2	ji dou nou ni shikashite shikamo shikaredomo sunawachi nanji shikoushite
+掟		jou tou chou tei okite
+嗅	xiu4	kyuu ku kagu
+喩		yu ju satosu tatoeru satoru
+訃		fu shirase
+楷		kai kata nottoru tadashii
+諧	xie2	kai gai kanau yawaragu totonou
+錮		ko fusagu
+恣		shi hoshiimama
+惧	ju4	ku gu osoreru
+憬		kei kyou satoru
+拉	la1	ra rou ratsu kudaku hishigu
+傲	ao4	gou ogoru anadoru
+踪	zong1	sou shou ato
+緻	zhi4	chi ji komakai
+璧		heki hyaku tama
+摯	zhi4	shi chi shitsu shichi itaru tsukamu nie
+貪	tan1	tan ton don musaboru
+慄		ritsu richi osoreru ononoku
+辣	la4	ratsu karai kibishii mugoi
+瘍		you tou dou kasa
+哺	bu3	ho bu fu fukumu hagukumu
+籠	long2	rou ru ryou ryu kago komeru komoru
+羞	xiu1	shuu shu susumeru hajiru
+鬱	yu4	utsu ochi shigeru
+皂	zao4
+卡	ka3
+勻	yun2
+叮	ding1
+哥	ge1
+吼	hou3
+吵	chao3
+夠	gou4
+肚	du4
+哇	wa
+堯	yao2
+燒	shao1
+曉	xiao3
+黑	hei1	koku kuro kuroi
+點	dian3
+實	shi2
+查	cha2
+渣	zha1
+桌	zhuo1
+寬	kuan1
+瞄	miao2
+默	mo4
+哭	ku1
+壓	ya1
+會	hui4
+哈	ha1
+煌	huang2
+逛	guang4
+逾	yu2
+沉	chen2
+賣	mai4
+畫	hua4
+劃	hua4
+敞	chang3
+讀	du2
+戈	ge1	ka hoko hokozukuri kanohoko
+鐵	tie3
+咸	xian2
+單	dan1
+戰	zhan4
+錢	qian2
+淺	qian3
+賤	jian4
+步	bu4
+涉	she4
+歲	sui4
+楚	chu3
+袁	yuan2
+壞	huai4
+幫	bang1
+帶	dai4
+滯	zhi4
+冰	bing1
+夭	yao1	you ya ou yoku oku wai wakai wakajini wazawai ka
+它	ta1
+每	mei3
+竟	jing4	kyou kei owaru tsuini wataru
+旁	pang2
+兌	dui4
+脫	tuo1
+說	shuo1
+曾	ceng2
+增	zeng1
+她	ta1
+蟲	chong2
+諷	feng3 feng4
+樣	yang4
+售	shou4
+雖	sui1
+圓	yuan2
+迴	hui2
+圖	tu2
+褲	ku4
+廠	chang3
+怕	pa4
+懷	huai2
+拿	na2
+掉	diao4
+啦	la
+找	zhao3
+奶	nai3
+雙	shuang1
+觀	guan1
+歡	huan1
+沒	mei2
+抓	zhua1
+梳	shu1
+擊	ji1
+內	nei4
+吶	na4
+當	dang1
+檔	dang4
+黨	dang3
+歹	dai3	gatsu gachi satsu kyou tai gatsuhen ichita atsu warui kabanehen
+嚴	yan2
+另	ling4
+德	de2
+聽	ting1
+廳	ting1
+禾	he2	ka wa nogihen ine nogi
+歷	li4
+份	fen4
+佔	zhan4
+傢	jia1
+你	ni3
+您	nin2
+條	tiao2
+值	zhi2
+仍	reng2
+堡	bao3
+俯	fu3
+眾	zhong4
+檢	jian3
+臉	lian3
+來	lai2
+麥	mai4	baku myaku kyoku koki mugi
+渴	ke3
+拼	pin1
+榮	rong2
+勞	lao2
+營	ying2
+游	you2
+呢	ne
+戶	hu4	ko go to he
+顆	ke1
+乍	zha4	sa ja saku nagara tachimachi
+怎	zen3
+錄	lu4
+碌	lu4
+爭	zheng1
+淨	jing4
+尹	yin3	in osa tadasu kami
+裙	qun2
+胖	pang4
+眷	juan4
+妝	zhuang1
+壯	zhuang4
+莊	zhuang1
+裝	zhuang1
+將	jiang1
+眨	zha3
+揉	rou2
+彈	dan4
+佛	fu2
+烤	kao3
+豬	zhu1
+效	xiao4
+跑	pao3
+啊	a
+險	xian3
+隨	sui2
+邊	bian1
+絲	si1
+續	xu4
+綠	lv4
+彎	wan1
+灣	wan1
+戀	lian4
+變	bian4
+經	jing1
+輕	qing1
+斷	duan4
+繼	ji4
+顯	xian3
+樂	le4
+藥	yao4
+雞	ji1
+麼	me
+卻	que4
+腳	jiao3
+聊	liao2
+禮	li3
+體	ti3
+廚	chu2
+盡	jin3
+儘	jin3
+溫	wen1
+籃	lan2
+跟	gen1
+很	hen3
+腿	tui3
+乎	hu1
+學	xue2
+覺	jue2
+攪	jiao3
+辦	ban4
+辯	bian4
+襯	chen4
+收	shou1
+孩	hai2
+襄	xiang1
+讓	rang4
+壤	rang3
+賽	sai4
+睛	jing1
+靜	jing4
+錶	biao3
+豐	feng1
+攤	tan1
+賈	jia3
+價	jia4
+們	men
+閒	xian2
+靠	kao4
+筷	kuai4
+韋	wei2	i kai e somuku nameshigawa
+圍	wei2
+趕	gan3
+于	yu2	u kyo ko ku aa oite kokoni ni yori iwaku wo yuku
+餘	yu2
+揀	jian3
+懂	dong3
+瘋	feng1
+區	qu1
+樞	shu1
+歐	ou1
+醫	yi1
+證	zheng4
+發	fa1
+廢	fei4
+參	can1
+慘	can3
+彥	yan4
+顏	yan2
+產	chan3
+摔	shuai1
+爸	ba4
+吧	ba
+絕	jue2
+其	qi2	ki gi sore sono
+對	dui4
+巷	xiang4
+亞	ya4
+惡	e4
+嘴	zui3
+稱	cheng1
+扁	bian3
+搏	bo2
+鄉	xiang1
+假	jia3
+氣	qi4
+麵	mian4
+鞋	xie2
+聲	sheng1
+吳	wu2
+娛	yu2
+呀	ya
+釋	shi4
+漲	zhang3
+髮	fa4 fa3
+應	ying1
+缺	que1
+寶	bao3
+遙	yao2
+搖	yao2
+兔	tu4
+晚	wan3
+媽	ma1
+嗎	ma
+驗	yan4
+處	chu4
+戲	xi4
+據	ju4
+兒	er2
+舊	jiu4
+寫	xie3
+瀉	xie4
+兩	liang3
+倆	lia3
+滿	man3
+彌	mi2
+虛	xu1
+關	guan1
+哪	na3
+靈	ling2
+縣	xian4
+與	yu3
+舉	ju3
+腦	nao3
+惱	nao3
+專	zhuan1
+傳	chuan2
+轉	zhuan3
+團	tuan2
+黃	huang2	ou kou ki ko
+廣	guang3
+橫	heng2
+窗	chuang1
+總	zong3
+詹	zhan1
+擔	dan1
+數	shu4
+樓	lou2
+獨	du2
+屬	shu3
+爛	lan4
+從	cong2
+縱	zong4
+齊	qi2	sei sai shi ji sen sorou zai hitoshii hitoshiku
+濟	ji4
+扭	niu3
+號	hao4
+亦	yi4	eki yaku mata
+雜	za2
+亂	luan4
+叭	ba1
+咕	gu1
+咱	zan2
+罩	zhao4
+囂	xiao1
+叨	dao1
+刮	gua1
+盯	ding1
+呵	he1
+姆	mu3
+兢	jing1
+砌	qi4
+沾	zhan1
+渺	miao3
+炒	chao3
+澆	jiao1
+嘿	hei1
+濱	bin1
+槓	gang4
+朵	duo3
+杰	jie2
+櫻	ying1
+樑	liang2
+碟	die2
+寞	mo4
+咒	zhou4
+獸	shou4
+贊	zan4
+舍	she3 she4
+啥	sha2
+洽	qia4
+汪	wang1
+枉	wang3
+噩	e4
+鱷	e4
+鬥	dou4	tou kaku tsu tatakaigamae tougamae tatakau arasou
+鉤	gou1
+鈔	chao1
+銷	xiao1
+鑽	zuan1
+軋	ya4
+喻	yu4
+榆	yu2
+哼	heng1
+贖	shu2
+晝	zhou4
+釐	xi1 li2
+玫	mei2
+讚	zan4
+貳	er4
+膩	ni4
+划	hua4
+嘎	ga1
+喊	han3
+濺	jian4
+址	zhi3
+澀	se4
+蘋	ping2
+趟	tang4
+襪	wa4
+滾	gun3
+禪	chan2
+帕	pa4
+沛	pei4
+鬧	nao4
+棗	zao3
+蕾	lei3
+吞	tun1
+轎	jiao4
+垃	la1
+啼	ti2
+蒂	di4
+乖	guai1
+乘	cheng2
+剩	sheng4
+棍	gun4
+霉	mei2
+砍	kan3
+坎	kan3
+芒	mang2
+謊	huang3
+茫	mang2
+贏	ying2
+熬	ao2
+菸	yan1
+榜	bang3
+磅	bang4
+膀	bang3
+銳	rui4
+蝠	fu2
+蝗	huang2
+蟬	chan2
+炮	pao4
+袍	pao2
+雹	bao2
+朦	meng2
+燙	tang4
+瞧	qiao2
+雕	diao1
+霍	huo4
+翹	qiao4
+塌	ta1
+廂	xiang1
+嘛	ma
+廈	sha4
+廁	ce4
+悄	qiao1
+恍	huang3
+恆	heng2
+惶	huang2
+怔	zheng1
+悅	yue4
+懼	ju4
+媳	xi2
+熄	xi1
+瑟	se4
+扒	ba1
+扣	kou4
+捐	juan1
+啪	pa1
+扛	kang2
+扎	zha1
+拇	mu3
+捏	nie1
+撓	nao2
+摸	mo1
+拴	shuan1
+扯	che3
+拖	tuo1
+搞	gao3
+捆	kun3
+撼	han4
+擅	shan4
+顫	chan4
+莽	mang3
+誡	jie4
+扔	reng1
+圾	ji1
+嗓	sang3
+寇	kou4
+敲	qiao1
+灌	guan4
+權	quan2
+歧	qi2
+翅	chi4
+椒	jiao1
+扳	ban1
+覓	mi4
+睬	cai3
+晉	jin4
+颱	tai2
+抬	tai2
+丟	diu1
+臺	tai2
+蔬	shu1
+碳	tan4
+盼	pan4
+芬	fen1
+岔	cha4
+榕	rong2
+嚐	chang2
+擋	dang3
+膛	tang2
+坡	po1
+皺	zhou4
+菠	bo1
+殘	can2
+咧	lie3
+耿	geng3
+攝	she4
+娶	qu3
+熙	xi1
+勳	xun1
+勸	quan4
+彷	pang2 fang3
+徊	huai2
+徵	zhi3 zheng1
+衍	yan3
+銜	xian2
+頹	tui2
+稍	shao1
+穌	su1
+黏	nian2
+稠	chou2
+稅	shui4
+殼	ke2
+揪	jiu1
+犁	li2
+曆	li4
+糕	gao1
+糙	cao1
+瞇	mi1
+斃	bi4
+撇	pie1
+筍	sun3
+笨	ben4
+倡	chang4
+估	gu1
+俱	ju4
+俏	qiao4
+倘	tang3
+倚	yi3
+伙	huo3
+袱	fu2
+偷	tou1
+佩	pei4
+佈	bu4
+仿	fang3
+侄	zhi2
+淹	yan1
+摧	cui1
+攜	xie2
+仗	zhang4
+夾	jia1
+俠	xia2
+頰	jia2
+狹	xia2
+挾	xie2
+峽	xia2
+劍	jian4
+斂	lian3
+撿	jian3
+簽	qian1
+儉	jian3
+萊	lai2
+竭	jie2
+歇	xie1
+揭	jie1
+瓷	ci2
+鋁	lv3
+瑩	ying2
+螢	ying2
+撈	lao1
+煥	huan4
+匆	cong1
+惕	ti4
+遲	chi2
+屎	shi3
+媚	mei4
+妒	du4
+淚	lei4
+祕	mi4
+棕	zong1
+呻	shen1
+巢	chao2
+棵	ke1
+裹	guo3
+晰	xi1
+掀	xian1
+慚	can2
+嶄	zhan3
+拆	chai1
+炸	zha4
+淒	qi1
+煞	sha1
+秉	bing3
+剝	bo1
+賺	zhuan4
+歉	qian4
+鐮	lian2
+睜	zheng1
+掙	zheng1
+箏	zheng1
+塘	tang2
+隸	li4
+慷	kang1
+耍	shua3
+喘	chuan3
+揣	chuai1
+抖	dou3
+甩	shuai3
+拌	ban4
+狀	zhuang4
+牆	qiang2
+寢	qin3
+贓	zang1
+藏	cang2
+臟	zang4
+獎	jiang3
+漿	jiang1
+槳	jiang3
+蔣	jiang3
+肅	su4
+嘯	xiao4
+蕭	xiao1
+鏽	xiu4
+貶	bian3
+泛	fan4
+矮	ai3
+唉	ai1
+埃	ai1
+簇	cu4
+舒	shu1
+姨	yi2
+疆	jiang1
+僵	jiang1
+薑	jiang1
+拂	fu2
+涕	ti4
+犧	xi1
+姊	zi3
+躺	tang3
+躲	duo3
+躬	gong1
+嗜	shi4
+睹	du3
+奢	she1
+歸	gui1
+篩	shai1
+爹	die1
+咬	yao3
+趴	pa1
+踐	jian4
+踩	cai3
+蹦	beng4
+跌	die1 die2
+踢	ti1
+躁	zao4
+噪	zao4
+澡	zao3
+戳	chuo1
+髓	sui3
+髒	zang1
+蝸	wo1
+陌	mo4
+陡	dou3
+隧	sui4
+陋	lou4
+挖	wa1
+榨	zha4
+窘	jiong3
+窩	wo1
+綽	chuo4
+絮	xu4
+繞	rao4
+紮	za1
+繪	hui4
+綢	chou2
+繫	xi4
+緣	yuan2
+脖	bo2
+繳	jiao3
+邀	yao1
+繡	xiu4
+蘿	luo2
+鑼	luo2
+邏	luo2
+籮	luo2
+蠻	man2
+頸	jing3
+莖	jing1
+徑	jing4
+溪	xi1
+濕	shi1
+譏	ji1
+爍	shuo4
+孵	fu1
+俘	fu2
+榴	liu2
+礙	ai4
+誦	song4
+踴	yong3
+卷	juan3
+圈	quan1
+捲	juan3
+詭	gui3
+醋	cu4
+醉	zui4
+粹	cui4
+碎	sui4
+梭	suo1
+釁	xin4
+醬	jiang4
+奠	dian4
+蹲	dun1
+豈	qi3	gai ki ke kai ani
+豎	shu4
+嘻	xi1
+盞	zhan3
+盒	he2
+盜	dao4
+盪	dang4
+盈	ying2
+盃	bei1
+蘊	yun4
+尷	gan1
+尬	ga4
+拋	pao1
+覽	lan3
+攬	lan3
+纜	lan3
+狠	hen3
+嚼	jue2
+貓	mao1
+饒	rao2
+餃	jiao3
+潛	qian2
+蠶	can2
+溉	gai4
+萍	ping2
+淆	xiao2
+艾	ai4
+哎	ai1
+拔	ba2
+攀	pan1
+屆	jie4
+齒	chi3	shi shou ha
+齣	chu1
+齡	ling2
+洶	xiong1
+籬	li2
+辜	gu1
+辨	bian4
+辮	bian4
+臂	bi4
+劈	pi1
+譯	yi4
+擇	ze2
+澤	ze2
+墊	dian4
+剎	sha1
+嚷	rang3
+釀	niang4
+寨	zhai4
+猜	cai1
+腥	xing1
+猩	xing1
+瞎	xia1
+拜	bai4
+蠢	chun3
+艱	jian1
+潭	tan2
+飄	piao1
+闆	ban3
+闊	kuo4
+擱	ge1
+闡	chan3
+閱	yue4
+閘	zha2
+闢	pi4
+搶	qiang3
+菲	fei1
+徘	pai2
+殲	jian1
+纖	xian1
+猴	hou2
+罕	han3
+桿	gan3
+悍	han4
+敘	xu4
+喇	la3
+嗽	sou4
+賴	lai4
+懶	lan3
+嫩	nen4
+鍊	lian4
+董	dong3
+疼	teng2
+瘤	liu2
+癢	yang3
+癱	tan1
+瘡	chuang1
+穩	wen3
+隱	yin3
+癮	yin3
+渠	qu2
+框	kuang4 kuang1
+筐	kuang1
+砸	za2
+匯	hui4
+匪	fei3
+毆	ou1
+軀	qu1
+瞪	deng4
+凳	deng4
+潑	po1
+撥	bo1
+衫	shan1
+趁	chen4
+膠	jiao1
+寥	liao2
+鏟	chan3
+涵	han2
+殃	yang1
+爬	pa2
+疤	ba1
+艷	yan4
+甜	tian2
+鉗	qian2
+嘶	si1
+撕	si1
+譴	qian3
+囊	nang2
+櫃	gui4
+疊	die2
+壘	lei3
+樸	pu3
+哄	hong1
+烘	hong1
+拱	gong3
+瀑	pu4
+啞	ya3
+壺	hu2
+懈	xie4
+鑰	yao4
+籲	yu4
+刪	shan1
+淪	lun2
+氓	mang2
+傅	fu4
+鄙	bi3
+綁	bang3
+鄧	deng4
+擲	zhi4
+緞	duan4
+刁	diao1
+叼	diao1
+殷	yin1
+濤	tao1
+鑄	zhu4
+禱	dao3
+籌	chou2
+艙	cang1
+瓣	ban4
+氧	yang3
+氛	fen1
+氯	lv4
+氫	qing1
+鞏	gong3
+霸	ba4
+壩	ba4
+勒	lei1
+訝	ya4
+撐	cheng1
+奧	ao4
+澳	ao4
+懊	ao4
+竊	qie4
+嬸	shen3
+毯	tan3
+毫	hao2
+藉	ji2
+喂	wei4
+肆	si4
+鬍	hu2
+鬆	song1
+鴿	ge1
+鶯	ying1
+鵲	que4
+鷗	ou1
+鴉	ya1
+鵝	e2
+嗚	wu1
+搗	dao3
+厲	li4
+勵	li4
+崗	gang3
+溯	su4
+缸	gang1
+罐	guan4
+鹽	yan2
+鹹	xian2
+掏	tao1
+淘	tao2
+謠	yao2
+冤	yuan1
+饞	chan2
+橡	xiang4
+豫	yu4
+碼	ma3
+瑪	ma3
+驕	jiao1
+螞	ma3
+駛	shi3
+騷	sao1
+騾	luo2
+闖	chuang3
+驅	qu1
+驟	zhou4
+遞	di4
+盧	lu2
+爐	lu2
+蘆	lu2
+虧	kui1
+污	wu1
+愕	e4
+垮	kua3
+獻	xian4
+鄰	lin2
+曬	shai4
+灑	sa3
+擺	bai3
+魄	po4
+槐	huai2
+瑰	gui1
+愧	kui4
+壟	long3
+龐	pang2
+攏	long3
+插	cha1
+樁	zhuang1
+竄	cuan4
+臘	la4
+蠟	la4
+獵	lie4
+嫂	sao3
+瘦	shou4
+搜	sou1
+稻	dao4
+蹈	dao3
+滔	tao1
+陷	xian4
+焰	yan4
+餡	xian4
+輛	liang4
+瞞	man2
+碰	peng4
+挪	nuo2
+誣	wu1
+譽	yu4
+嶼	yu3
+傻	sha3
+磚	zhuan1
+惠	hui4
+穗	sui4
+曠	kuang4
+礦	kuang4
+擴	kuo4
+聰	cong1
+蔥	cong1
+膽	dan3
+瞻	zhan1
+摟	lou3
+屢	lv3
+觸	chu4
+囑	zhu3
+攔	lan2
+蹤	zong1
+聳	song3
+劑	ji4
+齋	zhai1
+擠	ji3
+鈕	niu3
+脾	pi2
+啤	pi2
+奕	yi4
+辭	ci2
+龜	gui1	ki kyuu ku kin kon kame
+繩	sheng2
+蠅	ying2
+蝴	hu2
+蜘	zhi1
+蛛	zhu1
+駱	luo4
+駝	tuo2
+蜻	qing1
+蜓	ting2
+凰	huang2
+橄	gan3
+欖	lan3
+玻	bo1
+咖	ka1
+啡	fei1
+吩	fen1
+咐	fu4
+乒	ping1
+乓	pang1
+崔	cui1
+潘	pan1
+譚	tan2
+趙	zhao4
+姚	yao2
+魯	lu3
+姜	jiang1
+范	fan4
+薛	xue1
+涂	tu2
+彭	peng2
+馮	feng2
+魏	wei4
+彿	fu2
+湘	xiang1
+甸	dian4
+滄	cang1
+娜	na4
+瓊	qiong2
+鈞	jun1
+喲	yo1
+贝	bei4
+贴	tie1
+贞	zhen1
+员	yuan2
+儿	er2	jin nin kai hitoashi hito ninnyou
+几	ji3	ki kinyou tsukue
+见	jian4
+页	ye4
+顽	wan2
+负	fu4
+匀	yun2
+贿	hui4
+贡	gong4
+项	xiang4
+则	ze2
+顶	ding3
+飞	fei1
+贯	guan4
+孙	sun1
+够	gou4
+罗	luo2
+厂	chang3	kan gen gon gandare gake
+厅	ting1
+厉	li4
+顺	shun4
+脉	mai4
+鱼	yu2
+渔	yu2
+测	ce4
+尘	chen2
+压	ya1
+时	shi2
+灭	mie4
+烦	fan2
+丽	li4
+响	xiang3
+灾	zai1
+贮	zhu4
+梦	meng4
+杂	za2
+艺	yi4
+宽	kuan1
+厌	yan4
+妆	zhuang1
+获	huo4
+个	ge4
+现	xian4
+钟	zhong1
+铜	tong2
+钓	diao4
+针	zhen1
+钉	ding1
+铭	ming2
+镇	zhen4
+达	da2
+远	yuan3
+适	shi4 kuo4
+过	guo4
+迈	mai4
+选	xuan3
+逊	xun4
+车	che1
+连	lian2
+莲	lian2
+输	shu1
+处	chu4
+额	e2
+备	bei4
+军	jun1
+辉	hui1
+亩	mu3
+觉	jue2
+敌	di2
+败	bai4
+计	ji4
+让	rang4
+狱	yu4
+讨	tao3
+训	xun4
+识	shi2 shi4
+话	hua4
+诗	shi1
+语	yu3
+调	diao4
+谈	tan2
+试	shi4
+战	zhan4
+贼	zei2
+载	zai4
+诚	cheng2
+钱	qian2
+贱	jian4
+尧	yao2
+烧	shao1
+晓	xiao3
+频	pin2
+赋	fu4
+证	zheng4
+题	ti2
+诞	dan4
+补	bu3
+衬	chen4
+农	nong2
+浓	nong2
+帅	shuai4
+师	shi1
+狮	shi1
+帜	zhi4
+带	dai4
+运	yun4
+况	kuang4
+冲	chong1
+减	jian3
+凉	liang2
+吴	wu2
+娱	yu2
+误	wu4
+乔	qiao2
+桥	qiao2
+娇	jiao1
+竞	jing4
+论	lun4
+轮	lun2
+复	fu4	fuku buku
+软	ruan3
+资	zi1
+咨	zi1
+赔	pei2
+韵	yun4
+镜	jing4
+兑	dui4	da etsu tai ei yorokobu
+说	shuo1
+赠	zeng4
+虾	xia1
+虽	sui1
+记	ji4
+导	dao3
+顾	gu4
+场	chang3
+汤	tang1
+鲜	xian1
+样	yang4
+兰	lan2
+烂	lan4
+养	yang3
+谁	shei2
+许	xu3
+习	xi2
+圆	yuan2
+烟	yan1
+园	yuan2
+图	tu2
+广	guang3	gen madare ie
+库	ku4
+裤	ku4
+总	zong3
+态	tai4
+愿	yuan4
+忧	you1
+惊	jing1
+惯	guan4
+挥	hui1
+搅	jiao3
+执	zhi2
+热	re4
+挂	gua4
+无	wu2	mu bu bo mo nai
+抚	fu3
+开	kai1	kai hiraku
+异	yi4
+财	cai2
+团	tuan2
+极	ji2
+圣	sheng4	kotsu kochi sei kutsu tagayasu
+汉	han4
+戏	xi4
+观	guan1
+欢	huan1
+对	dui4
+树	shu4
+难	nan2
+摊	tan1
+设	she4
+质	zhi4
+乐	le4
+爱	ai4
+么	me
+购	gou4
+构	gou4
+础	chu3
+岁	sui4
+贫	pin2
+赏	shang3
+职	zhi2
+规	gui1
+铁	tie3
+边	bian1
+势	shi4
+动	dong4
+历	li4
+别	bie2
+办	ban4
+协	xie2
+苏	su1
+为	wei4
+贺	he4
+务	wu4
+雾	wu4
+积	ji1
+种	zhong3
+诱	you4
+谜	mi2
+类	lei4
+认	ren4
+价	jia4
+伪	wei3
+尔	er3
+仅	jin3
+优	you1
+伤	shang1
+华	hua2
+哗	hua1
+货	huo4
+呐	na4
+从	cong2	shou juu ju shitagau yori
+众	zhong4
+头	tou2
+实	shi2
+买	mai3
+卖	mai4
+读	du2
+并	bing4	hei hyou awaseru narabu
+吕	lv3
+侣	lv3
+荣	rong2
+劳	lao2
+营	ying2
+赐	ci4
+尸	shi1	shi katashiro shikabane shikabanekanmuri
+锯	ju4
+剧	ju4
+层	ceng2
+户	hu4
+护	hu4
+视	shi4
+标	biao1
+课	ke4
+颗	ke1
+听	ting1
+斩	zhan3
+暂	zan4
+渐	jian4
+诉	su4
+灵	ling2
+妇	fu4
+扫	sao3
+寻	xun2
+档	dang4
+录	lu4
+净	jing4
+确	que4
+错	cuo4
+坏	huai4
+环	huan2
+还	hai2
+怀	huai2
+预	yu4
+临	lin2
+坚	jian1
+贤	xian2
+强	qiang2
+单	dan1
+弹	dan4
+费	fei4
+谢	xie4
+泻	xie4
+较	jiao4
+阳	yang2
+阴	yin1
+荫	yin1
+际	ji4
+阶	jie1
+阵	zhen4
+队	dui4
+坠	zhui4
+丝	si1
+织	zhi1
+线	xian4
+维	wei2
+统	tong3
+给	gei3
+结	jie2
+终	zhong1
+级	ji2
+纪	ji4
+红	hong2
+约	yue1
+细	xi4
+纵	zong4
+绿	lv4
+经	jing1
+轻	qing1
+续	xu4
+继	ji4
+药	yao4
+紧	jin3
+报	bao4
+贸	mao4
+节	jie2
+卫	wei4
+领	ling3
+仓	cang1
+枪	qiang1
+创	chuang4
+盖	gai4
+监	jian1
+篮	lan2
+蓝	lan2
+银	yin2
+饭	fan4
+馆	guan3
+评	ping2
+杀	sha1
+风	feng1
+讽	feng3 feng4
+冈	gang1
+刚	gang1
+网	wang3	bou mou amigashira ami
+脑	nao3
+恼	nao3
+离	li2	ri chi
+义	yi4
+议	yi4
+蚁	yi3
+辩	bian4
+辟	pi4	hi heki byaku bi haku hyaku hei mi kimi hiraku mesu
+亲	qin1	shin you
+该	gai1
+术	shu4
+赛	sai4
+请	qing3
+责	ze2
+绩	ji4
+胜	sheng4
+丰	feng1	fuu hou bou fu bu mimeyoi shigeru
+韦	wei2
+围	wei2
+伟	wei3
+击	ji1
+陆	lu4
+专	zhuan1
+传	chuan2
+转	zhuan3
+谨	jin3
+锤	chui2
+东	dong1
+栋	dong4
+冻	dong4
+陈	chen2
+练	lian4
+拣	jian3
+贾	jia3
+门	men2
+们	men
+闲	xian2
+问	wen4
+间	jian1
+简	jian3
+闻	wen2
+决	jue2
+块	kuai4
+赶	gan3
+疯	feng1
+发	fa1
+废	fei4
+须	xu1
+产	chan3
+颜	yan2
+这	zhe4
+齐	qi2
+济	ji4
+唤	huan4
+换	huan4
+绝	jue2
+艳	yan4
+贵	gui4
+遗	yi2
+组	zu3
+业	ye4	hoku kita
+显	xian3
+亚	ya4
+恶	e4
+严	yan2
+讲	jiang3
+进	jin4
+编	bian1
+纸	zhi3
+辅	fu3
+帮	bang1
+乡	xiang1
+锻	duan4
+词	ci2
+书	shu1
+盘	pan2
+气	qi4	ki ke kitsu kochi kigamae iki
+释	shi4
+笔	bi3
+丧	sang4
+长	zhang3
+张	zhang1
+涨	zhang3
+应	ying1
+兴	xing4
+举	ju3
+检	jian3
+脸	lian3
+险	xian3
+鸟	niao3
+鸡	ji1
+鹰	ying1
+鸭	ya1
+岛	dao3
+摇	yao2
+马	ma3
+妈	ma1
+吗	ma
+骂	ma4
+验	yan4
+骑	qi2
+虑	lv4
+关	guan1	shou warau emu warai e emi
+联	lian2
+龙	long2
+袭	xi2
+两	liang3
+俩	lia3
+满	man3
+县	xian4
+悬	xuan2
+电	dian4
+弯	wan1
+变	bian4
+肿	zhong3
+吓	xia4
+兽	shou4
+嚣	xiao1
+矗	chu4
+颠	dian1
+巩	gong3
+婴	ying1
+奋	fen4
+夹	jia1	kyou hasamu
+颊	jia2
+厕	ce4
+硕	shuo4
+泄	xie4
+咏	yong3
+鲁	lu3
+坝	ba4
+夺	duo2
+灶	zao4
+鲤	li3
+熏	xun1
+炯	jiong3
+晌	shang3
+淌	tang3
+宁	ning2
+杠	gang4
+樱	ying1
+厢	xiang1
+苟	gou3
+萝	luo2
+犹	you2
+宪	xian4
+赞	zan4
+伞	san3
+琐	suo3
+钥	yao4
+钻	zuan1
+钞	chao1
+锁	suo3
+销	xiao1
+锣	luo2
+迁	qian1
+辽	liao2
+逻	luo2
+轨	gui3
+轧	ya4
+辐	fu2
+链	lian4
+胳	ge1
+厦	sha4
+牵	qian1
+浑	hun2
+晕	yun1
+炕	kang4
+鲸	jing1
+壳	ke2
+洁	jie2
+墩	dun1
+谓	wei4
+询	xun2
+讥	ji1
+罚	fa2
+订	ding4
+谅	liang4
+诺	nuo4
+讯	xun4
+谍	die2
+贰	er4
+腻	ni4
+溅	jian4
+浇	jiao1
+涩	se4
+键	jian4
+袜	wa4
+币	bi4
+锦	jin3
+尝	chang2
+坛	tan2
+枣	zao3
+袄	ao3
+轿	jiao4
+顷	qing3
+毕	bi4
+谐	xie2
+沦	lun2
+钦	qin1
+黯	an4
+赢	ying2
+谎	huang3
+访	fang3
+淤	yu1
+锐	rui4
+浊	zhuo2
+烛	zhu2
+茧	jian3
+肠	chang2
+杨	yang2
+烫	tang4
+荡	dang4
+详	xiang2
+羡	xian4
+栏	lan2
+拦	lan2
+翘	qiao4
+墙	qiang2
+旷	kuang4
+矿	kuang4
+庆	qing4
+脏	zang4
+赃	zang1
+桩	zhuang1
+忆	yi4
+愣	leng4
+扑	pu1
+损	sun3
+捎	shao1
+垫	dian4
+挚	zhi4
+拧	ning2
+扰	rao3
+挠	nao2
+扬	yang2
+搓	cuo1
+扩	kuo4
+颤	chan4
+诫	jie4
+喷	pen1
+愤	fen4
+荐	jian4
+叹	tan4
+权	quan2
+轰	hong1
+滩	tan1
+贩	fan4
+烁	shuo4
+觅	mi4
+垒	lei3
+怡	yi2
+罢	ba4
+摆	bai3
+丢	diu1
+弃	qi4
+沟	gou1
+钩	gou1
+峭	qiao4
+灿	can4
+岂	qi3
+凯	kai3
+颁	ban1
+颂	song4
+讼	song4
+滚	gun3
+嗡	weng1
+撑	cheng1
+颇	po1
+歼	jian1
+毙	bi4
+辑	ji2
+耻	chi3
+摄	she4
+聪	cong1
+肤	fu1
+卧	wo4
+勋	xun1
+劝	quan4
+抛	pao1
+胁	xie2
+彻	che4
+惩	cheng2
+衔	xian2
+秃	tu1
+颓	tui2
+稣	su1
+颖	ying3
+锹	qiao1
+锈	xiu4
+眯	mi1
+渊	yuan1
+粱	liang2
+憋	bie1
+莱	lai2
+搂	lou3
+箩	luo2
+筛	shai1
+仆	pu1
+侦	zhen1
+侧	ce4
+亿	yi4
+偿	chang2
+侨	qiao2
+倾	qing1
+伦	lun2
+贷	dai4
+丛	cong2
+耸	song3
+诬	wu1
+凭	ping2
+赎	shu2
+拟	ni3
+宫	gong1
+铝	lv3
+萤	ying2
+莹	ying2
+捞	lao1
+锡	xi1
+卢	lu2
+屉	ti4
+迟	chi2
+启	qi3
+轴	zhou2
+庙	miao4
+审	shen3
+婶	shen3
+畅	chang4
+惭	can2
+崭	zhan3
+浙	zhe4
+诈	zha4
+归	gui1
+皱	zhou4
+趋	qu1
+雏	chu2
+缘	yuan2
+稳	wen3
+挡	dang3
+肃	su4
+啸	xiao4
+萧	xiao1
+赚	zhuan4
+谦	qian1
+镰	lian2
+睁	zheng1
+挣	zheng1
+筝	zheng1
+隶	li4	tai i shi ji tei dai reizukuri oyobu
+笋	sun3
+腊	la4
+蜡	la4
+猎	lie4
+贬	bian3
+矫	jiao3
+览	lan3
+揽	lan3
+肾	shen4
+竖	shu4
+递	di4
+亏	kui1
+夸	kua1
+挎	kua4
+鳄	e4
+屿	yu3
+赌	du3
+诸	zhu1
+储	chu3
+胶	jiao1
+跃	yue4
+隐	yin3
+陕	shan3
+棱	leng2
+帘	lian2
+窥	kui1
+穷	qiong2
+窜	cuan4
+窝	wo1
+涡	wo1
+锅	guo1
+祸	huo4
+蜗	wo1
+宾	bin1
+滨	bin1
+绷	beng1
+纤	xian1
+绰	chuo4
+绍	shao4
+纱	sha1
+络	luo4
+绸	chou2
+绒	rong2
+绕	rao4
+绽	zhan4
+绵	mian2
+缔	di4
+纺	fang3
+缠	chan2
+绘	hui4
+纷	fen1
+绣	xiu4
+缕	lv3
+缩	suo1
+纳	na4
+综	zong1
+绅	shen1
+绪	xu4
+绞	jiao3
+缓	huan3
+绢	juan4
+缴	jiao3
+缆	lan3
+哟	yo1
+颈	jing3
+劲	jin4
+爷	ye2
+铃	ling2
+岭	ling3
+涌	yong3
+诵	song4
+扼	e4
+苍	cang1
+抢	qiang3
+诡	gui3
+舆	yu2
+酱	jiang4
+奖	jiang3
+浆	jiang1
+桨	jiang3
+蒋	jiang3
+橱	chu2
+盐	yan2
+盔	kui1
+盏	zhan3
+磕	ke1
+蕴	yun4
+鉴	jian4
+滥	lan4
+尴	gan1
+衅	xin4
+垦	ken3
+恳	ken3
+艰	jian1
+粮	liang2
+酿	niang4
+饥	ji1
+饶	rao2
+饰	shi4
+饮	yin3
+蚀	shi2
+饱	bao3
+馒	man2
+饼	bing3
+饺	jiao3
+饿	e4
+苹	ping2
+赵	zhao4
+枫	feng1
+钢	gang1
+岗	gang3
+纲	gang1
+吨	dun1
+顿	dun4
+纯	chun2
+齿	chi3
+龄	ling2
+汹	xiong1
+篱	li2
+仪	yi2
+辫	bian4
+纠	jiu1
+镶	xiang1
+债	zhai4
+畴	chou2
+涛	tao1
+铸	zhu4
+筹	chou2
+锋	feng1
+缝	feng4
+篷	peng2
+辖	xia2
+豁	huo1
+韩	han2
+违	wei2
+纬	wei3
+凑	cou4
+泽	ze2
+译	yi4
+择	ze2
+砖	zhuan1
+贪	tan1
+炼	lian4
+牺	xi1
+飘	piao1
+阔	kuo4
+润	run4
+阁	ge2
+搁	ge1
+闹	nao4
+阅	yue4
+闷	men4
+闭	bi4
+闪	shan3
+阀	fa2
+闸	zha2
+阐	chan3
+涧	jian4
+辈	bei4
+奸	jian1
+杆	gan1
+轩	xuan1
+吁	xu1
+赖	lai4
+懒	lan3
+疗	liao2
+瘫	tan1
+疮	chuang1
+瘾	yin3
+汇	hui4
+柜	gui4
+呕	ou3
+拨	bo1
+泼	po1
+渗	shen4
+诊	zhen3
+谬	miu4
+铲	chan3
+萨	sa4
+刘	liu2
+坟	fen2
+纹	wen2
+斋	zhai1
+剂	ji4
+挤	ji3
+秧	yang1
+焕	huan4
+钳	qian2
+谋	mou2
+谴	qian3
+溃	kui4
+谊	yi4
+叠	die2
+锄	chu2
+谱	pu3
+壶	hu2
+凿	zao2
+哑	ya3
+粪	fen4
+拥	yong1
+佣	yong1
+册	ce4
+删	shan1
+栅	zha4
+铺	pu4
+膊	bo2
+缚	fu4
+邓	deng4
+邮	you2
+绑	bang3
+邻	lin2
+缎	duan4
+钙	gai4
+饲	si4
+舰	jian4
+舱	cang1
+铅	qian1
+隘	ai4
+氨	an1
+氢	qing1
+讶	ya4
+胀	zhang4
+帐	zhang4
+剑	jian4
+敛	lian3
+捡	jian3
+俭	jian3
+签	qian1
+鹏	peng2
+鸣	ming2
+鸿	hong2
+莺	ying1
+鸽	ge1
+鹤	he4
+鹊	que4
+鸥	ou1
+鹅	e2
+鸦	ya1
+乌	wu1
+呜	wu1
+捣	dao3
+窑	yao2
+谣	yao2
+馋	chan2
+码	ma3
+驯	xun4
+玛	ma3
+驻	zhu4
+骄	jiao1
+驰	chi2
+蚂	ma3
+驶	shi3
+骚	sao1
+驾	jia4
+驴	lv2
+腾	teng2
+骡	luo2
+骤	zhou4
+闯	chuang3
+驱	qu1
+驳	bo2
+骗	pian4
+唬	hu3
+虏	lu3
+滤	lv4
+磷	lin2
+郑	zheng4
+掷	zhi4
+胧	long2
+垄	long3
+宠	chong3
+庞	pang2
+拢	long3
+聋	long2
+笼	long2
+辆	liang4
+瞒	man2
+龟	gui1
+蝇	ying2
+绳	sheng2
+钮	niu3
+纽	niu3
+迹	ji4
+毁	hui3
+馅	xian4
+缀	zhui4
+骆	luo4
+驼	tuo2
+凤	feng4
+榄	lan3
+蘑	mo2
+菇	gu1
+谭	tan2
+冯	feng2
+沧	cang1
+琼	qiong2
+钧	jun1
+丨	gun3	kon shi jo nyo susumu shirizoku
+丶	zhu3	chu ten chobo shirushi
+丿	pie3	hetsu hechi you ei no motoru
+亅	jue2	ketsu kachi hanebou kagi
+亠	tou2	tou zu nabebuta keisan
+冂	jiong1	kei kyou gyou engamae tooi
+冖	mi4	beki myaku wakanmuri oou
+冫	bing1	hyou nisui koori
+凵	qian3	kan ken kon kannyou ukebako kangamae
+勹	bao1	hou hyou tsutsumigamae tsutsumu
+匚	fang1	hou bou hakogamae hako
+匸	xi4	kei gei kakushigamae kakusu oou
+卩	jie2	setsu sechi fushizukuri warifu
+厶	si1	shi bou mo kou gozaru mu
+囗	wei2	i koku kunigamae kakomu kuni
+夂	zhi3	chi shuu shu fuyugashira okureru
+夊	sui1	sui suinyou
+宀	mian2	ben men ukanmuri yane ie
+尢	wang1	ou yuu mageashi mottomo ashinae semushi
+屮	che4	sa hidari hidarite
+巛	chuan1	sen magarigawa kawa
+幺	yao1	you beki myaku chiisai itogashira
+廴	yin3	in innyou ennyou nobasu
+廾	gong3	kyou ku nijuuashi sasageru
+弋	yi4	yoku iki igurumi shikigamae
+彐	ji4	kei setsu keigashira
+彡	shan1	san sen sanzukuri kami
+彳	chi4	teki chaku hoku fuku gyouninben
+攴	pu1	boku hoku haku bokuzukuri bokunyou tomata utsu
+殳	shu1	shu ju hoko hokotsukuri rumata
+毋	wu2	bu mu bou nai nakare
+爻	yao2	kou gyou majiwaru meme
+爿	pan2	shou zou shouhen dai kigire
+疒	ne4	daku sou nyaku jou shitsu yamaidare yamu
+癶	bo1	hatsu hachi hatsugashira somuku
+禸	rou2	juu nyu guunoashi ashiato
+耒	lei3	rai rui re suki raisuki
+聿	yu4	itsu ichi kokoni fude fudezukuri
+舛	chuan3	sen shun masu somuku
+艮	gen3	kon gon ushitora
+艸	cao3	sou kusa
+虍	hu1	ko ku torakanmuri toragashira
+襾	ya4	a ka ke kanamegashira aka eke oou
+豕	shi3	shi kai gai inoko
+豸	zhi4	tai chi ji dai mujina tokeru yurumeru
+辵	chuo4	chaku shinnyou
+釆	bian4	han ban ben hen man nogome wakatsu wakareru hizume
+隹	zhui1	sai sui shi se furutori tori
+靑	qing1	sei shou ao aoi
+韭	jiu3	kyuu ku nira
+髟	biao1	hyou hyuu hyu san sen kamigashira kamikanmuri
+鬯	chang4	chou nobiru
+鬲	ge2	kaku reki aku ryaku kyaku yaku kanae hedateru
+黹	zhi3	chi nuu nui
+黽	mian3	bin ben men bou min myou tsutomeru aogaeru
+龠	yue4	yaku fue
+亻	ren2	i ninben
+忄	xin	shin risshinben ritsushinben
+氵	shui	sanzui
+氺	shui3	sui shitamizu
+灬	biao1	hyou ka retsuka
+艹	cao	sou kusakanmuri
+饣	shi2
+飠	shi2	shokuhen
+犭	quan3	kemonohen
+牜	niu2	ushihen
+扌	shou	shu tehen
+辶	chuo4	chaku shinnyou
+訁	yan2	gonben
+讠	yan2
+礻	shi4	shi shimesuhen
+刂	dao1	tou tau ritsutou
+钅	jin1
+釒	jin1
+衤	yi1	koromo koromohen
+纟	si1
+攵	pu1	boku haku hoku utsu
+阝	fu4	kozatohen
+乚	yin3	in on otsu kakureru
+尃	fu1	fu ho shiku amaneshi moto harau
+丷	ba1
+畐	fu2	fuku buku hyoku hiki
+卆	zu2	sotsu owaru niwaka tsuini
+丬	qiang2	shou zou shouhen
+刖	yue4	getsu gotsu gatsu ashikiru kiru guchi gochi katsu ayahui
+亢	kang4	kou kyou takaburu
+𠮷		kichi kitsu yoi
+肀	yu4
+𢦏	zai1	sai
+戊	wu4	bo mo bou tsuchinoe
+戌	xu1	jutsu shutsu shuchi inu
+㦮	qian2	san sen zan
+丗	shi4	sei juu yo se
+啇	di4	teki chaku seki shaku moto nemoto yawaragu
+咅	pou3	hou fu tou tsu tsubaohaiteinamu
+戠	zhi1	shoku shiki shi
+壬	ren2	jin nin mizunoe
+䖝	chong2	chuu mushi
+昜	yang2	you eki i yasashii agaru hikari
+𦍌	ren4	jin
+隺	he4	koku goku kaku agaru
+㣺	xin1	shin kokoro
+孚	fu2	fu fuu bu tamago hagukumu
+㕣	yan3	en
+劦	xie2	kyou gyou ryou niwaka gatotonou
+敝	bi4	hei hi bi bei bechi hetsu yabureru yaburu
+彑	ji4	kei keigashira
+卉	hui4	ki kutsu kusa
+弗	fu2	futsu doru buchi fu hitsu bichi botsu
+丂	kao3	kou samatagerareru
+耂	lao3	oikanmuri
+𠂤	dui1	tai te
+𧾷		soku ashi
+咼	guo1	ka kai ke yokoshima
+㓁	wang3	bou mou amigashira ami
+㔾	xian1	setsu
+夗	yuan4	en on korogariusu
+壴	zhu4	shu chu tateru
+旡	ji4	ki ke sudenotsukuri musebu
+㐅	wu3	go
+丩	jiu1	kyuu ku kyou gyou matsuwaru
+圥	lu4	roku kinoko
+朮	shu4	jutsu juchi shutsu chutsu mochiawa okera
+㐮	xiang1	jou shou sou
+𡗗	peng3
+覀	xi1	a e ka ke
+夬	guai4	kai ke ketsu kechi wakeru kimeru yugake
+㑒		sen mina
+尞	liao4	ryou kagaribi
+冓	gou4	kou ku kamaeru
+氐	di1	shi tai chi tei tomo nayamu hikui fusu humoto
+𠂆	yi4	ei
+乇	tuo1	taku chaku
+镸	chang2	chou nagai nagaai osa
+爰	yuan2	en kokoni koko
+禺	yu2	gu guu gyou onagasaru
+屰	ni4	geki gyaku haku hyaku sakarau hiyaku
+叕	zhuo2	tetsu techi ketsu getsu tsuzuru sumiyaka
+粦	lin2	rin onibi
+夋	qun1	shun ogoriiru uzukumaru

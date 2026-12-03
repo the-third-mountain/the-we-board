@@ -1,0 +1,79 @@
+# weboard dictionary v2
+# Original mappings
+person	人
+person	𒇽
+big	大
+big	𒃲
+gal	𒃲	#@sumerian>cuneiform
+girl	𒊩
+munus	𒊩	#@sumerian>cuneiform
+girl	女
+nv	女	#@pinyin>hanzi
+king	𒈗
+lugal	𒈗	#@sumerian>cuneiform
+pussy	𒇽𒊩	# as in the body part
+pussy	𒊩𒇽	# as in the male insult
+woman	女	# zh
+woman	𒊩	# ΣM二一𒀭
+woman	𒃲𒊩	# big girl
+gal	𒃲𒊩	#@sumerian>cuneiform ibid with a pun
+an	𒀭	#@sumerian>cuneiform
+sky	𒀭
+god	𒀭
+
+# Project words and alternate keywords
+cun	𒁾	# Tablet · DUB
+cuneiform	𒁾	# Tablet · DUB
+dingir	𒀭	#@sumerian>cuneiform Cuneiform deity sign
+el	𒀭	# A gloss in the project notes
+el	אל	# Hebrew
+ld	LꞀ
+ld so	LꞀ.so
+logos	λόγος
+alpha omega	ΑΩ
+digamma	ϝ	# Archaic Greek
+san	ϻ	# Archaic Greek
+qoppa	ϙ	# Archaic Greek
+bet	בּ	# Pointed Hebrew
+vet	ב	# Hebrew
+kaf	כּ	# Pointed Hebrew
+khaf	כ	# Hebrew
+final kaf	ך
+final mem	ם
+final nun	ן
+final pe	ף
+final tsadi	ץ
+sin	שׂ	# Pointed Hebrew
+shin	שׁ	# Pointed Hebrew
+er	二	#@pinyin>hanzi
+three	三
+middle	中
+root	根
+nameless	名前ない
+speech	言
+say	言
+words	言
+word	言
+flame	火
+tree	木
+heart	心
+heart	忄	# Side form
+water	水
+water	氵	# Side form
+fire	火
+fire	灬	# Bottom form
+hand	手
+hand	扌	# Side form
+fingers	扌	# Side form
+person	亻	# Side form
+dog	犬
+dog	犭	# Side form
+grass	艹	# Top form
+flowers	艹	# Top form
+knife	刀
+knife	刂	# Side form
+sword	刀
+sword	刂	# Side form
+clothes	衤	# Side form
+jewel	玉
+rice	米

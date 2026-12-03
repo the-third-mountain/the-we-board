@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="AppThemeLight" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:colorAccent">#405781</item>
+        <item name="android:windowBackground">#F0F1F4</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:navigationBarColor">#1B1D22</item>
+        <item name="android:statusBarColor">#F0F1F4</item>
+        <item name="android:windowActionModeOverlay">true</item>
+    </style>
+    <style name="AppThemeDark" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:colorAccent">#B9CAF0</item>
+        <item name="android:windowBackground">#1B1D22</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:navigationBarColor">#1B1D22</item>
+        <item name="android:statusBarColor">#1B1D22</item>
+        <item name="android:windowActionModeOverlay">true</item>
+    </style>
+    <style name="BaseAppTheme" parent="AppThemeLight" />
+    <style name="AppTheme" parent="BaseAppTheme" />
+</resources>

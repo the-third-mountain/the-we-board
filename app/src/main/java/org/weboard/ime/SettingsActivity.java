@@ -1,0 +1,698 @@
+package org.weboard.ime;
+
+import android.app.Activity;
+import android.app.AlertDialog;
+import android.content.ActivityNotFoundException;
+import android.content.Intent;
+import android.graphics.Typeface;
+import android.net.Uri;
+import android.os.Build;
+import android.os.Bundle;
+import android.provider.Settings;
+import android.text.Editable;
+import android.text.InputType;
+import android.text.TextWatcher;
+import android.view.Gravity;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.WindowInsets;
+import android.view.WindowManager;
+import android.view.inputmethod.EditorInfo;
+import android.view.inputmethod.InputMethodInfo;
+import android.view.inputmethod.InputMethodManager;
+import android.window.OnBackInvokedCallback;
+import android.window.OnBackInvokedDispatcher;
+import android.widget.AbsListView;
+import android.widget.BaseAdapter;
+import android.widget.EditText;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.ListView;
+import android.widget.ScrollView;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import org.weboard.core.Candidate;
+import org.weboard.core.CandidateEngine;
+import org.weboard.core.DictionaryParser;
+import org.weboard.core.Entry;
+import org.weboard.ime.data.DictionaryDocuments;
+import org.weboard.ime.data.DictionaryRepository;
+import org.weboard.ime.data.ImePreferences;
+import org.weboard.ime.ui.FontHelper;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.Locale;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+
+/** The keyboard's launcher, setup, dictionary editor, and local preferences. */
+public final class SettingsActivity extends Activity {
+    static final String OPEN_SETTINGS = "org.weboard.ime.OPEN_SETTINGS";
+    private static final int IMPORT_DOCUMENT = 40;
+    private static final int EXPORT_DOCUMENT = 41;
+    private static final int PAGE_SIZE = 80;
+
+    private final ExecutorService worker = Executors.newSingleThreadExecutor();
+    private DictionaryRepository repository;
+    private ImePreferences preferences;
+    private LinearLayout root;
+    private LinearLayout brand;
+    private LinearLayout navigation;
+    private LinearLayout settingsBar;
+    private TextView settingsTitle;
+    private OnBackInvokedCallback settingsBack;
+    private FrameLayout pageHost;
+    private TextView progress;
+    private TextView listCount;
+    private View dictionaryActions;
+    private boolean keyboardVisible;
+    private EntryAdapter entryAdapter;
+    private List<Entry> filtered = Collections.emptyList();
+    private int visibleCount;
+    private long filterRequest;
+    private String page = "Dictionary";
+    private KeyboardSettings.Section settingsSection;
+    private String query = "";
+    private String trialDraft = "";
+    private Uri pendingImport;
+    private boolean destroyed;
+    private boolean dark;
+    private SettingsViews views;
+
+    @Override public void onCreate(Bundle state) {
+        preferences = new ImePreferences(this);
+        dark = preferences.usesDarkTheme(getResources().getConfiguration());
+        setTheme(dark ? R.style.AppThemeDark : R.style.AppThemeLight);
+        super.onCreate(state);
+        if (state != null) {
+            page = state.getString("page", "Dictionary");
+            String section = state.getString("settings_section");
+            if (section != null) settingsSection = KeyboardSettings.Section.valueOf(section);
+            query = state.getString("query", "");
+            trialDraft = state.getString("trial_draft", "");
+            String uri = state.getString("pending_import");
+            if (uri != null) pendingImport = Uri.parse(uri);
+        } else if (getIntent().getBooleanExtra(OPEN_SETTINGS, false)) {
+            page = "Settings";
+        }
+        views = new SettingsViews(this, dark);
+        buildShell();
+        runTask("Opening your dictionary…", () -> DictionaryRepository.get(this), value -> {
+            repository = value;
+            renderPage();
+            if (repository.loadError() != null) showError("Dictionary could not be loaded", repository.loadError());
+            if (pendingImport != null) readImport(pendingImport);
+        });
+    }
+
+    @Override protected void onResume() {
+        super.onResume();
+        if (repository != null && ("Try it".equals(page) || "About".equals(page))) renderPage();
+    }
+
+    @Override protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        if (intent.getBooleanExtra(OPEN_SETTINGS, false)) {
+            page = "Settings";
+            showSettingsSection(null);
+        }
+    }
+
+    @Override public void onSaveInstanceState(Bundle state) {
+        state.putString("page", page);
+        if (settingsSection != null) state.putString("settings_section", settingsSection.name());
+        state.putString("query", query);
+        state.putString("trial_draft", trialDraft);
+        if (pendingImport != null) state.putString("pending_import", pendingImport.toString());
+        super.onSaveInstanceState(state);
+    }
+
+    @Override public void onDestroy() {
+        destroyed = true;
+        clearSettingsBack();
+        worker.shutdown();
+        super.onDestroy();
+    }
+
+    @Override public void onBackPressed() {
+        if (settingsSection != null) showSettingsSection(null);
+        else super.onBackPressed();
+    }
+
+    private void buildShell() {
+        getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE
+                | WindowManager.LayoutParams.SOFT_INPUT_STATE_HIDDEN);
+        getWindow().setStatusBarColor(views.background);
+        getWindow().setNavigationBarColor(Build.VERSION.SDK_INT < 27 && !dark ? 0xff1b1d22 : views.background);
+        if (Build.VERSION.SDK_INT >= 30) getWindow().setDecorFitsSystemWindows(false);
+        int flags = View.SYSTEM_UI_FLAG_LAYOUT_STABLE | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
+                | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION;
+        if (!dark) {
+            flags |= View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR;
+            if (Build.VERSION.SDK_INT >= 27) flags |= View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
+        }
+        getWindow().getDecorView().setSystemUiVisibility(flags);
+        root = views.column();
+        root.setBackgroundColor(views.background);
+        root.setOnApplyWindowInsetsListener((view, insets) -> {
+            if (Build.VERSION.SDK_INT >= 30) {
+                android.graphics.Insets system = insets.getInsets(WindowInsets.Type.systemBars());
+                android.graphics.Insets keyboard = insets.getInsets(WindowInsets.Type.ime());
+                view.setPadding(system.left, system.top, system.right, Math.max(system.bottom, keyboard.bottom));
+                keyboardVisible = insets.isVisible(WindowInsets.Type.ime());
+            } else {
+                view.setPadding(insets.getSystemWindowInsetLeft(), insets.getSystemWindowInsetTop(),
+                        insets.getSystemWindowInsetRight(), insets.getSystemWindowInsetBottom());
+                keyboardVisible = insets.getSystemWindowInsetBottom() > views.dp(120);
+            }
+            updateDictionaryHeader();
+            return insets;
+        });
+        brand = views.row();
+        brand.setGravity(Gravity.CENTER_VERTICAL);
+        brand.setPadding(views.dp(20), views.dp(14), views.dp(20), views.dp(12));
+        TextView mark = views.text("w", 27, views.accent);
+        mark.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
+        mark.setGravity(Gravity.CENTER);
+        mark.setBackground(views.shape(views.accentSoft, 18));
+        brand.addView(mark, new LinearLayout.LayoutParams(views.dp(52), views.dp(52)));
+        LinearLayout names = views.column();
+        names.setPadding(views.dp(13), 0, 0, 0);
+        TextView title = views.text(getString(R.string.app_name), 23, views.ink);
+        title.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
+        names.addView(title);
+        brand.addView(names, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+        root.addView(brand);
+        navigation = views.row();
+        navigation.setPadding(views.dp(12), 0, views.dp(12), views.dp(8));
+        root.addView(navigation);
+        settingsBar = views.row();
+        settingsBar.setGravity(Gravity.CENTER_VERTICAL);
+        settingsBar.setPadding(views.dp(18), views.dp(8), views.dp(18), views.dp(12));
+        TextView back = views.text("←", 23, views.accent);
+        back.setGravity(Gravity.CENTER);
+        back.setBackground(views.shape(views.accentSoft, 16));
+        back.setContentDescription("Back to Settings");
+        back.setFocusable(true);
+        back.setOnClickListener(view -> showSettingsSection(null));
+        settingsBar.addView(back, new LinearLayout.LayoutParams(views.dp(48), views.dp(48)));
+        settingsTitle = views.text("", 22, views.ink);
+        settingsTitle.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        settingsTitle.setPaddingRelative(views.dp(14), 0, 0, 0);
+        settingsBar.addView(settingsTitle, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+        root.addView(settingsBar);
+        progress = views.text("", 12, views.accent);
+        progress.setPadding(views.dp(24), 0, views.dp(24), views.dp(6));
+        progress.setVisibility(View.GONE);
+        root.addView(progress);
+        pageHost = new FrameLayout(this);
+        root.addView(pageHost, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
+        setContentView(root);
+        root.requestApplyInsets();
+        renderNavigation();
+        TextView waiting = views.text("Opening your dictionary…", 16, views.muted);
+        waiting.setPadding(views.dp(24), views.dp(24), views.dp(24), views.dp(24));
+        pageHost.addView(waiting);
+    }
+
+    private void renderNavigation() {
+        boolean inSection = "Settings".equals(page) && settingsSection != null;
+        brand.setVisibility(inSection ? View.GONE : View.VISIBLE);
+        navigation.setVisibility(inSection ? View.GONE : View.VISIBLE);
+        settingsBar.setVisibility(inSection ? View.VISIBLE : View.GONE);
+        if (inSection) {
+            settingsTitle.setText(settingsSection.title);
+            if (Build.VERSION.SDK_INT >= 33 && settingsBack == null) {
+                settingsBack = () -> showSettingsSection(null);
+                getOnBackInvokedDispatcher().registerOnBackInvokedCallback(
+                        OnBackInvokedDispatcher.PRIORITY_DEFAULT, settingsBack);
+            }
+            return;
+        }
+        clearSettingsBack();
+        navigation.removeAllViews();
+        for (String destination : new String[]{"Dictionary", "Settings", "Try it", "About"}) {
+            boolean selected = destination.equals(page);
+            TextView tab = views.text(destination, 13, selected ? views.accent : views.muted);
+            tab.setGravity(Gravity.CENTER);
+            tab.setTypeface(Typeface.DEFAULT, selected ? Typeface.BOLD : Typeface.NORMAL);
+            tab.setSelected(selected);
+            tab.setBackground(views.shape(selected ? views.accentSoft : views.background, 16));
+            LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(0, views.dp(44), 1);
+            params.setMargins(views.dp(2), 0, views.dp(2), 0);
+            navigation.addView(tab, params);
+            tab.setOnClickListener(view -> {
+                View focused = getCurrentFocus();
+                if (focused != null) ((InputMethodManager) getSystemService(INPUT_METHOD_SERVICE))
+                        .hideSoftInputFromWindow(focused.getWindowToken(), 0);
+                page = destination;
+                renderNavigation();
+                renderPage();
+            });
+        }
+    }
+
+    private void clearSettingsBack() {
+        if (Build.VERSION.SDK_INT >= 33 && settingsBack != null) {
+            getOnBackInvokedDispatcher().unregisterOnBackInvokedCallback(settingsBack);
+            settingsBack = null;
+        }
+    }
+
+    private void showSettingsSection(KeyboardSettings.Section section) {
+        settingsSection = section;
+        renderNavigation();
+        renderPage();
+    }
+
+    private void renderPage() {
+        if (repository == null || destroyed) return;
+        pageHost.removeAllViews();
+        entryAdapter = null;
+        listCount = null;
+        dictionaryActions = null;
+        switch (page) {
+            case "Settings": {
+                KeyboardSettings settings = new KeyboardSettings(this, views, preferences, this::renderPage, () -> {
+                    repository.clearUsage();
+                    toast("Learned ranking cleared");
+                });
+                LinearLayout content = scrollPage();
+                if (settingsSection == null) settings.showIndex(content, this::showSettingsSection);
+                else settings.populate(content, settingsSection);
+                break;
+            }
+            case "Try it": tryPage(); break;
+            case "About": aboutPage(); break;
+            default: dictionaryPage();
+        }
+    }
+
+    private void dictionaryPage() {
+        LinearLayout layout = views.column();
+        layout.setFocusableInTouchMode(true);
+        layout.setPadding(views.dp(18), views.dp(6), views.dp(18), 0);
+        LinearLayout actions = views.row();
+        dictionaryActions = actions;
+        actions.addView(views.button("Import", this::chooseImport), views.weightedButton());
+        actions.addView(views.button("Export", this::chooseExport), views.weightedButton());
+        actions.addView(views.button("+ Entry", () -> editEntry(null)), views.weightedButton());
+        layout.addView(actions);
+        EditText search = views.editText("Search triggers, symbols, or notes");
+        search.setSingleLine(true);
+        search.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
+        search.setText(query);
+        LinearLayout.LayoutParams searchParams = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, views.dp(52));
+        searchParams.setMargins(0, views.dp(10), 0, views.dp(8));
+        layout.addView(search, searchParams);
+        listCount = views.text("", 12, views.muted);
+        listCount.setPadding(views.dp(4), 0, 0, views.dp(6));
+        layout.addView(listCount);
+        ListView list = new ListView(this);
+        list.setDivider(null);
+        list.setClipToPadding(false);
+        list.setPadding(0, 0, 0, views.dp(16));
+        entryAdapter = new EntryAdapter();
+        list.setAdapter(entryAdapter);
+        list.setOnItemClickListener((parent, view, position, id) -> {
+            if (position < visibleCount && position < filtered.size()) editEntry(filtered.get(position));
+        });
+        list.setOnScrollListener(new AbsListView.OnScrollListener() {
+            @Override public void onScrollStateChanged(AbsListView view, int state) { }
+            @Override public void onScroll(AbsListView view, int first, int count, int total) {
+                if (count > 0 && first + count >= total - 8 && visibleCount < filtered.size()) {
+                    visibleCount = Math.min(filtered.size(), visibleCount + PAGE_SIZE);
+                    if (entryAdapter != null) entryAdapter.notifyDataSetChanged();
+                    refreshListCount();
+                }
+            }
+        });
+        layout.addView(list, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
+        pageHost.addView(layout, matchFrame());
+        layout.requestFocus();
+        updateDictionaryHeader();
+        search.addTextChangedListener(watcher(() -> { query = search.getText().toString(); filterEntries(); }));
+        filterEntries();
+    }
+
+    private void filterEntries() {
+        if (repository == null) return;
+        final long request = ++filterRequest;
+        final String needle = query.toLowerCase(Locale.ROOT);
+        final List<Entry> source = repository.snapshot();
+        worker.execute(() -> {
+            List<Entry> matches = new ArrayList<>();
+            for (Entry entry : source) {
+                if (needle.isEmpty() || entry.trigger.toLowerCase(Locale.ROOT).contains(needle)
+                        || entry.output.toLowerCase(Locale.ROOT).contains(needle)
+                        || entry.comment.toLowerCase(Locale.ROOT).contains(needle)) matches.add(entry);
+            }
+            runOnUiThread(() -> {
+                if (destroyed || request != filterRequest || entryAdapter == null) return;
+                filtered = matches;
+                visibleCount = Math.min(PAGE_SIZE, matches.size());
+                entryAdapter.notifyDataSetChanged();
+                refreshListCount();
+            });
+        });
+    }
+
+    private String dictionarySummary() {
+        int count = repository.snapshot().size();
+        return String.format(Locale.getDefault(), "%,d mappings · stored on this device", count);
+    }
+
+    private void refreshListCount() {
+        if (listCount == null) return;
+        if (filtered.isEmpty()) listCount.setText(query.isEmpty() ? "Add an entry or import a text file to get started." : "No entries match your search.");
+        else listCount.setText(String.format(Locale.getDefault(), "%,d mappings%s · tap to edit", filtered.size(),
+                visibleCount < filtered.size() ? " · scroll for more" : ""));
+    }
+
+    private void updateDictionaryHeader() {
+        if (dictionaryActions != null) dictionaryActions.setVisibility(keyboardVisible ? View.GONE : View.VISIBLE);
+    }
+
+    private final class EntryAdapter extends BaseAdapter {
+        @Override public int getCount() { return visibleCount; }
+        @Override public Entry getItem(int position) { return filtered.get(position); }
+        @Override public long getItemId(int position) { return position; }
+        @Override public View getView(int position, View recycled, ViewGroup parent) {
+            LinearLayout holder;
+            if (recycled instanceof LinearLayout) holder = (LinearLayout) recycled;
+            else {
+                holder = views.column();
+                holder.setPadding(views.dp(16), views.dp(12), views.dp(16), views.dp(12));
+                holder.setBackground(views.shape(views.surface, 16));
+                LinearLayout line = views.row();
+                line.setGravity(Gravity.CENTER_VERTICAL);
+                TextView trigger = views.text("", 15, views.ink);
+                trigger.setTypeface(Typeface.MONOSPACE);
+                line.addView(trigger, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+                TextView output = views.text("", 27, views.accent);
+                output.setGravity(Gravity.END);
+                output.setMaxLines(2);
+                line.addView(output, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1.5f));
+                holder.addView(line);
+                TextView note = views.text("", 12, views.muted);
+                note.setMaxLines(2);
+                note.setPadding(0, views.dp(4), 0, 0);
+                holder.addView(note);
+            }
+            Entry entry = getItem(position);
+            LinearLayout line = (LinearLayout) holder.getChildAt(0);
+            ((TextView) line.getChildAt(0)).setText(preview(entry.trigger, 100));
+            FontHelper.apply((TextView) line.getChildAt(1), preview(entry.output, 160));
+            TextView note = (TextView) holder.getChildAt(1);
+            FontHelper.apply(note, preview(entry.comment, 200));
+            note.setVisibility(entry.comment.isEmpty() ? View.GONE : View.VISIBLE);
+            holder.setContentDescription(preview(entry.trigger, 100) + ", " + preview(entry.output, 160)
+                    + (entry.comment.isEmpty() ? "" : ", " + preview(entry.comment, 200)));
+            return holder;
+        }
+    }
+
+    private void editEntry(Entry original) {
+        LinearLayout fields = views.column();
+        fields.setPadding(views.dp(22), views.dp(12), views.dp(22), views.dp(4));
+        EditText trigger = views.editText("Keyword · e.g. ox head");
+        trigger.setSingleLine(true);
+        trigger.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
+        EditText output = views.editText("Output · characters or a phrase");
+        output.setSingleLine(true);
+        output.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
+        EditText comment = views.editText("Note · optional");
+        comment.setSingleLine(true);
+        fields.addView(trigger, views.fieldParams());
+        fields.addView(output, views.fieldParams());
+        fields.addView(comment, views.fieldParams());
+        if (original != null) {
+            trigger.setText(original.trigger); output.setText(original.output); comment.setText(original.comment);
+        }
+        AlertDialog.Builder builder = new AlertDialog.Builder(this)
+                .setTitle(original == null ? "Add dictionary entry" : "Edit dictionary entry")
+                .setView(fields).setNegativeButton("Cancel", null).setPositiveButton("Save", null);
+        if (original != null) builder.setNeutralButton("Delete", (dialog, which) -> confirmDelete(original));
+        AlertDialog dialog = builder.create();
+        dialog.setOnShowListener(ignored -> dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(view -> {
+            String key = trigger.getText().toString().trim();
+            String value = output.getText().toString().trim();
+            String note = comment.getText().toString().trim();
+            if (key.isEmpty()) { trigger.setError("Add a keyword or phrase."); return; }
+            if (value.isEmpty()) { output.setError("Add at least one character."); return; }
+            Entry replacement;
+            try {
+                replacement = new Entry(key, value, note);
+                var checked = DictionaryParser.parse(DictionaryParser.export(Collections.singletonList(replacement)));
+                if (checked.hasErrors() || checked.entries.size() != 1) { trigger.setError("The trigger or output contains an unsupported control character."); return; }
+                replacement = checked.entries.get(0);
+            } catch (IllegalArgumentException exception) { trigger.setError(exception.getMessage()); return; }
+            final Entry saved = replacement;
+            dialog.dismiss();
+            runTask("Saving entry…", () -> { repository.upsert(original, saved); return true; }, done -> {
+                refreshDictionary(); toast("Entry saved");
+            });
+        }));
+        dialog.show();
+    }
+
+    private void confirmDelete(Entry entry) {
+        new AlertDialog.Builder(this).setTitle("Delete this mapping?")
+                .setMessage(entry.trigger + " → " + entry.output)
+                .setNegativeButton("Cancel", null).setPositiveButton("Delete", (dialog, which) ->
+                        runTask("Deleting entry…", () -> { repository.remove(entry); return true; }, done -> {
+                            refreshDictionary(); toast("Entry deleted");
+                        })).show();
+    }
+
+    private void refreshDictionary() {
+        if (entryAdapter != null) filterEntries();
+    }
+
+    private void chooseImport() {
+        try { startActivityForResult(DictionaryDocuments.open(), IMPORT_DOCUMENT); }
+        catch (ActivityNotFoundException exception) { showError("File picker unavailable", "Install or enable your device's Documents app to choose a text file."); }
+    }
+
+    private void chooseExport() {
+        try { startActivityForResult(DictionaryDocuments.create(), EXPORT_DOCUMENT); }
+        catch (ActivityNotFoundException exception) { showError("File picker unavailable", "Install or enable your device's Documents app to save a text file."); }
+    }
+
+    @Override protected void onActivityResult(int request, int result, Intent data) {
+        super.onActivityResult(request, result, data);
+        if (result != RESULT_OK || data == null || data.getData() == null) return;
+        Uri uri = data.getData();
+        if (request == IMPORT_DOCUMENT) {
+            try {
+                if ((data.getFlags() & Intent.FLAG_GRANT_READ_URI_PERMISSION) != 0) {
+                    getContentResolver().takePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                }
+            }
+            catch (SecurityException ignored) { /* A temporary read grant is enough for this import. */ }
+            pendingImport = uri;
+            readImport(uri);
+        } else if (request == EXPORT_DOCUMENT) {
+            runTask("Exporting dictionary…", () -> {
+                DictionaryDocuments.write(getContentResolver(), uri, DictionaryRepository.get(this).text());
+                return true;
+            }, done -> toast("Dictionary exported"));
+        }
+    }
+
+    private void readImport(Uri uri) {
+        runTask("Checking the text file…", () -> DictionaryDocuments.read(getContentResolver(), uri), parsed -> {
+            if (parsed.hasErrors()) {
+                StringBuilder errors = new StringBuilder("Fix these lines, then import the file again.\n\n");
+                for (int i = 0; i < Math.min(12, parsed.diagnostics.size()); i++) {
+                    var diagnostic = parsed.diagnostics.get(i);
+                    errors.append("Line ").append(diagnostic.lineNumber).append(": ").append(diagnostic.message).append('\n');
+                }
+                if (parsed.diagnostics.size() > 12) errors.append("… and ").append(parsed.diagnostics.size() - 12).append(" more.");
+                pendingImport = null;
+                showError("Import needs corrections", errors.toString());
+                return;
+            }
+            StringBuilder preview = new StringBuilder(parsed.entries.isEmpty()
+                    ? "This file has no mappings. Replace will clear the dictionary.\n"
+                    : String.format(Locale.getDefault(), "%,d unique mappings found.\n\n", parsed.entries.size()));
+            for (int i = 0; i < Math.min(6, parsed.entries.size()); i++) {
+                Entry entry = parsed.entries.get(i);
+                preview.append(preview(entry.trigger, 40)).append(" → ").append(preview(entry.output, 80)).append('\n');
+            }
+            if (parsed.entries.size() > 6) preview.append("…\n");
+            preview.append("\nMerge keeps existing mappings and adds new pairs. Replace uses only this file.");
+            new AlertDialog.Builder(this).setTitle("Import dictionary")
+                    .setMessage(FontHelper.styled(this, preview.toString())).setNegativeButton("Cancel", (dialog, which) -> pendingImport = null)
+                    .setNeutralButton("Replace", (dialog, which) -> importEntries(parsed.entries, false))
+                    .setPositiveButton("Merge", (dialog, which) -> importEntries(parsed.entries, true))
+                    .setOnCancelListener(dialog -> pendingImport = null).show();
+        });
+    }
+
+    private void importEntries(List<Entry> entries, boolean merge) {
+        pendingImport = null;
+        runTask(merge ? "Merging dictionary…" : "Replacing dictionary…", () -> {
+            if (merge) repository.merge(entries); else repository.replace(entries);
+            return repository.snapshot().size();
+        }, count -> { refreshDictionary(); toast(String.format(Locale.getDefault(), "Dictionary ready · %,d mappings", count)); });
+    }
+
+    private void addBuiltInWords() {
+        runTask("Adding built-in words…", () -> {
+            repository.addBuiltInEntries();
+            return repository.snapshot().size();
+        }, count -> {
+            refreshDictionary();
+            renderPage();
+            toast(String.format(Locale.getDefault(), "Dictionary ready · %,d mappings", count));
+        });
+    }
+
+    private void tryPage() {
+        LinearLayout content = scrollPage();
+        views.section(content, "Make it your keyboard");
+        LinearLayout setup = views.card();
+        boolean enabled = isEnabled();
+        String current = Settings.Secure.getString(getContentResolver(), Settings.Secure.DEFAULT_INPUT_METHOD);
+        boolean selected = current != null && current.startsWith(getPackageName() + "/");
+        TextView status = views.text(selected ? "✓ We Board is selected" : enabled ? "✓ Enabled · choose it to start typing" : "Two steps to start typing", 18, views.ink);
+        status.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
+        setup.addView(status);
+        views.addParagraph(setup, "Enable We Board in Android settings, then choose it as your current keyboard.");
+        setup.addView(views.button("Enable We Board", () -> startActivity(new Intent(Settings.ACTION_INPUT_METHOD_SETTINGS))));
+        setup.addView(views.button("Choose keyboard", this::chooseKeyboard));
+        content.addView(setup, views.cardParams());
+        views.section(content, "Type here");
+        LinearLayout trial = views.card();
+        views.addParagraph(trial, "Try sky, alpha, fire, or ox head. Tap a suggestion to insert it or open the chevron to browse every match.");
+        EditText editor = views.editText("sky → 𒀭\nalpha → α");
+        editor.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_MULTI_LINE);
+        editor.setImeOptions(editor.getImeOptions() | EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING);
+        editor.setGravity(Gravity.TOP | Gravity.START);
+        editor.setMinLines(4);
+        editor.setTextSize(23);
+        editor.setText(trialDraft);
+        editor.addTextChangedListener(watcher(() -> trialDraft = editor.getText().toString()));
+        trial.addView(editor, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, views.dp(180)));
+        trial.addView(views.button("Open keyboard", () -> {
+            editor.requestFocus();
+            ((InputMethodManager) getSystemService(INPUT_METHOD_SERVICE)).showSoftInput(editor, InputMethodManager.SHOW_IMPLICIT);
+        }));
+        content.addView(trial, views.cardParams());
+        views.section(content, "Look up a trigger");
+        LinearLayout lookup = views.card();
+        views.addParagraph(lookup, "Check your dictionary without changing keyboards.");
+        EditText spelling = views.editText("Trigger");
+        spelling.setSingleLine(true);
+        spelling.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
+        lookup.addView(spelling, views.fieldParams());
+        TextView result = views.text("", 22, views.ink);
+        result.setTextIsSelectable(true);
+        result.setPadding(0, views.dp(12), 0, views.dp(8));
+        lookup.addView(views.button("Find candidates", () -> {
+            String key = spelling.getText().toString();
+            runTask("Looking up candidates…", () -> new CandidateEngine(repository.snapshot()).lookup(key,
+                    preferences.prefixMatching(), preferences.caseSensitive(), repository.usageSnapshot(),
+                    preferences.disabledLanguagePairs()), candidates -> {
+                StringBuilder label = new StringBuilder();
+                for (int i = 0; i < Math.min(candidates.size(), 100); i++) {
+                    Candidate candidate = candidates.get(i);
+                    label.append(preview(candidate.output, 160)).append("   ").append(preview(candidate.trigger, 100));
+                    if (!candidate.comment.isEmpty()) label.append(" · ").append(preview(candidate.comment, 200));
+                    label.append('\n');
+                }
+                if (candidates.size() > 100) label.append("Showing 100 of ").append(candidates.size()).append(" matches. The keyboard lets you browse all matches.");
+                FontHelper.apply(result, candidates.isEmpty() ? "No dictionary matches." : label.toString().trim());
+            });
+        }));
+        lookup.addView(result);
+        content.addView(lookup, views.cardParams());
+    }
+
+    private boolean isEnabled() {
+        InputMethodManager manager = (InputMethodManager) getSystemService(INPUT_METHOD_SERVICE);
+        for (InputMethodInfo info : manager.getEnabledInputMethodList()) if (getPackageName().equals(info.getPackageName())) return true;
+        return false;
+    }
+
+    private void chooseKeyboard() { ((InputMethodManager) getSystemService(INPUT_METHOD_SERVICE)).showInputMethodPicker(); }
+
+    private void aboutPage() {
+        LinearLayout content = scrollPage();
+        views.section(content, "Dictionary format");
+        LinearLayout format = views.card();
+        views.addParagraph(format, "Start with # weboard dictionary. Use a tab between the keyword and its output. Repeat the keyword for more choices.");
+        TextView example = views.text("# weboard dictionary\nwater\t水\nwater\t𒀀\nox head\t𐤀", 15, views.ink);
+        example.setTypeface(Typeface.MONOSPACE);
+        FontHelper.apply(example, example.getText());
+        example.setTextIsSelectable(true);
+        example.setPadding(views.dp(12), views.dp(12), views.dp(12), views.dp(12));
+        example.setBackground(views.shape(views.background, 12));
+        format.addView(example);
+        views.addParagraph(format, "A # after whitespace starts a note. Use \\# for a literal hash and \\\\ for a literal backslash. Original one-word files with spaces between fields also import.");
+        content.addView(format, views.cardParams());
+        views.section(content, "Built-in words");
+        LinearLayout defaults = views.card();
+        views.addParagraph(defaults, "Cuneiform, Egyptian hieroglyphs, Proto-Sinaitic mnemonics, Paleo-Hebrew letters, Hanzi and Kanji components, and other alphabet families.");
+        defaults.addView(views.button("Add built-in words", this::addBuiltInWords));
+        views.addParagraph(defaults, dictionarySummary());
+        content.addView(defaults, views.cardParams());
+    }
+
+    private LinearLayout scrollPage() {
+        ScrollView scroll = new ScrollView(this);
+        scroll.setFillViewport(true);
+        scroll.setClipToPadding(false);
+        LinearLayout content = views.column();
+        content.setPadding(views.dp(18), views.dp(4), views.dp(18), views.dp(24));
+        scroll.addView(content);
+        pageHost.addView(scroll, matchFrame());
+        return content;
+    }
+
+    private static String preview(String value, int maximumCodePoints) {
+        if (value.codePointCount(0, value.length()) <= maximumCodePoints) return value;
+        return value.substring(0, value.offsetByCodePoints(0, maximumCodePoints)) + "…";
+    }
+    private FrameLayout.LayoutParams matchFrame() { return new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT); }
+    private TextWatcher watcher(Runnable action) { return new TextWatcher() {
+        @Override public void beforeTextChanged(CharSequence value, int start, int count, int after) { }
+        @Override public void onTextChanged(CharSequence value, int start, int before, int count) { action.run(); }
+        @Override public void afterTextChanged(Editable value) { }
+    }; }
+
+    private interface Work<T> { T run() throws Exception; }
+    private interface Result<T> { void accept(T value); }
+
+    private <T> void runTask(String message, Work<T> work, Result<T> result) {
+        if (destroyed) return;
+        progress.setText(message); progress.setVisibility(View.VISIBLE);
+        worker.execute(() -> {
+            try {
+                T value = work.run();
+                runOnUiThread(() -> {
+                    if (destroyed || isFinishing()) return;
+                    progress.setVisibility(View.GONE);
+                    result.accept(value);
+                });
+            } catch (Exception exception) {
+                runOnUiThread(() -> {
+                    if (destroyed || isFinishing()) return;
+                    progress.setVisibility(View.GONE);
+                    pendingImport = null;
+                    showError("Could not complete the action", exception.getMessage() == null ? "Please try again." : exception.getMessage());
+                });
+            }
+        });
+    }
+
+    private void showError(String title, String message) {
+        if (!destroyed && !isFinishing()) new AlertDialog.Builder(this).setTitle(title).setMessage(message).setPositiveButton("OK", null).show();
+    }
+    private void toast(String message) { Toast.makeText(this, message, Toast.LENGTH_SHORT).show(); }
+}

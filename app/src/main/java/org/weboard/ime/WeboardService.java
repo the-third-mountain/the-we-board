@@ -1,0 +1,569 @@
+package org.weboard.ime;
+
+import android.content.ClipData;
+import android.content.ClipboardManager;
+import android.content.Intent;
+import android.content.SharedPreferences;
+import android.inputmethodservice.InputMethodService;
+import android.media.AudioManager;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.Build;
+import android.text.InputType;
+import android.view.HapticFeedbackConstants;
+import android.view.KeyEvent;
+import android.view.KeyCharacterMap;
+import android.view.View;
+import android.view.inputmethod.EditorInfo;
+import android.view.inputmethod.InputConnection;
+import android.view.inputmethod.InputMethodManager;
+import android.widget.Toast;
+
+import org.weboard.core.Candidate;
+import org.weboard.core.CandidateEngine;
+import org.weboard.core.Entry;
+import org.weboard.ime.data.DictionaryRepository;
+import org.weboard.ime.data.ImePreferences;
+import org.weboard.ime.ui.KeyboardPanel;
+
+import java.util.Collections;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
+
+/** Real system IME: composing readings belong to the current editor connection. */
+public class WeboardService extends InputMethodService implements KeyboardPanel.Listener {
+    private final Handler main = new Handler(Looper.getMainLooper());
+    private final ExecutorService worker = Executors.newSingleThreadExecutor();
+    private final StringBuilder composing = new StringBuilder();
+    private ImePreferences preferences;
+    private DictionaryRepository repository;
+    private CandidateEngine engine = new CandidateEngine(Collections.emptyList());
+    private long indexedVersion = -1;
+    private long requestId;
+    private long sessionId;
+    private Future<?> pendingLookup;
+    private boolean destroyed;
+    private boolean dictionaryLoading;
+    private boolean sensitive;
+    private boolean noLearning;
+    private boolean rawMode;
+    private boolean numeric;
+    private int shiftState;
+    private long lastShiftTap;
+    private List<Candidate> candidates = Collections.emptyList();
+    private String candidatesFor = "";
+    private long candidateLanguageFilter;
+    private KeyboardPanel panel;
+    private final SharedPreferences.OnSharedPreferenceChangeListener preferenceListener = (prefs, key) -> {
+        if (!ImePreferences.DISABLED_LANGUAGE_PAIRS.equals(key)) {
+            if (panel != null) panel.reloadPreferences();
+            updateNavigationBar();
+        }
+        updateCandidates();
+    };
+
+    @Override public void onCreate() {
+        super.onCreate();
+        preferences = new ImePreferences(this);
+        preferences.shared().registerOnSharedPreferenceChangeListener(preferenceListener);
+        reloadDictionary();
+    }
+
+    private void reloadDictionary() {
+        if (destroyed || dictionaryLoading) return;
+        dictionaryLoading = true;
+        worker.execute(() -> {
+            DictionaryRepository loaded = DictionaryRepository.get(this);
+            final List<Entry> entries;
+            final long version;
+            synchronized (loaded) {
+                entries = loaded.snapshot();
+                version = loaded.version();
+            }
+            CandidateEngine next = new CandidateEngine(entries);
+            main.post(() -> {
+                if (destroyed) return;
+                dictionaryLoading = false;
+                repository = loaded;
+                engine = next;
+                indexedVersion = version;
+                updateCandidates();
+                if (loaded.version() != version) reloadDictionary();
+            });
+        });
+    }
+
+    @Override public View onCreateInputView() {
+        panel = new KeyboardPanel(this, this);
+        panel.setRawMode(rawMode);
+        panel.setSensitive(sensitive);
+        panel.setShiftState(shiftState);
+        updateNavigationBar();
+        configureForEditor(getCurrentInputEditorInfo());
+        updateCandidates();
+        return panel;
+    }
+
+    @Override public boolean onEvaluateFullscreenMode() { return false; }
+
+    @Override public void onStartInput(EditorInfo info, boolean restarting) {
+        super.onStartInput(info, restarting);
+        if (restarting && getCurrentInputConnection() != null) {
+            getCurrentInputConnection().finishComposingText();
+        }
+        sessionId++;
+        resetComposition();
+        shiftState = 0;
+        lastShiftTap = 0;
+        configureForEditor(info);
+        updateShift();
+        if (repository == null || repository.version() != indexedVersion) reloadDictionary();
+    }
+
+    @Override public void onStartInputView(EditorInfo info, boolean restarting) {
+        super.onStartInputView(info, restarting);
+        if (panel != null) {
+            updateNavigationBar();
+            panel.resetTransientPanels();
+            configureForEditor(info);
+        }
+        if (repository == null || repository.version() != indexedVersion) reloadDictionary();
+        updateShift();
+        updateCandidates();
+    }
+
+    private void configureForEditor(EditorInfo info) {
+        int type = info == null ? InputType.TYPE_CLASS_TEXT : info.inputType;
+        int inputClass = type & InputType.TYPE_MASK_CLASS;
+        int variation = type & InputType.TYPE_MASK_VARIATION;
+        sensitive = inputClass == InputType.TYPE_CLASS_TEXT
+                && (variation == InputType.TYPE_TEXT_VARIATION_PASSWORD
+                || variation == InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD
+                || variation == InputType.TYPE_TEXT_VARIATION_WEB_PASSWORD)
+                || inputClass == InputType.TYPE_CLASS_NUMBER
+                && variation == InputType.TYPE_NUMBER_VARIATION_PASSWORD;
+        numeric = inputClass == InputType.TYPE_CLASS_NUMBER || inputClass == InputType.TYPE_CLASS_PHONE
+                || inputClass == InputType.TYPE_CLASS_DATETIME;
+        noLearning = sensitive || info != null && (info.imeOptions & EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING) != 0;
+        if (panel != null) {
+            panel.setSensitive(sensitive);
+            panel.setRawMode(rawMode);
+            panel.setInputKind(inputClass == InputType.TYPE_CLASS_PHONE ? 2 : numeric ? 1 : 0);
+            panel.setEnterLabel(enterLabel(info));
+        }
+    }
+
+    private static String enterLabel(EditorInfo info) {
+        if (info == null || (info.imeOptions & EditorInfo.IME_FLAG_NO_ENTER_ACTION) != 0) return "↵";
+        if (info.actionLabel != null) return info.actionLabel.toString();
+        return switch (info.imeOptions & EditorInfo.IME_MASK_ACTION) {
+            case EditorInfo.IME_ACTION_GO -> "Go";
+            case EditorInfo.IME_ACTION_SEARCH -> "Search";
+            case EditorInfo.IME_ACTION_SEND -> "Send";
+            case EditorInfo.IME_ACTION_NEXT -> "Next";
+            case EditorInfo.IME_ACTION_DONE -> "Done";
+            case EditorInfo.IME_ACTION_PREVIOUS -> "Prev";
+            default -> "↵";
+        };
+    }
+
+    private void updateNavigationBar() {
+        if (preferences == null || getWindow() == null || getWindow().getWindow() == null) return;
+        boolean dark = preferences.usesDarkTheme(getResources().getConfiguration());
+        android.view.Window window = getWindow().getWindow();
+        window.setNavigationBarColor(KeyboardPanel.panelBackground(dark || Build.VERSION.SDK_INT < 27));
+        if (Build.VERSION.SDK_INT >= 27) {
+            View decor = window.getDecorView();
+            int flags = decor.getSystemUiVisibility();
+            decor.setSystemUiVisibility(dark ? flags & ~View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR
+                    : flags | View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR);
+        }
+        if (Build.VERSION.SDK_INT >= 29) window.setNavigationBarContrastEnforced(false);
+    }
+
+    @Override public void onFinishInputView(boolean finishingInput) {
+        commitRaw();
+        if (panel != null) panel.resetTransientPanels();
+        super.onFinishInputView(finishingInput);
+    }
+
+    @Override public void onFinishInput() {
+        // Android may already have switched editors here. Never insert old text into a new one.
+        sessionId++;
+        resetComposition();
+        super.onFinishInput();
+    }
+
+    @Override public void onUpdateSelection(int oldStart, int oldEnd, int newStart, int newEnd,
+                                            int candidatesStart, int candidatesEnd) {
+        super.onUpdateSelection(oldStart, oldEnd, newStart, newEnd, candidatesStart, candidatesEnd);
+        if (composing.length() > 0 && (newStart != candidatesEnd || newEnd != candidatesEnd)) {
+            // Cursor/selection moved: keep the literal text already in the field, end conversion.
+            composing.setLength(0);
+            InputConnection connection = getCurrentInputConnection();
+            if (connection != null) connection.finishComposingText();
+            updateCandidates();
+        }
+        updateShift();
+    }
+
+    @Override public void onText(String text) {
+        if (text == null || text.isEmpty()) return;
+        InputConnection connection = getCurrentInputConnection();
+        if (connection == null) return;
+        feedback(AudioManager.FX_KEYPRESS_STANDARD);
+        if (text.equals(" ")) { space(connection); return; }
+        if (text.equals("\n")) { onEnter(); return; }
+
+        if (rawMode || sensitive || numeric) {
+            commitRaw();
+            connection.commitText(text, 1);
+        } else {
+            typeReading(connection, text);
+        }
+        if (shiftState == 1) {
+            shiftState = 0;
+            lastShiftTap = 0;
+        }
+        updateShift();
+    }
+
+    private void typeReading(InputConnection connection, String text) {
+        int boundary = composing.lastIndexOf(" ") + 1;
+        boolean reading = isReadingText(text);
+        boolean matches = (boundary > 0 || !reading)
+                && engine.hasPrefix(composing + text, preferences.caseSensitive(), preferences.disabledLanguagePairs());
+        if (!reading && !matches) {
+            commitRaw();
+            connection.commitText(text, 1);
+            return;
+        }
+        if (boundary > 0 && !matches) {
+            // The phrase no longer matches. Keep its completed words and look up the current word.
+            connection.beginBatchEdit();
+            try {
+                connection.commitText(composing.substring(0, boundary), 1);
+                composing.delete(0, boundary);
+                appendReading(connection, text);
+            } finally {
+                connection.endBatchEdit();
+            }
+        } else {
+            appendReading(connection, text);
+        }
+    }
+
+    private void appendReading(InputConnection connection, String text) {
+        composing.append(text);
+        connection.setComposingText(composing.toString(), 1);
+        updateCandidates();
+    }
+
+    private static boolean isReadingText(String text) {
+        for (int offset = 0; offset < text.length();) {
+            int codePoint = text.codePointAt(offset);
+            int category = Character.getType(codePoint);
+            if (!Character.isLetterOrDigit(codePoint) && category != Character.NON_SPACING_MARK
+                    && category != Character.COMBINING_SPACING_MARK && codePoint != '_' && codePoint != '\''
+                    && codePoint != '-') return false;
+            offset += Character.charCount(codePoint);
+        }
+        return true;
+    }
+
+    @Override public void onBackspace() {
+        InputConnection connection = getCurrentInputConnection();
+        if (connection == null) return;
+        feedback(AudioManager.FX_KEYPRESS_DELETE);
+        if (composing.length() > 0) {
+            int end = composing.offsetByCodePoints(composing.length(), -1);
+            composing.delete(end, composing.length());
+            connection.setComposingText(composing, 1);
+            if (composing.length() == 0) connection.finishComposingText();
+            updateCandidates();
+        } else {
+            CharSequence selected = connection.getSelectedText(0);
+            if (selected != null && selected.length() > 0) {
+                connection.commitText("", 1);
+            } else if (!connection.deleteSurroundingTextInCodePoints(1, 0)) {
+                // Legacy editors sometimes implement only the UTF-16 method.
+                CharSequence before = connection.getTextBeforeCursor(2, 0);
+                int units = before != null && before.length() >= 2
+                        && Character.isSurrogatePair(before.charAt(before.length() - 2), before.charAt(before.length() - 1)) ? 2 : 1;
+                connection.deleteSurroundingText(units, 0);
+            }
+        }
+        updateShift();
+    }
+
+    @Override public void onSpace() {
+        InputConnection connection = getCurrentInputConnection();
+        if (connection == null) return;
+        feedback(AudioManager.FX_KEYPRESS_SPACEBAR);
+        space(connection);
+    }
+
+    private void space(InputConnection connection) {
+        if (composing.length() > 0 && !rawMode && !sensitive && !numeric) {
+            boolean caseSensitive = preferences.caseSensitive();
+            long disabled = preferences.disabledLanguagePairs();
+            if (engine.hasPrefix(composing + " ", caseSensitive, disabled)) {
+                appendReading(connection, " ");
+                return;
+            }
+            if (preferences.spaceSelectsCandidate()) {
+                // Check the live reading even when the suggestion strip is still updating.
+                Candidate exact = engine.bestExact(composing.toString(), caseSensitive,
+                        mayRankByUsage() ? repository::usageCount : null, disabled);
+                if (exact != null) {
+                    commitCandidate(exact);
+                    return;
+                }
+            }
+        }
+        commitRaw();
+        connection.commitText(" ", 1);
+        updateShift();
+    }
+
+    @Override public void onEnter() {
+        InputConnection connection = getCurrentInputConnection();
+        if (connection == null) return;
+        feedback(AudioManager.FX_KEYPRESS_RETURN);
+        commitRaw();
+        EditorInfo info = getCurrentInputEditorInfo();
+        if (info != null && (info.imeOptions & EditorInfo.IME_FLAG_NO_ENTER_ACTION) == 0) {
+            int action = info.imeOptions & EditorInfo.IME_MASK_ACTION;
+            if (info.actionLabel != null && info.actionId != 0) {
+                connection.performEditorAction(info.actionId);
+                return;
+            }
+            if (action != EditorInfo.IME_ACTION_NONE && action != EditorInfo.IME_ACTION_UNSPECIFIED) {
+                connection.performEditorAction(action);
+                return;
+            }
+        }
+        connection.commitText("\n", 1);
+        updateShift();
+    }
+
+    @Override public void onCandidate(Candidate candidate) {
+        if (candidate == null || sensitive || composing.length() == 0
+                || !candidatesFor.equals(composing.toString())
+                || candidateLanguageFilter != preferences.disabledLanguagePairs()) return;
+        boolean offered = false;
+        for (Candidate available : candidates) {
+            if (available == candidate || available.trigger.equals(candidate.trigger)
+                    && available.output.equals(candidate.output)) {
+                offered = true;
+                break;
+            }
+        }
+        if (offered) {
+            feedback(AudioManager.FX_KEYPRESS_STANDARD);
+            commitCandidate(candidate);
+        }
+    }
+
+    private void commitCandidate(Candidate candidate) {
+        InputConnection connection = getCurrentInputConnection();
+        if (connection == null) return;
+        connection.beginBatchEdit();
+        try {
+            connection.commitText(candidate.output, 1);
+            connection.finishComposingText();
+            if (preferences.appendSpace()) connection.commitText(" ", 1);
+        } finally { connection.endBatchEdit(); }
+        if (repository != null && !noLearning && !preferences.incognito()) repository.recordSelection(candidate);
+        resetComposition();
+        if (panel != null) panel.collapseCandidates();
+        updateShift();
+    }
+
+    @Override public void onRawText() { feedback(AudioManager.FX_KEYPRESS_STANDARD); commitRaw(); }
+
+    private void commitRaw() {
+        if (composing.length() == 0) return;
+        InputConnection connection = getCurrentInputConnection();
+        if (connection != null) {
+            connection.commitText(composing.toString(), 1);
+            connection.finishComposingText();
+        }
+        resetComposition();
+    }
+
+    private void resetComposition() {
+        composing.setLength(0);
+        candidates = Collections.emptyList();
+        candidatesFor = "";
+        requestId++;
+        if (pendingLookup != null) pendingLookup.cancel(false);
+        if (panel != null) panel.setCandidates("", candidates);
+    }
+
+    private boolean mayRankByUsage() {
+        return repository != null && !noLearning && preferences.learnUsage() && !preferences.incognito();
+    }
+
+    private void updateCandidates() {
+        if (preferences == null || destroyed) return;
+        final String query = composing.toString();
+        final long request = ++requestId;
+        final long session = sessionId;
+        if (pendingLookup != null) pendingLookup.cancel(false);
+        if (query.isEmpty() || sensitive || rawMode || numeric) {
+            candidates = Collections.emptyList();
+            candidatesFor = "";
+            if (panel != null) panel.setCandidates("", candidates);
+            return;
+        }
+        // The strip can keep painting its current choices while the next lookup runs.
+        // A tap on an old choice cannot commit it against a different reading.
+        candidatesFor = "";
+        if (panel != null) panel.setReading(query);
+        final CandidateEngine currentEngine = engine;
+        final boolean prefixes = preferences.prefixMatching();
+        final boolean caseSensitive = preferences.caseSensitive();
+        final long disabled = preferences.disabledLanguagePairs();
+        final DictionaryRepository ranking = mayRankByUsage() ? repository : null;
+        pendingLookup = worker.submit(() -> {
+            Map<String, Integer> usage = ranking == null ? null : ranking.usageSnapshot();
+            List<Candidate> result = currentEngine.lookup(query, prefixes, caseSensitive, usage, disabled);
+            main.post(() -> {
+                if (destroyed || request != requestId || session != sessionId || !query.equals(composing.toString())) return;
+                candidates = result;
+                candidatesFor = query;
+                candidateLanguageFilter = disabled;
+                if (panel != null) panel.setCandidates(query, result);
+            });
+        });
+    }
+
+    @Override public void onShift(boolean lock) {
+        long now = android.os.SystemClock.uptimeMillis();
+        if (lock || shiftState == 1 && lastShiftTap != 0 && now - lastShiftTap < 350) shiftState = 2;
+        else shiftState = shiftState == 0 ? 1 : 0;
+        lastShiftTap = now;
+        if (panel != null) panel.setShiftState(shiftState);
+        feedback(AudioManager.FX_KEYPRESS_STANDARD);
+    }
+
+    private void updateShift() {
+        if (preferences == null) return;
+        if (shiftState != 2 && composing.length() == 0 && preferences.autoCaps() && !sensitive && !numeric) {
+            InputConnection connection = getCurrentInputConnection();
+            EditorInfo info = getCurrentInputEditorInfo();
+            if (connection != null && info != null) {
+                int flags = info.inputType & (InputType.TYPE_TEXT_FLAG_CAP_CHARACTERS
+                        | InputType.TYPE_TEXT_FLAG_CAP_WORDS | InputType.TYPE_TEXT_FLAG_CAP_SENTENCES);
+                shiftState = flags != 0 && connection.getCursorCapsMode(flags) != 0 ? 1 : 0;
+            }
+        }
+        if (panel != null) panel.setShiftState(shiftState);
+    }
+
+    @Override public void onModeToggle() {
+        commitRaw();
+        rawMode = !rawMode;
+        if (panel != null) { panel.setRawMode(rawMode); panel.collapseCandidates(); }
+        updateCandidates();
+    }
+
+    @Override public void onToggleIncognito() {
+        boolean enabled = !preferences.incognito();
+        preferences.shared().edit().putBoolean("incognito", enabled).apply();
+        Toast.makeText(this, enabled ? "Incognito: choices are not learned" : "Incognito off", Toast.LENGTH_SHORT).show();
+    }
+
+    @Override public void onCursorMove(int delta) {
+        commitRaw();
+        InputConnection connection = getCurrentInputConnection();
+        if (connection == null) return;
+        int code = delta < 0 ? KeyEvent.KEYCODE_DPAD_LEFT : KeyEvent.KEYCODE_DPAD_RIGHT;
+        for (int i = 0; i < Math.min(Math.abs(delta), 32); i++) {
+            connection.sendKeyEvent(new KeyEvent(KeyEvent.ACTION_DOWN, code));
+            connection.sendKeyEvent(new KeyEvent(KeyEvent.ACTION_UP, code));
+        }
+    }
+
+    @Override public void onSettings() {
+        commitRaw();
+        requestHideSelf(0);
+        startActivity(new Intent(this, SettingsActivity.class).putExtra(SettingsActivity.OPEN_SETTINGS, true)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP));
+    }
+
+    @Override public void onSwitchIme() {
+        commitRaw();
+        InputMethodManager manager = (InputMethodManager) getSystemService(INPUT_METHOD_SERVICE);
+        if (manager != null) manager.showInputMethodPicker();
+    }
+
+    @Override public void onPreviousIme() {
+        commitRaw();
+        if (Build.VERSION.SDK_INT < 28 || !switchToPreviousInputMethod()) onSwitchIme();
+    }
+
+    @Override public void onPaste() {
+        // Clipboard is read only in response to an explicit user tap, never polled or retained.
+        InputConnection connection = getCurrentInputConnection();
+        if (connection == null) return;
+        ClipboardManager clipboard = (ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
+        ClipData clip = clipboard == null ? null : clipboard.getPrimaryClip();
+        if (clip == null || clip.getItemCount() == 0) {
+            Toast.makeText(this, "Clipboard is empty", Toast.LENGTH_SHORT).show();
+            return;
+        }
+        CharSequence text = clip.getItemAt(0).getText();
+        if (text == null) {
+            Toast.makeText(this, "Copy text to paste it here", Toast.LENGTH_SHORT).show();
+            return;
+        }
+        commitRaw();
+        connection.commitText(text, 1);
+    }
+
+    @Override public void onHideKeyboard() { commitRaw(); requestHideSelf(0); }
+
+    @Override public boolean onKeyDown(int keyCode, KeyEvent event) {
+        if (keyCode == KeyEvent.KEYCODE_BACK && panel != null && panel.closeTransientPanels()) {
+            return true;
+        }
+        // Hardware input participates while this IME is active. Leave shortcut chords alone.
+        if (!event.isCtrlPressed() && !event.isAltPressed() && !event.isMetaPressed()
+                && event.getDeviceId() != KeyCharacterMap.VIRTUAL_KEYBOARD && !sensitive && !rawMode && !numeric) {
+            if (keyCode == KeyEvent.KEYCODE_DEL && composing.length() > 0) { onBackspace(); return true; }
+            if (keyCode == KeyEvent.KEYCODE_SPACE && composing.length() > 0) { onSpace(); return true; }
+            if (keyCode == KeyEvent.KEYCODE_ENTER && composing.length() > 0) { onEnter(); return true; }
+            int codePoint = event.getUnicodeChar();
+            if (codePoint > 0 && Character.isValidCodePoint(codePoint) && !Character.isISOControl(codePoint)) {
+                onText(new String(Character.toChars(codePoint)));
+                return true;
+            }
+        }
+        return super.onKeyDown(keyCode, event);
+    }
+
+    private void feedback(int sound) {
+        if (preferences == null) return;
+        if (panel != null && preferences.haptics()) panel.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
+        if (preferences.sound()) {
+            AudioManager audio = (AudioManager) getSystemService(AUDIO_SERVICE);
+            if (audio != null) audio.playSoundEffect(sound, 0.35f);
+        }
+    }
+
+    @Override public void onDestroy() {
+        destroyed = true;
+        sessionId++;
+        if (preferences != null) preferences.shared().unregisterOnSharedPreferenceChangeListener(preferenceListener);
+        if (pendingLookup != null) pendingLookup.cancel(true);
+        worker.shutdownNow();
+        main.removeCallbacksAndMessages(null);
+        super.onDestroy();
+    }
+}

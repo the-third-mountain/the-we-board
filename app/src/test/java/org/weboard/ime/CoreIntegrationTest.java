@@ -1,0 +1,400 @@
+package org.weboard.ime;
+
+import static org.junit.Assert.*;
+
+import android.app.Application;
+import android.content.Context;
+import android.graphics.drawable.ColorDrawable;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.LinearLayout;
+import android.widget.ListView;
+import android.widget.TextView;
+
+import org.weboard.core.Candidate;
+import org.weboard.core.CandidateEngine;
+import org.weboard.core.DictionaryParser;
+import org.weboard.core.Entry;
+import org.weboard.core.SuggestionLanguages;
+import org.weboard.ime.data.DictionaryRepository;
+import org.weboard.ime.data.ImePreferences;
+import org.weboard.ime.ui.KeyboardPanel;
+import org.junit.Before;
+import org.junit.Test;
+import org.junit.runner.RunWith;
+import org.robolectric.RobolectricTestRunner;
+import org.robolectric.RuntimeEnvironment;
+import org.robolectric.annotation.Config;
+
+import java.io.ByteArrayInputStream;
+import java.io.File;
+import java.io.IOException;
+import java.io.InputStream;
+import java.lang.reflect.Field;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+
+/** Exercises Android persistence and real keyboard views, not a second parser implementation. */
+@RunWith(RobolectricTestRunner.class)
+@Config(sdk = 28)
+public class CoreIntegrationTest {
+    private Application application;
+    private ImePreferences preferences;
+
+    @Before public void resetStorage() throws Exception {
+        application = RuntimeEnvironment.getApplication();
+        application.getSharedPreferences("weboard_settings", Context.MODE_PRIVATE).edit().clear().commit();
+        application.getSharedPreferences("weboard_usage", Context.MODE_PRIVATE).edit().clear().commit();
+        for (String name : Arrays.asList("dictionary.txt", "dictionary.txt.bak", "dictionary.txt.new")) {
+            File file = new File(application.getFilesDir(), name);
+            if (file.exists()) assertTrue(file.delete());
+        }
+        resetRepositorySingleton();
+        preferences = new ImePreferences(application);
+    }
+
+    @Test public void firstLaunchSeedsAndPersistsTheCompleteUserDictionary() throws Exception {
+        DictionaryRepository repository = DictionaryRepository.get(application);
+        assertNull(repository.loadError());
+        assertTrue(repository.snapshot().size() > 3_500);
+        CandidateEngine engine = new CandidateEngine(repository.snapshot());
+        assertOutputs(engine.lookup("woman", false, false, null), "女", "𒊩", "𒃲𒊩", "𓁐");
+        assertOutputs(engine.lookup("pussy", false, false, null), "𒇽𒊩", "𒊩𒇽");
+        assertEquals("as in the body part", engine.lookup("pussy", false, false, null).get(0).comment);
+        assertOutputs(engine.lookup("wild bull", false, false, null), "𒄠");
+        assertOutputs(engine.lookup("ox head", false, false, null), "𐤀", "𐡀", "א", "𓃾");
+        assertOutputs(engine.lookup("alpha", false, false, null), "Α", "α");
+        assertOutputs(engine.lookup("fire", false, false, null), "火", "灬", "𒉈", "𓊮");
+        List<Candidate> ren = engine.lookup("ren", false, false, null);
+        assertTrue(ren.size() > 6);
+        assertOutputs(ren.subList(0, 2), "人", "𒈗");
+        for (SuggestionLanguages.Input input : SuggestionLanguages.Input.values()) {
+            for (SuggestionLanguages.Output output : SuggestionLanguages.Output.values()) {
+                long cell = SuggestionLanguages.pair(input, output);
+                if ((SuggestionLanguages.row(input) & cell) == 0) continue;
+                assertTrue(input + " to " + output, repository.snapshot().stream()
+                        .anyMatch(entry -> (entry.languagePairs & cell) != 0));
+            }
+        }
+        assertTrue(new File(application.getFilesDir(), "dictionary.txt").isFile());
+        String saved = repository.text();
+        resetRepositorySingleton();
+        assertEquals(saved, DictionaryRepository.get(application).text());
+    }
+
+    @Test public void bundledReadingsHonorScriptAndBookDefaults() {
+        CandidateEngine engine = new CandidateEngine(DictionaryRepository.get(application).snapshot());
+        long disabled = preferences.disabledLanguagePairs();
+        for (String[] mapping : new String[][]{
+                {"nan", "男"}, {"hi", "日"}, {"nichi", "日"},
+                {"munus", "𒊩"}, {"sar", "𒊬"}, {"girl", "𒊩"}, {"woman", "𒊩"}
+        }) {
+            assertTrue(mapping[0] + " to " + mapping[1], engine.lookup(mapping[0], false, false, null, disabled)
+                    .stream().anyMatch(candidate -> candidate.output.equals(mapping[1])));
+        }
+        long withoutBook = disabled | SuggestionLanguages.row(SuggestionLanguages.Input.BOOK_SUMERIAN);
+        assertTrue(engine.lookup("sar", false, false, null, withoutBook).stream()
+                .noneMatch(candidate -> candidate.output.equals("𒊬")));
+        assertTrue(engine.lookup("woman", false, false, null, withoutBook).stream()
+                .anyMatch(candidate -> candidate.output.equals("𒊩")));
+    }
+
+    @Test public void replacementMergeAndAliasesSurviveARepositoryReload() throws Exception {
+        DictionaryRepository repository = DictionaryRepository.get(application);
+        List<Entry> replacement = Arrays.asList(new Entry("woman", "女", "first"),
+                new Entry("woman", "女", "duplicate"), new Entry("woman", "𒊩", "second"),
+                new Entry("munus", "𒊩", "alias"));
+        long initialVersion = repository.version();
+        repository.replace(replacement);
+        assertTrue(repository.version() > initialVersion);
+        assertEquals(3, repository.snapshot().size());
+        repository.merge(Arrays.asList(new Entry("woman", "𒊩", "do not replace"),
+                new Entry("woman", "𒃲𒊩", "big girl"), new Entry("girl", "女", "another alias")));
+        assertEquals(5, repository.snapshot().size());
+        assertEquals("first", repository.snapshot().get(0).comment);
+        assertEquals("second", repository.snapshot().get(1).comment);
+        assertEquals(4, replacement.size());
+        String expectedText = repository.text();
+        resetRepositorySingleton();
+        DictionaryRepository reloaded = DictionaryRepository.get(application);
+        assertNull(reloaded.loadError());
+        assertEquals(expectedText, reloaded.text());
+        assertOutputs(new CandidateEngine(reloaded.snapshot()).lookup("woman", false, false, null),
+                "女", "𒊩", "𒃲𒊩");
+    }
+
+    @Test public void editingPreservesPositionAndRejectsDuplicatesWithoutChangingDisk() throws Exception {
+        DictionaryRepository repository = DictionaryRepository.get(application);
+        Entry first = new Entry("x", "一", "one");
+        Entry second = new Entry("x", "二", "two");
+        Entry third = new Entry("x", "三", "three");
+        repository.replace(Arrays.asList(first, second, third));
+        Entry edited = new Entry("x", "𒀭", "sky");
+        repository.upsert(second, edited);
+        assertEquals(edited, repository.snapshot().get(1));
+        String goodText = repository.text();
+        long goodVersion = repository.version();
+        assertThrows(IOException.class, () -> repository.upsert(null, first));
+        assertEquals(goodText, repository.text());
+        assertEquals(goodVersion, repository.version());
+        resetRepositorySingleton();
+        DictionaryRepository reloaded = DictionaryRepository.get(application);
+        assertEquals(goodText, reloaded.text());
+        reloaded.remove(edited);
+        assertEquals(Arrays.asList(first, third), reloaded.snapshot());
+    }
+
+    @Test public void malformedUtf8AndOversizedFilesAreRejectedBeforeImport() throws Exception {
+        byte[] malformed = {(byte) 'x', (byte) ' ', (byte) 0xc3, (byte) 0x28};
+        assertThrows(IOException.class,
+                () -> DictionaryRepository.readUtf8(new ByteArrayInputStream(malformed)));
+        byte[] valid = "woman 𒃲𒊩 # big girl\n".getBytes(StandardCharsets.UTF_8);
+        assertEquals("woman 𒃲𒊩 # big girl\n",
+                DictionaryRepository.readUtf8(new ByteArrayInputStream(valid)));
+        InputStream oversized = new InputStream() {
+            private int remaining = DictionaryRepository.MAX_IMPORT_BYTES + 1;
+            @Override public int read() { return remaining-- > 0 ? 'x' : -1; }
+            @Override public int read(byte[] bytes, int offset, int length) {
+                if (remaining <= 0) return -1;
+                int count = Math.min(length, remaining);
+                Arrays.fill(bytes, offset, offset + count, (byte) 'x');
+                remaining -= count;
+                return count;
+            }
+        };
+        assertThrows(IOException.class, () -> DictionaryRepository.readUtf8(oversized));
+        assertThrows(IOException.class, () -> DictionaryRepository.readUtf8(null));
+    }
+
+    @Test public void corruptSavedDictionaryIsPreservedUntilAnExplicitReplacement() throws Exception {
+        File dictionary = new File(application.getFilesDir(), "dictionary.txt");
+        String corrupt = "valid 女\nthis-line-has-no-output\n";
+        Files.write(dictionary.toPath(), corrupt.getBytes(StandardCharsets.UTF_8));
+        DictionaryRepository repository = DictionaryRepository.get(application);
+        assertNotNull(repository.loadError());
+        assertTrue(repository.snapshot().isEmpty());
+        assertEquals(corrupt, new String(Files.readAllBytes(dictionary.toPath()), StandardCharsets.UTF_8));
+        repository.replace(DictionaryParser.parse("woman 女\n").entries);
+        assertNull(repository.loadError());
+        assertEquals(1, repository.snapshot().size());
+        resetRepositorySingleton();
+        assertNull(DictionaryRepository.get(application).loadError());
+    }
+
+    @Test public void learningCanBeDisabledAndIncognitoDoesNotWriteUsage() {
+        DictionaryRepository repository = DictionaryRepository.get(application);
+        Candidate selected = new CandidateEngine(repository.snapshot())
+                .lookup("woman", false, false, null).get(1);
+        repository.recordSelection(selected);
+        repository.recordSelection(selected);
+        assertEquals(Integer.valueOf(2), repository.usageSnapshot().get(selected.identity()));
+        preferences.shared().edit().putBoolean("incognito", true).commit();
+        repository.recordSelection(selected);
+        assertTrue(repository.usageSnapshot().isEmpty());
+        preferences.shared().edit().putBoolean("incognito", false).putBoolean("learn_usage", false).commit();
+        repository.recordSelection(selected);
+        assertTrue(repository.usageSnapshot().isEmpty());
+        preferences.shared().edit().putBoolean("learn_usage", true).commit();
+        assertEquals(Integer.valueOf(2), repository.usageSnapshot().get(selected.identity()));
+        repository.clearUsage();
+        assertTrue(repository.usageSnapshot().isEmpty());
+    }
+
+    @Test public void stripAndExpandedCardsSelectTheExactOutputWithoutItsComment() {
+        RecordingListener listener = new RecordingListener();
+        KeyboardPanel panel = new KeyboardPanel(application, listener);
+        List<Candidate> candidates = new CandidateEngine(DictionaryRepository.get(application).snapshot())
+                .lookup("pussy", false, false, null);
+        panel.setCandidates("pussy", candidates);
+        View first = requireDescription(panel, "𒇽𒊩, pussy, as in the body part");
+        assertTrue(first.performClick());
+        assertEquals("𒇽𒊩", listener.lastCandidate.output);
+        assertEquals("as in the body part", listener.lastCandidate.comment);
+        assertTrue(listener.literalText.isEmpty());
+
+        assertTrue(requireDescription(panel, "Expand all 2 suggestions").performClick());
+        assertTrue(panel.isExpanded());
+        layout(panel);
+        LinearLayout card = (LinearLayout) findDescription(panel,
+                "𒊩𒇽, pussy, as in the male insult", LinearLayout.class);
+        assertNotNull(card);
+        assertEquals("𒊩𒇽", ((TextView) card.getChildAt(0)).getText().toString());
+        assertEquals("as in the male insult", ((TextView) card.getChildAt(1)).getText().toString());
+        assertTrue(card.performClick());
+        assertEquals("𒊩𒇽", listener.lastCandidate.output);
+        assertEquals(2, listener.candidateSelections);
+        assertTrue(listener.literalText.isEmpty());
+    }
+
+    @Test public void expandedPanelScrollsToTheLastCandidate() {
+        RecordingListener listener = new RecordingListener();
+        KeyboardPanel panel = new KeyboardPanel(application, listener);
+        List<Candidate> candidates = new ArrayList<>();
+        for (int i = 0; i < 350; i++) candidates.add(new Candidate("many", "𒀭" + i, "note " + i, true));
+        panel.setCandidates("many", candidates);
+        assertFalse(panel.isExpanded());
+        assertNull(findDescription(panel, "𒀭349, many, note 349", View.class));
+        requireDescription(panel, "Expand all 350 suggestions").performClick();
+        assertTrue(panel.isExpanded());
+        layout(panel);
+        ListView expanded = findList(panel);
+        assertNotNull(expanded);
+        int count = 0;
+        for (int row = 0; row < expanded.getCount(); row++) {
+            count += ((List<?>) expanded.getItemAtPosition(row)).size();
+        }
+        assertEquals(candidates.size(), count);
+        assertTrue(expanded.getChildCount() < expanded.getCount());
+        expanded.setSelection(expanded.getCount() - 1);
+        layout(panel);
+        View last = requireDescription(panel, "𒀭349, many, note 349");
+        assertTrue(last.performClick());
+        assertEquals("𒀭349", listener.lastCandidate.output);
+        assertTrue(panel.closeTransientPanels());
+        assertFalse(panel.isExpanded());
+        assertFalse(panel.closeTransientPanels());
+    }
+
+    private static void layout(View panel) {
+        int width = panel.getResources().getDisplayMetrics().widthPixels;
+        panel.measure(View.MeasureSpec.makeMeasureSpec(width, View.MeasureSpec.EXACTLY),
+                View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED));
+        panel.layout(0, 0, width, panel.getMeasuredHeight());
+    }
+
+    private static ListView findList(View root) {
+        if (root instanceof ListView list) return list;
+        if (root instanceof ViewGroup group) {
+            for (int i = 0; i < group.getChildCount(); i++) {
+                ListView child = findList(group.getChildAt(i));
+                if (child != null) return child;
+            }
+        }
+        return null;
+    }
+
+    @Test public void unmatchedReadingsKeepTheirRawTextAndPrivateFieldsHideTheCandidateUi() {
+        RecordingListener listener = new RecordingListener();
+        KeyboardPanel panel = new KeyboardPanel(application, listener);
+        panel.setCandidates("missing", Collections.emptyList());
+        assertFalse(requireDescription(panel, "Expand all 0 suggestions").isEnabled());
+        assertTrue(requireDescription(panel, "Keep typed text missing").performClick());
+        assertEquals(1, listener.rawSelections);
+        panel.setSensitive(true);
+        assertFalse(panel.isExpanded());
+        assertNull(findDescription(panel, "Keep typed text missing", View.class));
+        assertNotNull(findDescription(panel, "Dictionary disabled in this private field", View.class));
+        assertNull(findDescription(panel, "Paste clipboard", View.class));
+        assertNull(findDescription(panel, "Expand all 0 suggestions", View.class));
+    }
+
+    @Test public void suggestionUpdatesKeepTheKeyboardStillAndRejectPendingChoices() {
+        RecordingListener listener = new RecordingListener();
+        KeyboardPanel panel = new KeyboardPanel(application, listener);
+        int width = View.MeasureSpec.makeMeasureSpec(1080, View.MeasureSpec.EXACTLY);
+        panel.measure(width, View.MeasureSpec.UNSPECIFIED);
+        int height = panel.getMeasuredHeight();
+        View delete = requireDescription(panel, "Delete");
+
+        Candidate sky = new Candidate("sky", "𒀭", "", true);
+        panel.setCandidates("sky", Collections.singletonList(sky));
+        View choice = requireDescription(panel, "𒀭, sky");
+        panel.setReading("skyline");
+        assertTrue(choice.performClick());
+        assertEquals(0, listener.candidateSelections);
+        panel.setCandidates("skyline", Collections.emptyList());
+        panel.measure(width, View.MeasureSpec.UNSPECIFIED);
+        assertEquals(height, panel.getMeasuredHeight());
+        assertSame(delete, requireDescription(panel, "Delete"));
+    }
+
+    @Test public void themeAndAppearancePreferencesAreAppliedToTheActualKeyboardViews() {
+        preferences.shared().edit().putString("theme", "light").commit();
+        KeyboardPanel panel = new KeyboardPanel(application, new RecordingListener());
+        int lightColor = ((ColorDrawable) panel.getBackground()).getColor();
+        preferences.shared().edit().putString("theme", "dark")
+                .putBoolean("number_row", true).putBoolean("key_borders", false)
+                .putString("one_handed", "right").putInt("candidate_size", 32).commit();
+        panel.reloadPreferences();
+        int darkColor = ((ColorDrawable) panel.getBackground()).getColor();
+        assertNotEquals(lightColor, darkColor);
+        Set<String> text = new HashSet<>();
+        collectText(panel, text);
+        assertTrue(text.contains("1"));
+        assertTrue(text.contains("0"));
+        panel.setCandidates("an", Collections.singletonList(new Candidate("an", "𒀭", "sky", true)));
+        TextView candidate = (TextView) requireDescription(panel, "𒀭, an, sky");
+        assertEquals(32 * application.getResources().getDisplayMetrics().scaledDensity,
+                candidate.getTextSize(), 0.01f);
+        panel.setInputKind(2);
+        assertNotNull(findDescription(panel, "#", View.class));
+    }
+
+    private static View requireDescription(View root, String description) {
+        View result = findDescription(root, description, View.class);
+        assertNotNull("Missing accessible control: " + description, result);
+        return result;
+    }
+
+    private static View findDescription(View root, String description, Class<? extends View> type) {
+        if (root.getVisibility() != View.VISIBLE) return null;
+        if (type.isInstance(root) && description.contentEquals(
+                root.getContentDescription() == null ? "" : root.getContentDescription())) return root;
+        if (root instanceof ViewGroup group) {
+            for (int i = 0; i < group.getChildCount(); i++) {
+                View found = findDescription(group.getChildAt(i), description, type);
+                if (found != null) return found;
+            }
+        }
+        return null;
+    }
+
+    private static void collectText(View root, Set<String> result) {
+        if (root instanceof TextView text) result.add(text.getText().toString());
+        if (root instanceof ViewGroup group) {
+            for (int i = 0; i < group.getChildCount(); i++) collectText(group.getChildAt(i), result);
+        }
+    }
+
+    private static final class RecordingListener implements KeyboardPanel.Listener {
+        Candidate lastCandidate;
+        int candidateSelections;
+        int rawSelections;
+        String literalText = "";
+        @Override public void onText(String text) { literalText += text; }
+        @Override public void onBackspace() { }
+        @Override public void onSpace() { }
+        @Override public void onEnter() { }
+        @Override public void onShift(boolean lock) { }
+        @Override public void onCandidate(Candidate candidate) {
+            lastCandidate = candidate;
+            candidateSelections++;
+        }
+        @Override public void onRawText() { rawSelections++; }
+        @Override public void onSettings() { }
+        @Override public void onSwitchIme() { }
+        @Override public void onModeToggle() { }
+        @Override public void onCursorMove(int delta) { }
+        @Override public void onToggleIncognito() { }
+        @Override public void onPaste() { }
+        @Override public void onHideKeyboard() { }
+    }
+
+    private static void resetRepositorySingleton() throws Exception {
+        Field field = DictionaryRepository.class.getDeclaredField("instance");
+        field.setAccessible(true);
+        field.set(null, null);
+    }
+
+    private static void assertOutputs(List<Candidate> actual, String... expected) {
+        List<String> output = new ArrayList<>();
+        for (Candidate candidate : actual) output.add(candidate.output);
+        assertEquals(Arrays.asList(expected), output);
+    }
+}
