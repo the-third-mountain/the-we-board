@@ -5,14 +5,19 @@ import android.content.ClipboardManager;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.inputmethodservice.InputMethodService;
+import android.media.AudioAttributes;
 import android.media.AudioManager;
+import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
-import android.os.Build;
+import android.os.SystemClock;
+import android.os.VibrationAttributes;
+import android.os.VibrationEffect;
+import android.os.Vibrator;
+import android.provider.Settings;
 import android.text.InputType;
-import android.view.HapticFeedbackConstants;
-import android.view.KeyEvent;
 import android.view.KeyCharacterMap;
+import android.view.KeyEvent;
 import android.view.View;
 import android.view.inputmethod.EditorInfo;
 import android.view.inputmethod.InputConnection;
@@ -36,6 +41,13 @@ import java.util.concurrent.Future;
 
 /** Real system IME: composing readings belong to the current editor connection. */
 public class WeboardService extends InputMethodService implements KeyboardPanel.Listener {
+    private static final int KEY_VIBRATION_MS = 16;
+    private static final int DOUBLE_SPACE_TIMEOUT_MS = 400;
+    private static final AudioAttributes TOUCH_AUDIO_ATTRIBUTES = new AudioAttributes.Builder()
+            .setUsage(AudioAttributes.USAGE_ASSISTANCE_SONIFICATION)
+            .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
+            .build();
+
     private final Handler main = new Handler(Looper.getMainLooper());
     private final ExecutorService worker = Executors.newSingleThreadExecutor();
     private final StringBuilder composing = new StringBuilder();
@@ -54,11 +66,13 @@ public class WeboardService extends InputMethodService implements KeyboardPanel.
     private boolean numeric;
     private int shiftState;
     private long lastShiftTap;
+    private long lastSpaceTap = -1;
     private List<Candidate> candidates = Collections.emptyList();
     private String candidatesFor = "";
     private long candidateLanguageFilter;
     private KeyboardPanel panel;
     private final SharedPreferences.OnSharedPreferenceChangeListener preferenceListener = (prefs, key) -> {
+        if (ImePreferences.HAPTICS.equals(key) || ImePreferences.HAPTIC_INTENSITY.equals(key)) return;
         if (!ImePreferences.DISABLED_LANGUAGE_PAIRS.equals(key)) {
             if (panel != null) panel.reloadPreferences();
             updateNavigationBar();
@@ -174,8 +188,9 @@ public class WeboardService extends InputMethodService implements KeyboardPanel.
     private void updateNavigationBar() {
         if (preferences == null || getWindow() == null || getWindow().getWindow() == null) return;
         boolean dark = preferences.usesDarkTheme(getResources().getConfiguration());
+        boolean slate = ImePreferences.DEFAULT_THEME.equals(preferences.theme());
         android.view.Window window = getWindow().getWindow();
-        window.setNavigationBarColor(KeyboardPanel.panelBackground(dark || Build.VERSION.SDK_INT < 27));
+        window.setNavigationBarColor(KeyboardPanel.panelBackground(dark || Build.VERSION.SDK_INT < 27, slate));
         if (Build.VERSION.SDK_INT >= 27) {
             View decor = window.getDecorView();
             int flags = decor.getSystemUiVisibility();
@@ -201,6 +216,7 @@ public class WeboardService extends InputMethodService implements KeyboardPanel.
     @Override public void onUpdateSelection(int oldStart, int oldEnd, int newStart, int newEnd,
                                             int candidatesStart, int candidatesEnd) {
         super.onUpdateSelection(oldStart, oldEnd, newStart, newEnd, candidatesStart, candidatesEnd);
+        if (newStart != newEnd || newStart < oldStart || newStart > oldStart + 1) lastSpaceTap = -1;
         if (composing.length() > 0 && (newStart != candidatesEnd || newEnd != candidatesEnd)) {
             // Cursor/selection moved: keep the literal text already in the field, end conversion.
             composing.setLength(0);
@@ -218,6 +234,7 @@ public class WeboardService extends InputMethodService implements KeyboardPanel.
         feedback(AudioManager.FX_KEYPRESS_STANDARD);
         if (text.equals(" ")) { space(connection); return; }
         if (text.equals("\n")) { onEnter(); return; }
+        lastSpaceTap = -1;
 
         if (rawMode || sensitive || numeric) {
             commitRaw();
@@ -279,6 +296,7 @@ public class WeboardService extends InputMethodService implements KeyboardPanel.
         InputConnection connection = getCurrentInputConnection();
         if (connection == null) return;
         feedback(AudioManager.FX_KEYPRESS_DELETE);
+        lastSpaceTap = -1;
         if (composing.length() > 0) {
             int end = composing.offsetByCodePoints(composing.length(), -1);
             composing.delete(end, composing.length());
@@ -308,6 +326,8 @@ public class WeboardService extends InputMethodService implements KeyboardPanel.
     }
 
     private void space(InputConnection connection) {
+        long previousTap = lastSpaceTap;
+        lastSpaceTap = -1;
         if (composing.length() > 0 && !rawMode && !sensitive && !numeric) {
             boolean caseSensitive = preferences.caseSensitive();
             long disabled = preferences.disabledLanguagePairs();
@@ -326,8 +346,40 @@ public class WeboardService extends InputMethodService implements KeyboardPanel.
             }
         }
         commitRaw();
-        connection.commitText(" ", 1);
+        long now = SystemClock.uptimeMillis();
+        EditorInfo editor = getCurrentInputEditorInfo();
+        int variation = editor == null ? 0 : editor.inputType & InputType.TYPE_MASK_VARIATION;
+        boolean doubleSpace = preferences.doubleSpacePeriod() && !sensitive && !numeric
+                && variation != InputType.TYPE_TEXT_VARIATION_URI
+                && variation != InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS
+                && variation != InputType.TYPE_TEXT_VARIATION_WEB_EMAIL_ADDRESS;
+        if (doubleSpace && previousTap >= 0 && now - previousTap < DOUBLE_SPACE_TIMEOUT_MS
+                && insertDoubleSpacePeriod(connection)) {
+            updateShift();
+            return;
+        }
+        if (connection.commitText(" ", 1) && doubleSpace) lastSpaceTap = now;
         updateShift();
+    }
+
+    private boolean insertDoubleSpacePeriod(InputConnection connection) {
+        CharSequence before = connection.getTextBeforeCursor(3, 0);
+        if (before == null || before.length() < 2 || before.charAt(before.length() - 1) != ' ') return false;
+        int preceding = Character.codePointBefore(before, before.length() - 1);
+        int category = Character.getType(preceding);
+        if (!Character.isLetterOrDigit(preceding) && category != Character.NON_SPACING_MARK
+                && category != Character.COMBINING_SPACING_MARK) return false;
+        CharSequence selected = connection.getSelectedText(0);
+        if (selected != null && selected.length() > 0) return false;
+        connection.beginBatchEdit();
+        try {
+            if (!connection.deleteSurroundingText(1, 0)) return false;
+            if (connection.commitText(". ", 1)) return true;
+            connection.commitText(" ", 1);
+            return false;
+        } finally {
+            connection.endBatchEdit();
+        }
     }
 
     @Override public void onEnter() {
@@ -387,6 +439,7 @@ public class WeboardService extends InputMethodService implements KeyboardPanel.
     @Override public void onRawText() { feedback(AudioManager.FX_KEYPRESS_STANDARD); commitRaw(); }
 
     private void commitRaw() {
+        lastSpaceTap = -1;
         if (composing.length() == 0) return;
         InputConnection connection = getCurrentInputConnection();
         if (connection != null) {
@@ -397,6 +450,7 @@ public class WeboardService extends InputMethodService implements KeyboardPanel.
     }
 
     private void resetComposition() {
+        lastSpaceTap = -1;
         composing.setLength(0);
         candidates = Collections.emptyList();
         candidatesFor = "";
@@ -444,7 +498,7 @@ public class WeboardService extends InputMethodService implements KeyboardPanel.
     }
 
     @Override public void onShift(boolean lock) {
-        long now = android.os.SystemClock.uptimeMillis();
+        long now = SystemClock.uptimeMillis();
         if (lock || shiftState == 1 && lastShiftTap != 0 && now - lastShiftTap < 350) shiftState = 2;
         else shiftState = shiftState == 0 ? 1 : 0;
         lastShiftTap = now;
@@ -491,9 +545,18 @@ public class WeboardService extends InputMethodService implements KeyboardPanel.
     }
 
     @Override public void onSettings() {
+        openSettings(false);
+    }
+
+    @Override public void onThemeSettings() {
+        openSettings(true);
+    }
+
+    private void openSettings(boolean theme) {
         commitRaw();
         requestHideSelf(0);
         startActivity(new Intent(this, SettingsActivity.class).putExtra(SettingsActivity.OPEN_SETTINGS, true)
+                .putExtra(SettingsActivity.OPEN_THEME, theme)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP));
     }
 
@@ -550,10 +613,30 @@ public class WeboardService extends InputMethodService implements KeyboardPanel.
 
     private void feedback(int sound) {
         if (preferences == null) return;
-        if (panel != null && preferences.haptics()) panel.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
+        vibrateOnKeyPress();
         if (preferences.sound()) {
             AudioManager audio = (AudioManager) getSystemService(AUDIO_SERVICE);
             if (audio != null) audio.playSoundEffect(sound, 0.35f);
+        }
+    }
+
+    private void vibrateOnKeyPress() {
+        if (panel == null || !panel.isHapticFeedbackEnabled() || !preferences.haptics()) return;
+        int intensity = preferences.hapticIntensity();
+        if (intensity == 0 || Settings.System.getInt(getContentResolver(),
+                Settings.System.HAPTIC_FEEDBACK_ENABLED, 1) == 0) return;
+
+        Vibrator vibrator = getSystemService(Vibrator.class);
+        if (vibrator == null || !vibrator.hasVibrator()) return;
+
+        VibrationEffect effect = vibrator.hasAmplitudeControl()
+                ? VibrationEffect.createOneShot(KEY_VIBRATION_MS, Math.round(255 * intensity / 100f))
+                : VibrationEffect.createOneShot(Math.max(1, Math.round(KEY_VIBRATION_MS * intensity / 100f)),
+                        VibrationEffect.DEFAULT_AMPLITUDE);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            vibrator.vibrate(effect, VibrationAttributes.createForUsage(VibrationAttributes.USAGE_TOUCH));
+        } else {
+            vibrator.vibrate(effect, TOUCH_AUDIO_ATTRIBUTES);
         }
     }
 

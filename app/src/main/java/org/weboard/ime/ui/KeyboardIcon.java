@@ -11,7 +11,7 @@ import android.view.View;
 /** Draws the symbols used on function keys without relying on font glyphs. */
 @SuppressLint("ViewConstructor") // The keyboard creates every icon with an explicit kind and color.
 final class KeyboardIcon extends View {
-    enum Kind { CHEVRON, SHIFT, BACKSPACE, GLOBE, SETTINGS, ENTER, SEARCH, SEND, DONE, EMOJI, HIDE, PRIVATE, PASTE }
+    enum Kind { TOOLS, THEME, CHEVRON, SHIFT, BACKSPACE, GLOBE, SETTINGS, ENTER, SEARCH, SEND, DONE, EMOJI, HIDE, PRIVATE, PASTE }
 
     private final Kind icon;
     private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -59,6 +59,26 @@ final class KeyboardIcon extends View {
         paint.setStyle(Paint.Style.STROKE);
         path.reset();
         switch (icon) {
+            case TOOLS:
+                if (expanded) {
+                    canvas.drawLine(6, 6, 18, 18, paint);
+                    canvas.drawLine(18, 6, 6, 18, paint);
+                } else {
+                    rectangle.set(2, 5, 22, 19);
+                    canvas.drawRoundRect(rectangle, 2, 2, paint);
+                    for (int x = 6; x <= 18; x += 4) {
+                        canvas.drawPoint(x, 9, paint);
+                        canvas.drawPoint(x, 12, paint);
+                    }
+                    canvas.drawLine(8, 16, 16, 16, paint);
+                }
+                break;
+            case THEME:
+                canvas.drawCircle(12, 12, 8, paint);
+                rectangle.set(4, 4, 20, 20);
+                paint.setStyle(Paint.Style.FILL);
+                canvas.drawArc(rectangle, 90, 180, true, paint);
+                break;
             case CHEVRON:
                 path.moveTo(6, expanded ? 15 : 9);
                 path.lineTo(12, expanded ? 9 : 15);

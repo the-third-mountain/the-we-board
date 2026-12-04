@@ -68,6 +68,10 @@ public class SettingsRenderingTest {
             assertNotNull(findText(root, "Theme & layout"));
             render(root, "weboard-settings.png");
 
+            openSection(root, "Preferences");
+            assertNotNull(findText(root, "Long-press delay · 150 ms"));
+            assertNotNull(findText(root, "Touch and hold for symbols"));
+            activity.onBackPressed();
             openSection(root, "Typing & candidates");
             assertNotNull(findText(root, "Prefix suggestions"));
             assertNotNull(findText(root, "Space selects exact matches"));

@@ -51,6 +51,7 @@ import java.util.concurrent.Executors;
 /** The keyboard's launcher, setup, dictionary editor, and local preferences. */
 public final class SettingsActivity extends Activity {
     static final String OPEN_SETTINGS = "org.weboard.ime.OPEN_SETTINGS";
+    static final String OPEN_THEME = "org.weboard.ime.OPEN_THEME";
     private static final int IMPORT_DOCUMENT = 40;
     private static final int EXPORT_DOCUMENT = 41;
     private static final int PAGE_SIZE = 80;
@@ -97,6 +98,7 @@ public final class SettingsActivity extends Activity {
             if (uri != null) pendingImport = Uri.parse(uri);
         } else if (getIntent().getBooleanExtra(OPEN_SETTINGS, false)) {
             page = "Settings";
+            if (getIntent().getBooleanExtra(OPEN_THEME, false)) settingsSection = KeyboardSettings.Section.THEME;
         }
         views = new SettingsViews(this, dark);
         buildShell();
@@ -118,7 +120,7 @@ public final class SettingsActivity extends Activity {
         setIntent(intent);
         if (intent.getBooleanExtra(OPEN_SETTINGS, false)) {
             page = "Settings";
-            showSettingsSection(null);
+            showSettingsSection(intent.getBooleanExtra(OPEN_THEME, false) ? KeyboardSettings.Section.THEME : null);
         }
     }
 

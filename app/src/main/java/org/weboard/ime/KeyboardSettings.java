@@ -19,7 +19,7 @@ final class KeyboardSettings {
     enum Section {
         LANGUAGES("Suggestion languages", "Choose input languages and output scripts", "文"),
         PREFERENCES("Preferences", "Number row, capitalization, and key press", "⌨︎"),
-        THEME("Theme & layout", "Gray themes, key borders, and keyboard size", "◐"),
+        THEME("Theme & layout", "Colors, key borders, and keyboard size", "◐"),
         TYPING("Typing & candidates", "Prefix suggestions, Space, and candidate notes", "↳"),
         PERSONALIZATION("Personalization", "Candidate ranking and incognito", "◉");
 
@@ -86,26 +86,42 @@ final class KeyboardSettings {
 
     private void showTheme(LinearLayout content) {
         LinearLayout appearance = views.card();
-        choice(appearance, "Theme", "theme", new String[]{"Follow system", "Light gray", "Dark gray"},
-                new String[]{"system", "light", "dark"}, "system", false);
+        choice(appearance, "Theme", ImePreferences.THEME,
+                new String[]{"Slate", "Follow system", "Light gray", "Dark gray"},
+                new String[]{ImePreferences.DEFAULT_THEME, "system", "light", "dark"}, ImePreferences.DEFAULT_THEME, false);
         toggle(appearance, "Key borders", "Use separate rounded keys.", "key_borders", true);
         choice(appearance, "One-handed layout", "one_handed", new String[]{"Off", "Left", "Right"}, new String[]{"off", "left", "right"}, "off", false);
-        slider(appearance, "Key height", "key_height", 40, 68, 52, " dp");
+        slider(appearance, "Key height", ImePreferences.KEY_HEIGHT, 40, 68, ImePreferences.DEFAULT_KEY_HEIGHT, " dp");
         slider(appearance, "Candidate text size", "candidate_size", 18, 36, 24, " sp");
         content.addView(appearance, views.cardParams());
     }
 
     private void showPreferences(LinearLayout content) {
         LinearLayout typing = views.card();
-        toggle(typing, "Number row", "Keep digits above the letter keys.", "number_row", false);
+        toggle(typing, "Number row", "Keep digits above the letter keys.", ImePreferences.NUMBER_ROW, true);
         toggle(typing, "Auto-capitalization", "Capitalize at the start of sentences.", "auto_caps", true);
         content.addView(typing, views.cardParams());
 
+        views.section(content, "Shortcuts");
+        LinearLayout shortcuts = views.card();
+        toggle(shortcuts, "Double-space period", "Tap Space twice to type a period followed by a space.",
+                ImePreferences.DOUBLE_SPACE_PERIOD, true);
+        toggle(shortcuts, "Return to letters after an apostrophe", "Switch back after typing an apostrophe on the symbols page.",
+                ImePreferences.APOSTROPHE_RETURNS_TO_LETTERS, true);
+        toggle(shortcuts, "Touch and hold for symbols", "Show a shortcut in the corner of each letter key.",
+                ImePreferences.SYMBOL_HINTS, true);
+        content.addView(shortcuts, views.cardParams());
+
         views.section(content, "Key press");
         LinearLayout feedback = views.card();
-        toggle(feedback, "Haptic feedback", "Vibrate on key presses when the device permits it.", "haptics", true);
+        toggle(feedback, "Haptic feedback", "Vibrate on key presses when the device permits it.", ImePreferences.HAPTICS, true);
+        slider(feedback, "Haptic intensity", ImePreferences.HAPTIC_INTENSITY, 0, 100,
+                ImePreferences.DEFAULT_HAPTIC_INTENSITY, "%");
         toggle(feedback, "Sound", "Play a soft key-click sound.", "sound", false);
-        slider(feedback, "Long-press delay", "long_press_delay", 200, 700, 350, " ms");
+        toggle(feedback, "Key pop-up", "Preview the character under your finger.", ImePreferences.KEY_PREVIEW, true);
+        slider(feedback, "Long-press delay", ImePreferences.LONG_PRESS_DELAY,
+                ImePreferences.MIN_LONG_PRESS_DELAY, ImePreferences.MAX_LONG_PRESS_DELAY,
+                ImePreferences.MIN_LONG_PRESS_DELAY, " ms");
         content.addView(feedback, views.cardParams());
     }
 
@@ -156,18 +172,19 @@ final class KeyboardSettings {
             if (integer) preferences.shared().edit().putInt(key, Integer.parseInt(values[which])).apply();
             else preferences.shared().edit().putString(key, values[which]).apply();
             dialog.dismiss();
-            if ("theme".equals(key)) activity.recreate(); else refresh.run();
+            if (ImePreferences.THEME.equals(key)) activity.recreate(); else refresh.run();
         }).setNegativeButton("Cancel", null).show()));
     }
 
     private void slider(LinearLayout container, String title, String key, int minimum, int maximum, int fallback, String unit) {
+        int initialValue = Math.max(minimum, Math.min(maximum, preferences.integer(key, fallback)));
         TextView label = views.text(activity.getString(R.string.settings_slider_value, title,
-                preferences.integer(key, fallback), unit), 15, views.ink);
+                initialValue, unit), 15, views.ink);
         label.setPadding(0, views.dp(12), 0, views.dp(4));
         container.addView(label);
         SeekBar slider = new SeekBar(activity);
         slider.setMax(maximum - minimum);
-        slider.setProgress(preferences.integer(key, fallback) - minimum);
+        slider.setProgress(initialValue - minimum);
         slider.setProgressTintList(android.content.res.ColorStateList.valueOf(views.accent));
         slider.setThumbTintList(android.content.res.ColorStateList.valueOf(views.accent));
         slider.setContentDescription(title);

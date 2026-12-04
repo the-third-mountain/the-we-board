@@ -30,6 +30,7 @@ import java.io.File;
 import java.io.FileOutputStream;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
@@ -43,6 +44,22 @@ import java.util.Set;
 @Config(sdk = 35, qualifiers = "w412dp-h915dp-xxhdpi")
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 public class KeyboardRenderingTest {
+    @Test public void slateKeyboardAndToolsRenderAtTheSameHeight() throws Exception {
+        Activity activity = activity(null);
+        KeyboardPanel panel = new KeyboardPanel(activity, new NoOpListener());
+        activity.setContentView(panel);
+        panel.setShiftState(1);
+        render(panel, "weboard-slate.png", "1", "0", "Q", "A", "Z", "?123", ",", ".", "We Board");
+        int height = panel.getMeasuredHeight();
+        panel.setReading("woman");
+        assertTrue(findDescription(panel, "Keyboard tools").performClick());
+        render(panel, "weboard-tools.png", "Emoji", "Paste", "Incognito", "Theme & layout", "Settings", "Hide keyboard");
+        assertEquals(height, panel.getMeasuredHeight());
+        assertTrue(findDescription(panel, "Close keyboard tools").performClick());
+        assertNotNull(findDescription(panel, "Keep typed text woman"));
+        activity.finish();
+    }
+
     @Test public void darkKeyboardRendersTheActualWomanCandidates() throws Exception {
         renderWoman("dark", "weboard-dark.png");
     }
@@ -91,7 +108,11 @@ public class KeyboardRenderingTest {
         assertEquals(4, candidates.size());
         assertNotNull(findDescription(panel, "Expand all 4 suggestions"));
         assertNotNull(findDescriptionStartingWith(panel, "𒃲𒊩, woman"));
-        render(panel, filename);
+        List<String> labels = new ArrayList<>(List.of("?123", "We Board", ",", ".", "女", "𒊩", "𒃲𒊩"));
+        for (char letter : "abcdefghijklmnopqrstuvwxyz".toCharArray()) labels.add(String.valueOf(letter));
+        render(panel, filename, labels.toArray(String[]::new));
+        assertEquals("Two-sign suggestions fit in the strip", 0,
+                findText(panel, "𒃲𒊩").getLayout().getEllipsisCount(0));
         activity.finish();
     }
 
@@ -109,7 +130,7 @@ public class KeyboardRenderingTest {
         }
     }
 
-    private void render(KeyboardPanel panel, String filename, String... expandedLabels) throws Exception {
+    private void render(KeyboardPanel panel, String filename, String... labels) throws Exception {
         int width = panel.getResources().getDisplayMetrics().widthPixels;
         assertTrue("Phone preview must be at least 1,000 pixels wide", width >= 1000);
         panel.measure(View.MeasureSpec.makeMeasureSpec(width, View.MeasureSpec.EXACTLY),
@@ -132,20 +153,7 @@ public class KeyboardRenderingTest {
             assertTrue(bitmap.compress(Bitmap.CompressFormat.PNG, 100, stream));
         }
         assertTrue(file.isFile() && file.length() > 10_000);
-        if (panel.isExpanded()) {
-            for (String label : expandedLabels) {
-                assertPaintedLabel(panel, bitmap, label);
-            }
-        } else {
-            for (char letter : "abcdefghijklmnopqrstuvwxyz".toCharArray()) {
-                assertPaintedLabel(panel, bitmap, String.valueOf(letter));
-            }
-            for (String label : new String[]{"?123", "We Board", ",", ".", "女", "𒊩", "𒃲𒊩"}) {
-                assertPaintedLabel(panel, bitmap, label);
-            }
-            assertEquals("Two-sign suggestions fit in the strip", 0,
-                    findText(panel, "𒃲𒊩").getLayout().getEllipsisCount(0));
-        }
+        for (String label : labels) assertPaintedLabel(panel, bitmap, label);
         bitmap.recycle();
     }
 

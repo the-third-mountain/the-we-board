@@ -4,7 +4,9 @@ An Android keyboard for typing characters and phrases by keyword or reading. Typ
 
 Open **Try it** in We Board to enable and select the keyboard. Space keeps your text as typed by default. Turn on **Space selects exact matches** for conversion with Space. While typing, you can also tap the word at the left of the suggestion strip to keep it as typed. Switch between **Convert** and **ABC** in the toolbar.
 
-Hold a letter and slide to choose an accent or a number. Swipe on the spacebar to move the cursor. Tap the globe to return to the previous keyboard, or hold it to open Android’s keyboard picker.
+We Board defaults to the Slate theme, a dedicated number row, and a 150 ms long-press delay. Hold a letter to type the symbol shown on it, or slide to choose an accent where available. Hold the comma for emoji. Swipe on the spacebar to move the cursor. Tap the globe to return to the previous keyboard, or hold it to open Android’s keyboard picker.
+
+Use the keyboard icon at the top left to open tools. **Theme & layout** changes the keyboard’s appearance, and **Preferences** controls the number row, long-press delay, and typing shortcuts.
 
 ## Suggestion languages
 

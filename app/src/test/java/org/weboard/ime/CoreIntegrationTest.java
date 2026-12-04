@@ -2,9 +2,13 @@ package org.weboard.ime;
 
 import static org.junit.Assert.*;
 
+import android.app.Activity;
 import android.app.Application;
 import android.content.Context;
 import android.graphics.drawable.ColorDrawable;
+import android.os.Looper;
+import android.os.SystemClock;
+import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.LinearLayout;
@@ -22,9 +26,13 @@ import org.weboard.ime.ui.KeyboardPanel;
 import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
+import org.robolectric.Robolectric;
 import org.robolectric.RobolectricTestRunner;
 import org.robolectric.RuntimeEnvironment;
+import org.robolectric.Shadows;
 import org.robolectric.annotation.Config;
+import org.robolectric.android.controller.ActivityController;
+import org.robolectric.shadows.ShadowChoreographer;
 
 import java.io.ByteArrayInputStream;
 import java.io.File;
@@ -39,6 +47,7 @@ import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import java.util.concurrent.TimeUnit;
 
 /** Exercises Android persistence and real keyboard views, not a second parser implementation. */
 @RunWith(RobolectricTestRunner.class)
@@ -336,6 +345,84 @@ public class CoreIntegrationTest {
         assertNotNull(findDescription(panel, "#", View.class));
     }
 
+    @Test public void typingRowsAndBottomActionsStayAlignedAcrossPages() {
+        RecordingListener listener = new RecordingListener();
+        KeyboardPanel panel = new KeyboardPanel(application, listener);
+        layout(panel);
+        View digit = requireDescription(panel, "1");
+        View q = requireDescription(panel, "q, hold for %");
+        View a = requireDescription(panel, "a, hold for @");
+        View comma = requireDescription(panel, "Comma. Hold for emoji");
+        View globe = requireDescription(panel, "Switch keyboard. Hold to choose a keyboard");
+        View enter = requireDescription(panel, "Enter");
+        assertEquals(digit.getLeft(), q.getLeft());
+        assertEquals(q.getLeft() + q.getWidth() / 2f, a.getLeft(), 1f);
+        assertEquals(comma.getRight(), globe.getLeft());
+        int bottomY = ((View) comma.getParent()).getTop();
+
+        requireDescription(panel, "Numbers and symbols").performClick();
+        layout(panel);
+        View symbolComma = requireDescription(panel, ",");
+        assertEquals(bottomY, ((View) symbolComma.getParent()).getTop());
+        assertEquals(comma.getLeft(), symbolComma.getLeft());
+        assertEquals(enter.getLeft(), requireDescription(panel, "Enter").getLeft());
+        requireDescription(panel, "'").performClick();
+        assertEquals("'", listener.literalText);
+        requireDescription(panel, "q, hold for %");
+
+        preferences.shared().edit().putBoolean(ImePreferences.NUMBER_ROW, false).apply();
+        panel.reloadPreferences();
+        assertNull(findDescription(panel, "1", View.class));
+        requireDescription(panel, "q, hold for 1");
+    }
+
+    @Test public void keyTouchDistinguishes149MsTapsFrom150MsHolds() {
+        ShadowChoreographer.setPaused(true);
+        try (ActivityController<Activity> controller = Robolectric.buildActivity(Activity.class).setup()) {
+            RecordingListener listener = new RecordingListener();
+            KeyboardPanel panel = new KeyboardPanel(controller.get(), listener);
+            controller.get().setContentView(panel);
+            layout(panel);
+            View o = requireDescription(panel, "o, hold for {");
+            pressAndRelease(o, 149);
+            assertEquals("o", listener.literalText);
+            pressAndRelease(o, 150);
+            assertEquals("o{", listener.literalText);
+
+            View comma = requireDescription(panel, "Comma. Hold for emoji");
+            pressAndRelease(comma, 150);
+            assertEquals("o{", listener.literalText);
+            requireDescription(panel, "Return to keyboard").performClick();
+            layout(panel);
+
+            View delete = requireDescription(panel, "Delete");
+            pressAndRelease(delete, 149);
+            assertEquals(1, listener.deletions);
+            pressAndRelease(delete, 150);
+            assertEquals(3, listener.deletions);
+
+            preferences.shared().edit().putInt(ImePreferences.LONG_PRESS_DELAY, 350).apply();
+            panel.reloadPreferences();
+            layout(panel);
+            pressAndRelease(requireDescription(panel, "o, hold for {"), 150);
+            assertEquals("o{o", listener.literalText);
+        }
+    }
+
+    private static void pressAndRelease(View key, long heldMs) {
+        Shadows.shadowOf(Looper.getMainLooper()).idle();
+        long start = SystemClock.uptimeMillis();
+        float x = key.getWidth() / 2f;
+        float y = key.getHeight() / 2f;
+        MotionEvent down = MotionEvent.obtain(start, start, MotionEvent.ACTION_DOWN, x, y, 0);
+        key.dispatchTouchEvent(down);
+        down.recycle();
+        Shadows.shadowOf(Looper.getMainLooper()).idleFor(heldMs, TimeUnit.MILLISECONDS);
+        MotionEvent up = MotionEvent.obtain(start, SystemClock.uptimeMillis(), MotionEvent.ACTION_UP, x, y, 0);
+        key.dispatchTouchEvent(up);
+        up.recycle();
+    }
+
     private static View requireDescription(View root, String description) {
         View result = findDescription(root, description, View.class);
         assertNotNull("Missing accessible control: " + description, result);
@@ -366,9 +453,10 @@ public class CoreIntegrationTest {
         Candidate lastCandidate;
         int candidateSelections;
         int rawSelections;
+        int deletions;
         String literalText = "";
         @Override public void onText(String text) { literalText += text; }
-        @Override public void onBackspace() { }
+        @Override public void onBackspace() { deletions++; }
         @Override public void onSpace() { }
         @Override public void onEnter() { }
         @Override public void onShift(boolean lock) { }

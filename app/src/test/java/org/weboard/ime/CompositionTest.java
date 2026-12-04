@@ -1,6 +1,8 @@
 package org.weboard.ime;
 
 import android.content.Context;
+import android.os.Vibrator;
+import android.provider.Settings;
 import android.text.Editable;
 import android.text.InputType;
 import android.text.Selection;
@@ -25,6 +27,7 @@ import org.robolectric.RuntimeEnvironment;
 import org.robolectric.annotation.Config;
 import org.robolectric.android.controller.ServiceController;
 import org.robolectric.Shadows;
+import org.robolectric.shadows.ShadowVibrator;
 
 import java.lang.reflect.Field;
 import java.util.List;
@@ -98,6 +101,35 @@ public class CompositionTest {
     private String text() { return connection.getEditable().toString(); }
     private void type(String text) { text.codePoints().forEach(cp -> ime.onText(new String(Character.toChars(cp)))); }
 
+    @Test public void hapticIntensityChangesKeyPulsesAndHonorsOffSettings() {
+        Settings.System.putInt(ime.getContentResolver(), Settings.System.HAPTIC_FEEDBACK_ENABLED, 1);
+        ime.onCreateInputView();
+        Vibrator vibrator = ime.getSystemService(Vibrator.class);
+        ShadowVibrator motor = Shadows.shadowOf(vibrator);
+        motor.setHasVibrator(true);
+        motor.setHasAmplitudeControl(false);
+
+        type("a");
+        assertTrue(motor.isVibrating());
+        long defaultPulse = motor.getMilliseconds();
+        preferences.shared().edit().putInt(ImePreferences.HAPTIC_INTENSITY, 100).apply();
+        type("b");
+        assertTrue(motor.getMilliseconds() > defaultPulse);
+
+        vibrator.cancel();
+        preferences.shared().edit().putInt(ImePreferences.HAPTIC_INTENSITY, 0).apply();
+        type("c");
+        assertFalse(motor.isVibrating());
+        preferences.shared().edit().putInt(ImePreferences.HAPTIC_INTENSITY, 100)
+                .putBoolean(ImePreferences.HAPTICS, false).apply();
+        type("d");
+        assertFalse(motor.isVibrating());
+        preferences.shared().edit().putBoolean(ImePreferences.HAPTICS, true).apply();
+        Settings.System.putInt(ime.getContentResolver(), Settings.System.HAPTIC_FEEDBACK_ENABLED, 0);
+        type("e");
+        assertFalse(motor.isVibrating());
+    }
+
     @Test public void candidateReplacesReadingAndInsertsWholeSequence() throws Exception {
         type("woman");
         assertEquals("woman", text());
@@ -139,6 +171,19 @@ public class CompositionTest {
         type("luga");
         ime.onSpace();
         assertEquals("luga ", text());
+    }
+
+    @Test public void doubleSpaceAddsSentencePunctuationAndCanBeDisabled() {
+        type("unmapped");
+        ime.onSpace();
+        ime.onSpace();
+        assertEquals("unmapped. ", text());
+
+        preferences.shared().edit().putBoolean(ImePreferences.DOUBLE_SPACE_PERIOD, false).apply();
+        type("unmapped");
+        ime.onSpace();
+        ime.onSpace();
+        assertEquals("unmapped. unmapped  ", text());
     }
 
     @Test public void unmappedEnglishAndRawModeRemainLiteral() {
