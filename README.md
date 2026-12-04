@@ -53,7 +53,8 @@ make apk           # build/weboard-debug.apk
 make install       # copy the APK into $PREFIX/share/the-we-board
 make develop       # link the APK into the prefix for local builds
 make uninstall     # remove the APK from the prefix
-make device-install # build and install over ADB
+make install-latest # build the current checkout and install over ADB
+make device-install # alias for the same device install
 make core-test     # Java tests without the Android SDK
 make test          # core and Android integration tests
 make lint

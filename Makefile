@@ -1,4 +1,4 @@
-.PHONY: apk install develop uninstall device-install dictionary check-dictionary test core-test lint clean
+.PHONY: apk install develop uninstall install-latest device-install dictionary check-dictionary test core-test lint clean
 .DEFAULT_GOAL := apk
 
 PREFIX ?= $(HOME)/.global
@@ -22,6 +22,8 @@ develop: apk
 
 uninstall:
 	rm -f -- "$(install_apk)"
+
+install-latest: device-install
 
 device-install: apk
 	$(ADB) install -r "$(apk)"
