@@ -47,6 +47,9 @@ Dictionary storage and candidate ranking are local. The keyboard bundles fonts f
 `scripts/build-heisig-readings.py` refreshes `words/heisig.tsv` from a Unihan archive, the three local character CSVs, and an optional component table. `make dictionary` uses the checked-in readings table.
 
 Set `ANDROID_HOME` to an Android SDK with platform 35 and build tools 35.0.0. Use JDK 17.
+On NixOS, the APK build uses `shell.nix` to supply these when `ANDROID_HOME` and
+`ANDROID_SDK_ROOT` are unset and there is no `local.properties` file.
+Device installs use `adb` from `PATH` by default.
 
 ```sh
 make apk           # build/weboard-debug.apk

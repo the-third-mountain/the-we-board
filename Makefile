@@ -10,7 +10,11 @@ install_apk := $(install_dir)/$(notdir $(apk))
 dictionary_sources = $(if $(CUN_SOURCE),--cun-source "$(CUN_SOURCE)") $(if $(ALPHABET_SOURCE),--alphabet-source "$(ALPHABET_SOURCE)")
 
 apk:
-	./gradlew :app:assembleDebug
+	@if [ -f /etc/NIXOS ] && [ ! -f local.properties ] && [ -z "$${ANDROID_HOME}$${ANDROID_SDK_ROOT}" ]; then \
+		nix-shell ./shell.nix --run './gradlew :app:assembleDebug'; \
+	else \
+		./gradlew :app:assembleDebug; \
+	fi
 	install -D -m 644 app/build/outputs/apk/debug/app-debug.apk "$(apk)"
 
 install: apk
