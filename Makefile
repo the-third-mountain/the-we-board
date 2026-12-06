@@ -1,4 +1,4 @@
-.PHONY: apk install develop uninstall install-latest device-install dictionary check-dictionary test core-test lint clean
+.PHONY: android open-android apk install develop uninstall install-latest device-install dictionary check-dictionary test core-test lint clean
 .DEFAULT_GOAL := apk
 
 PREFIX ?= $(HOME)/.global
@@ -8,6 +8,10 @@ apk := build/weboard-debug.apk
 install_dir := $(DESTDIR)$(PREFIX)/share/the-we-board
 install_apk := $(install_dir)/$(notdir $(apk))
 dictionary_sources = $(if $(CUN_SOURCE),--cun-source "$(CUN_SOURCE)") $(if $(ALPHABET_SOURCE),--alphabet-source "$(ALPHABET_SOURCE)")
+
+android: apk
+
+open-android: device-install
 
 apk:
 	@if [ -f /etc/NIXOS ] && [ ! -f local.properties ] && [ -z "$${ANDROID_HOME}$${ANDROID_SDK_ROOT}" ]; then \
