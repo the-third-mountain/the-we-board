@@ -26,8 +26,8 @@ final class SettingsViews {
         surface = dark ? 0xff24272e : 0xfffafafc;
         ink = dark ? 0xffeceef4 : 0xff25272d;
         muted = dark ? 0xffb0b5c2 : 0xff5d626e;
-        accent = dark ? 0xffb9caf0 : 0xff405781;
-        accentSoft = dark ? 0xff333e55 : 0xffe2e8f7;
+        accent = context.getColor(dark ? R.color.weboard_slate_accent : R.color.weboard_light_accent);
+        accentSoft = dark ? 0xff344039 : 0xffe2ead8;
         border = dark ? 0xff3b404b : 0xffdadde5;
     }
 

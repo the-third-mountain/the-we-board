@@ -158,8 +158,9 @@ public final class KeyboardPanel extends LinearLayout {
         functionColor = slate ? 0xff3c5055 : dark ? 0xff494d57 : 0xffd1d4dc;
         foregroundColor = slate ? 0xffedf7f5 : dark ? 0xffedf0f5 : 0xff24262d;
         mutedColor = slate ? 0xffb4cbc7 : dark ? 0xffc0c4cf : 0xff545965;
-        accentColor = slate ? 0xffa5e7d6 : dark ? 0xffaebfe5 : 0xffc7d5f4;
-        accentForeground = slate ? 0xff173d38 : 0xff24365c;
+        accentColor = slate ? getContext().getColor(R.color.weboard_slate_accent)
+                : dark ? 0xffaebfe5 : 0xffc7d5f4;
+        accentForeground = slate ? getContext().getColor(R.color.weboard_slate_accent_ink) : 0xff24365c;
         dividerColor = slate ? 0xff31434a : dark ? 0xff3e414b : 0xffcfd2d9;
         borders = preferences.keyBorders();
         keyHeight = Math.max(36, Math.min(72, preferences.keyHeight()));
